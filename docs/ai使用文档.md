@@ -220,3 +220,7 @@ AI辅助整理根README、阶段路线、AI记录和组员分工，将原文保�
 - 旧版反例：WebW13Restock1 首轮测试误用未销售商品的 Other 供应商而触发53313，改用现有 OpenAI 供应商后重测，日志 red_corrected.log 确认未到期 depleted 补货后仍未激活，且六种具体错误映射均不符合预期（4个测试、9处断言失败）。随后修改 w12.usp_ReceiveRestock 在同一入库事务中恢复有效的 depleted 账号；保留 suspended 状态和到期限制。同步修改 sql/app/install.sql、sql/week10/app_adapters.sql 的前置状态检查、sql/week13/provider_lock.sql 的锁冲突错误码，以及 webapp/errors.py 的业务错误映射，保持409冲突状态与权限边界。更新重复支付和锁等待的既有回归断言，新增实际 Web 支付、补货和异常回滚用例。分工表新增阮依成第13周后业务测试与 Debug 条目。
 
 - 最终复验：WebW13Restock1 使用 sql/week13/upgrade.sql 升级通过，新增5项专项通过（3.391秒）。WebW13Restock2 从空库构建通过，134项 Python 测试全部通过、0跳过（115.045秒）；5类并发场景、触发器14/14、事务14/14、分类6/6、窗口与递归查询、Ruff检查和41个文件格式检查均通过。两批次各自3个数据库与2份备份已按后缀清理，原有5个数据库不变。证据见 [反例与升级](../result/week13/WebW13Restock1/README.md)、[最终验收](../result/week13/WebW13Restock2/README.md)。未重新执行浏览器流程或普通Windows账户验收。阮依成要求将第13周后的测试和Debug写入组内分工，已同步分工表及阶段报告。
+
+## 2026-12-02 提交前人工复查与修改
+
+用户委托审核并确认修复下单重试数量与一位数订单模拟结算两项问题，要求写入报告的人工修改部分。AI 提出将显式加入的明细与临时表单输入分开，并在 `webapp/static/app.js` 及浏览器专项中实施和验证。旧版首发 4 份被拒后，改成 10 份重试仍发送 4 份。修改后 Edge 专项 7 项通过。 [浏览器专项](../tools/check_order_quantity.py)

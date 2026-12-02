@@ -1,6 +1,6 @@
 "use strict";
 const $ = selector => document.querySelector(selector);
-const state = {role:"guest", csrf:$("meta[name=csrf-token]").content, section:"products", page:1, total:0, rows:[], cart:[]};
+const state = {role:"guest", csrf:$("meta[name=csrf-token]").content, section:"products", page:1, total:0, rows:[]};
 const sections = {
  dashboard:{title:"运营概览",description:"从 SQL Server 读取订单、销售与库存汇总，每15秒自动更新。",icon:"◉",roles:["staff","admin"]},
  sales:{title:"销售统计",description:"按支付日期统计套餐件数与成交额（含后续退款订单）。",icon:"▧",roles:["staff","admin"],columns:["product_id","name","sales_quantity","sales_amount","order_count"]},
@@ -84,7 +84,57 @@ function accountForm(row={}){const fields=[{key:"account_name",value:row.account
 function restockForm(accountId){simpleForm("创建补货任务",[{key:"account_id",type:"number",value:accountId},{key:"planned_amount",type:"number",value:"10000"}],data=>api("/restocks","POST",data));}
 async function availableProducts(){const items=[];let page=1,total=1;while(items.length<total){const result=await api(`/products?page=${page}`);items.push(...result.items);total=result.total;if(!result.items.length)break;page++;}return {items:items.filter(item=>item.status==="active")};}
 async function usageForm(){const result=await availableProducts();simpleForm("模拟 Token 调用",[{key:"product_id",options:result.items.map(x=>[x.product_id,`${x.name} · #${x.product_id}`])},{key:"tokens_used",type:"number",value:"1000"}],data=>api("/usage","POST",data),"由服务端选择有效的上游账号并计算消耗量，同步扣减余额和上游库存。");}
-async function orderForm(selected){const result=await availableProducts();state.cart=[];openEditor("创建订单");const form=el("form");const picker=field({key:"product_id",label:"选择套餐",options:result.items.map(x=>[x.product_id,`${x.name} · ¥${x.price}`]),value:selected?.product_id});const quantity=field({key:"quantity",type:"number",value:"1"});const grid=el("div",undefined,"form-grid");grid.append(picker,quantity);form.append(grid);const lines=el("div");function render(){lines.replaceChildren();for(const [index,item]of state.cart.entries()){const line=el("div",undefined,"order-line");line.append(el("span",`${item.name} × ${item.quantity}`,"line-name"),button("移除",()=>{state.cart.splice(index,1);render();}));lines.append(line);}}function add(){const id=picker.querySelector("select").value,qty=quantity.querySelector("input").value;if(!/^[1-9]\d*$/.test(qty)||BigInt(qty)>2147483647n)throw new Error("数量须为正整数且不超出范围");const product=result.items.find(x=>String(x.product_id)===id);if(!product)throw new Error("请先选择商品");state.cart.push({product_id:Number(id),quantity:qty,name:product.name});render();}form.append(button("加入订单明细",add),lines);const submit=appendSubmit(form,"提交订单");form.addEventListener("submit",event=>{event.preventDefault();guard(async()=>{submit.disabled=true;try{if(!state.cart.length)add();const data=await api("/orders","POST",{items:state.cart.map(({product_id,quantity})=>({product_id,quantity}))});$("#editor").close();await switchSection("orders");feedback(`订单 #${data.order_id} 已创建`);}finally{submit.disabled=false;}});});$("#editor-content").append(form);}
+async function orderForm(selected){
+ const {items:products}=await availableProducts();
+ const cart=[];
+ openEditor("创建订单");
+ const form=el("form");
+ const picker=field({key:"product_id",label:"选择套餐",options:products.map(product=>[
+  product.product_id,`${product.name} · ¥${product.price}`
+ ]),value:selected?.product_id});
+ const quantity=field({key:"quantity",type:"number",value:"1"});
+ const grid=el("div",undefined,"form-grid");
+ grid.append(picker,quantity);
+ const lines=el("div");
+ function selectedItem(){
+  const id=picker.querySelector("select").value;
+  const qty=quantity.querySelector("input").value;
+  if(!/^[1-9]\d*$/.test(qty)||BigInt(qty)>2147483647n)throw new Error("数量须为正整数且不超出范围");
+  const product=products.find(item=>String(item.product_id)===id);
+  if(!product)throw new Error("请先选择商品");
+  return {product_id:product.product_id,quantity:qty,name:product.name};
+ }
+ function render(){
+  lines.replaceChildren();
+  for(const [index,item] of cart.entries()){
+   const line=el("div",undefined,"order-line");
+   line.append(el("span",`${item.name} × ${item.quantity}`,"line-name"),button("移除",()=>{
+    cart.splice(index,1);
+    render();
+   }));
+   lines.append(line);
+  }
+ }
+ form.append(grid,button("加入订单明细",()=>{
+  cart.push(selectedItem());
+  render();
+ }),lines);
+ const submit=appendSubmit(form,"提交订单");
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  guard(async()=>{
+   submit.disabled=true;
+   try{
+    const items=(cart.length?cart:[selectedItem()]).map(({product_id,quantity})=>({product_id,quantity}));
+    const data=await api("/orders","POST",{items});
+    $("#editor").close();
+    await switchSection("orders");
+    feedback(`订单 #${data.order_id} 已创建`);
+   }finally{submit.disabled=false;}
+  });
+ });
+ $("#editor-content").append(form);
+}
 async function orderDetail(orderId){const result=await api(`/orders/${orderId}`);openEditor(`订单 #${orderId}`);const content=$("#editor-content"),summary=el("div",undefined,"detail-summary");for(const key of ["status","total_amount","total_tokens"]){const item=el("div",labels[key]);item.append(el("strong",statuses[result.order[key]]||format(result.order[key],key)));summary.append(item);}content.append(summary);for(const item of result.items){const line=el("div",undefined,"order-line");line.append(el("span",`${item.name||"套餐 #"+item.product_id} · ¥${item.unit_price}`,"line-name"));const input=el("input");input.type="number";input.min="1";input.value=item.quantity;input.setAttribute("aria-label",`明细 ${item.detail_id} 数量`);line.append(input);const pricing=el("div",undefined,"pricing-snapshot");for(const key of ["original_subtotal","discount_rate","discount_amount","subtotal","pricing_rule_version"]){if(item[key]!==undefined)pricing.append(el("span",`${labels[key]} ${format(item[key],key)}`));}line.append(pricing);if(state.role==="customer"&&result.order.status==="pending"){line.append(button("更新数量",async()=>{await api(`/orders/${orderId}/items/${item.detail_id}`,"PUT",{quantity:input.value});await load();await orderDetail(orderId);}),button("删除明细",async()=>{await api(`/orders/${orderId}/items/${item.detail_id}`,"DELETE",{});await load();await orderDetail(orderId);},"danger"));}else input.disabled=true;content.append(line);}content.append(el("p","","form-message"));if(state.role==="customer"&&result.order.status==="pending"){content.append(button("增加一项商品",async()=>{const products=await availableProducts();simpleForm("增加订单明细",[{key:"product_id",options:products.items.map(x=>[x.product_id,x.name])},{key:"quantity",type:"number",value:"1"}],data=>api(`/orders/${orderId}/items`,"POST",data));}));}content.append(el("p","已支付订单的价格、数量及 Token 快照不能直接修改。","help"));}
 async function confirmAction(message,path,method="POST"){simpleForm("确认操作",[],()=>api(path,method,{}),message);}
 const localToday = new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Shanghai"});

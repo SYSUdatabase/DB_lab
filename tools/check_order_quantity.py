@@ -20,6 +20,7 @@ def main() -> None:
         {"product_id": 2, "name": "Quantity B", "price": "8.90", "status": "active"},
     ]
     submissions: list[dict[str, object]] = []
+    reject_next_order = False
     html = (ROOT / "webapp/templates/index.html").read_text(encoding="utf-8")
     html = html.replace("{{ csrf }}", "quantity-check")
     for filename in ("app.js", "dashboard.js", "app.css"):
@@ -28,6 +29,7 @@ def main() -> None:
         )
 
     def respond(route: Route) -> None:
+        nonlocal reject_next_order
         path = route.request.url.removeprefix("http://quantity.test")
         if path == "/":
             route.fulfill(content_type="text/html; charset=utf-8", body=html)
@@ -42,6 +44,13 @@ def main() -> None:
             data = {"items": products, "total": len(products)}
         elif path == "/api/v1/orders" and route.request.method == "POST":
             submissions.append(route.request.post_data_json)
+            if reject_next_order:
+                reject_next_order = False
+                route.fulfill(
+                    status=409,
+                    json={"code": "BUSINESS_CONFLICT", "message": "请核对并重新提交", "data": None},
+                )
+                return
             data = {"order_id": len(submissions)}
         route.fulfill(
             content_type="application/json",
@@ -105,6 +114,17 @@ def main() -> None:
         expect(page.locator("#editor .form-message")).to_contain_text("数量须为正整数")
         assert len(submissions) == count
         print("PASS out-of-range quantity creates no order")
+
+        open_order()
+        reject_next_order = True
+        quantity = page.get_by_label("数量", exact=True)
+        quantity.fill("4")
+        page.get_by_role("button", name="提交订单", exact=True).click()
+        expect(page.locator("#editor .form-message")).to_contain_text("请核对并重新提交")
+        assert submissions[-1]["items"] == [{"product_id": 1, "quantity": "4"}]
+        quantity.fill("10")
+        submit([{"product_id": 1, "quantity": "10"}])
+        print("PASS after rejection, retry submits the edited quantity")
         browser.close()
 
 
