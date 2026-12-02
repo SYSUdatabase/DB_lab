@@ -350,6 +350,34 @@ class Week10SqlTests(unittest.TestCase):
         ).fetchone()[0]
         self.assertEqual(balance, 200000)
 
+    def test_settle_refund_for_single_digit_order_twice(self) -> None:
+        order = self.db.execute(
+            "SELECT TOP (1) o.order_id FROM dbo.Orders o "
+            "WHERE o.order_id BETWEEN 1 AND 9 AND o.status='paid' AND EXISTS ("
+            "SELECT 1 FROM dbo.OrderDetails d JOIN dbo.OrderTokenLots l ON l.detail_id=d.detail_id "
+            "WHERE d.order_id=o.order_id AND l.issued_tokens>l.consumed_tokens+l.refunded_tokens) "
+            "ORDER BY o.order_id"
+        ).fetchone()
+        self.assertIsNotNone(order, "Expected a refundable single-digit order from the base seed")
+        order_id = int(order[0])
+        self.db.execute("EXEC dbo.usp_W6_RequestRefund ?,@emit_result=0", order_id)
+
+        def payout() -> tuple[object, ...]:
+            return tuple(
+                self.db.execute(
+                    "SELECT payout_state,external_payout_ref,settled_at FROM dbo.RefundLedger "
+                    "WHERE order_id=?",
+                    order_id,
+                ).fetchone()
+            )
+
+        self.api("admin", "refunds.settle", {"order_id": order_id})
+        first = payout()
+        self.assertEqual(first[:2], ("settled", f"SIM-0{order_id}"))
+        self.assertIsNotNone(first[2])
+        self.api("admin", "refunds.settle", {"order_id": order_id})
+        self.assertEqual(payout(), first)
+
     def test_sales_two_results_distinct_orders_refunded_and_pending(self) -> None:
         self.db.execute("UPDATE dbo.Users SET created_at='20000101' WHERE user_id=?", self.user_id)
         q = self.product("40")

@@ -1,0 +1,7 @@
+PASS product selection: quantity 10 is submitted as 10
+PASS default quantity remains 1
+PASS create-order entry: quantity 10
+PASS explicit additions keep both product quantities without extra items
+PASS removed items are replaced by current form quantity
+PASS out-of-range quantity creates no order
+PASS after rejection, retry submits the edited quantity

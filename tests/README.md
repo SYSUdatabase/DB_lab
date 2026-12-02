@@ -17,3 +17,5 @@
 ```
 
 全量测试不应有失败、错误或跳过。第13周完整双会话现象另用 `tools/week13_verify.py` 执行；不得连接现有业务数据库。结果保存及清理按 README 对应步骤进行。
+
+提交前的 135 项回归包含一位数订单首次及重复结算。下单重试数量另用 Edge 专项检查。安装 `requirements-qa.txt` 后运行 `.\.venv\Scripts\python.exe tools/check_order_quantity.py`。 [复验记录](../result/week13/WebW13C02115943/README.md)

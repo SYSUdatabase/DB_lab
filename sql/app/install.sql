@@ -305,7 +305,7 @@ SET NOCOUNT ON;
    ELSE IF @operation='refunds.settle'
    BEGIN
     IF @role<>'admin' THROW 55003,'Administrator required',1;
-    DECLARE @ref VARCHAR(120)=CONCAT('SIM-',@id);
+    DECLARE @ref VARCHAR(120)=CONCAT('SIM-',CASE WHEN @id<10 THEN '0' ELSE '' END,@id);
     EXEC dbo.usp_W6_AttestRefundPayout @id,@ref,@employee,@emit_result=0;
    END;
    SET @data=(SELECT @id order_id FOR JSON PATH,WITHOUT_ARRAY_WRAPPER);

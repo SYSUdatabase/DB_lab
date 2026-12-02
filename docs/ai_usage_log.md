@@ -169,3 +169,6 @@ SQL/API和页面已分步本地提交。提交前diff检查曾提示sql/app/week
 ## 2026-12-02 提交前人工复查与修改
 
 - 用户确认修复提交前复查提出的两处缺陷。AI 增补 `tools/check_order_quantity.py`，在 Edge 中让首个 4 份下单请求返回 409，再改为 10 份重试。修改前断言收到 4 份，退出码 1。调整 `webapp/static/app.js`，仅将主动加入的明细保存在表单内，直接提交时逐次读取当前选择。复跑专项 7 项通过，退出码 0。使用模拟响应捕获请求，未写入数据库。
+- AI 在 `tests/test_week10_sql.py` 补上一位数种子订单的结算回归。在隔离库 WebW13B02115647 上，旧版 `app.Execute` 生成的凭证触发 SQL 错误 54221，专项退出码 1。基础 Web 安装和第10周适配层统一对一位数订单号补前导零，保留两位数及以上订单的凭证格式。
+- 对 WebW13B02115647 应用 `sql/week13/upgrade.sql` 成功，重跑 `python -m unittest discover -s tests -p test_week10_sql.py -k single_digit -v`，1 项通过、退出码 0。断言包括结算状态、凭证格式及重复结算的账本快照。
+- WebW13C02115943 从空库安装后运行 `python -m unittest discover -s tests -v`，135 项通过、0 跳过，97.870 秒，退出码 0。Ruff 检查与格式检查、JavaScript 语法检查通过。两个本轮隔离批次均通过按 RunId 清理核验并保留结果。 [提交前复验](../result/week13/WebW13C02115943/README.md)

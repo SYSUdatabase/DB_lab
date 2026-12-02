@@ -1,0 +1,349 @@
+test_account_creation_failure_rolls_back_account_inventory_and_opening (test_app_faults.AppSqlFaultTests.test_account_creation_failure_rolls_back_account_inventory_and_opening) ... ok
+test_payment_failure_after_balance_header_and_lot_writes (test_app_faults.AppSqlFaultTests.test_payment_failure_after_balance_header_and_lot_writes) ... ok
+test_refund_failure_after_lot_balance_ledger_and_order_writes (test_app_faults.AppSqlFaultTests.test_refund_failure_after_lot_balance_ledger_and_order_writes) ... ok
+test_restock_failure_after_quota_inventory_audit_and_task_writes (test_app_faults.AppSqlFaultTests.test_restock_failure_after_quota_inventory_audit_and_task_writes) ... ok
+test_usage_failure_after_balance_account_inventory_and_log_writes (test_app_faults.AppSqlFaultTests.test_usage_failure_after_balance_account_inventory_and_log_writes) ... ok
+test_refund_serializes_concurrent_usage_then_both_units_rollback (test_app_faults.AppSqlRaceTests.test_refund_serializes_concurrent_usage_then_both_units_rollback) ... ok
+test_guard_and_narrow_public_grants (test_app_sql.AppSqlSourceTests.test_guard_and_narrow_public_grants) ... ok
+test_atomic_create_with_invalid_late_item (test_app_sql.AppSqlWorkflowTests.test_atomic_create_with_invalid_late_item) ... ok
+test_cross_customer_cannot_modify_order (test_app_sql.AppSqlWorkflowTests.test_cross_customer_cannot_modify_order) ... ok
+test_customer_payload_cannot_elevate_role (test_app_sql.AppSqlWorkflowTests.test_customer_payload_cannot_elevate_role) ... ok
+test_expired_revoked_and_inactive_sessions (test_app_sql.AppSqlWorkflowTests.test_expired_revoked_and_inactive_sessions) ... ok
+test_guest_catalog_and_authentication_boundary (test_app_sql.AppSqlWorkflowTests.test_guest_catalog_and_authentication_boundary) ... ok
+test_multiple_pending_refunds_are_independent (test_app_sql.AppSqlWorkflowTests.test_multiple_pending_refunds_are_independent) ... ok
+test_old_business_error_propagates_without_insert_exec_masking (test_app_sql.AppSqlWorkflowTests.test_old_business_error_propagates_without_insert_exec_masking) ... ok
+test_opening_repair_plan_is_idempotent_and_rejects_unapproved_delta (test_app_sql.AppSqlWorkflowTests.test_opening_repair_plan_is_idempotent_and_rejects_unapproved_delta) ... ok
+test_order_usage_refund_lifecycle_and_exact_ceiling (test_app_sql.AppSqlWorkflowTests.test_order_usage_refund_lifecycle_and_exact_ceiling) ... ok
+test_product_and_account_crud_restock_cancel_delete (test_app_sql.AppSqlWorkflowTests.test_product_and_account_crud_restock_cancel_delete) ... ok
+test_restock_reference_still_blocks_account_deletion (test_app_sql.AppSqlWorkflowTests.test_restock_reference_still_blocks_account_deletion) ... ok
+test_runtime_all_table_dml_and_ddl_denied (test_app_sql.AppSqlWorkflowTests.test_runtime_all_table_dml_and_ddl_denied) ... ok
+test_fails_closed_when_icacls_cannot_grant_access (test_backup_directory.BackupDirectoryPermissionTests.test_fails_closed_when_icacls_cannot_grant_access) ... ok
+test_grants_modify_to_the_exact_sql_service_account (test_backup_directory.BackupDirectoryPermissionTests.test_grants_modify_to_the_exact_sql_service_account) ... ok
+test_rejects_control_characters_in_service_account (test_backup_directory.BackupDirectoryPermissionTests.test_rejects_control_characters_in_service_account) ... ok
+test_create_edit_password_disable_enable_and_history (test_employee_management.EmployeeIntegrationTests.test_create_edit_password_disable_enable_and_history) ... [2026-12-02 12:00:38,582] INFO in __init__: request_id=9fb487ea4c084b11b47ac62114b4da3e operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:39,085] INFO in __init__: request_id=80bfa8372f1e4c3db1a96a3768b62c8d operation=login role=admin code=OK result=200
+[2026-12-02 12:00:39,670] INFO in __init__: request_id=569854f54c8846e3a8b5bc2793e1b850 operation=employees.create role=admin code=OK result=200
+[2026-12-02 12:00:39,959] INFO in __init__: request_id=eb0983eb4bfa4982acb426e11dd8e2fc operation=employees.list role=admin code=OK result=200
+[2026-12-02 12:00:39,960] INFO in __init__: request_id=8d5e46815e334017b95182a2ba3bff15 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:40,443] INFO in __init__: request_id=92113f7372c44df39cc2dba6241becf4 operation=login role=staff code=OK result=200
+[2026-12-02 12:00:40,535] INFO in __init__: request_id=654c2e8293de4dcf84dd514211d6d3aa operation=employees.list role=staff code=FORBIDDEN result=403
+[2026-12-02 12:00:40,722] INFO in __init__: request_id=0b3d32b0c6494887a20ae9e3dcd8defa operation=employees.create role=staff code=FORBIDDEN result=403
+[2026-12-02 12:00:40,969] INFO in __init__: request_id=ee2f18a7fd224eb0a5ab61fcaaff480e operation=employees.update role=admin code=OK result=200
+[2026-12-02 12:00:41,077] INFO in __init__: request_id=1491855214d946978e9339a38977c607 operation=employees.status role=admin code=OK result=200
+[2026-12-02 12:00:41,227] INFO in __init__: request_id=7f3cd6d435274d49a9ebe0d51061d5a9 operation=orders.list role=guest code=UNAUTHENTICATED result=401
+[2026-12-02 12:00:41,228] INFO in __init__: request_id=ff61b8327ddb467fa90760c208723abd operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:41,275] INFO in __init__: request_id=72a860ae85e04f918e04d84883f02cd5 operation=login role=guest code=LOGIN_FAILED result=401
+[2026-12-02 12:00:41,530] INFO in __init__: request_id=4abbbe82da07400c9d91bd358f8968bd operation=employees.status role=admin code=OK result=200
+[2026-12-02 12:00:41,531] INFO in __init__: request_id=409d89d9f95c49668572e7986560a676 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:42,004] INFO in __init__: request_id=5ea8d4ac4d23403080081b013f6880d1 operation=login role=staff code=OK result=200
+[2026-12-02 12:00:42,517] INFO in __init__: request_id=6b96bac05ce542c294896c9f98694df1 operation=employees.password role=admin code=OK result=200
+[2026-12-02 12:00:42,563] INFO in __init__: request_id=21e3343f922846d48228caa30fd190f3 operation=orders.list role=guest code=UNAUTHENTICATED result=401
+[2026-12-02 12:00:42,564] INFO in __init__: request_id=72529d7991e64b56bbba65ca0cdf1abf operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:42,878] INFO in __init__: request_id=be1704370a514fafab0b086ab7e9fe4a operation=login role=guest code=LOGIN_FAILED result=401
+[2026-12-02 12:00:42,879] INFO in __init__: request_id=a3907fe6dcec4c2799c83d591f278cd0 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:43,466] INFO in __init__: request_id=0117d009c46a4be9a69e4ec9499bd06a operation=login role=staff code=OK result=200
+[2026-12-02 12:00:43,467] INFO in __init__: request_id=296f08e5c1474d42b0cd7cec92d36b55 operation=unknown role=guest code=INVALID_REQUEST result=405
+[2026-12-02 12:00:43,604] ERROR in dao: database_failure request_id=89809bdc1ae94fe58c8c631a97de501d operation=employees.status role=admin sqlstate=42000 native_codes=55004
+[2026-12-02 12:00:43,605] INFO in __init__: request_id=89809bdc1ae94fe58c8c631a97de501d operation=employees.status role=admin code=NOT_FOUND result=404
+[2026-12-02 12:00:43,624] INFO in __init__: request_id=d3524f6c1afe4693b714bebb048fc9d6 operation=employees.create role=admin code=INVALID_INPUT result=400
+ok
+test_duplicate_account_and_no_customer_or_staff_access (test_employee_management.EmployeeIntegrationTests.test_duplicate_account_and_no_customer_or_staff_access) ... [2026-12-02 12:00:43,626] INFO in __init__: request_id=623b42ce38594663aa426a7d506b3381 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:43,973] INFO in __init__: request_id=edecf8d14cbe403d91cba173b2ce8dd8 operation=login role=admin code=OK result=200
+[2026-12-02 12:00:44,352] ERROR in dao: database_failure request_id=515c9ab5692d4700b3b044e17a77e814 operation=employees.create role=admin sqlstate=23000 native_codes=2627
+[2026-12-02 12:00:44,353] INFO in __init__: request_id=515c9ab5692d4700b3b044e17a77e814 operation=employees.create role=admin code=CONSTRAINT_CONFLICT result=409
+[2026-12-02 12:00:44,355] INFO in __init__: request_id=e144876c36c94e22a7d73ff9540ce90c operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:44,695] INFO in __init__: request_id=4cbd789160fd4252ae4381c00ccbd624 operation=login role=customer code=OK result=200
+[2026-12-02 12:00:44,738] INFO in __init__: request_id=c7ac66afb57e4dbfbceae1e99f5494e1 operation=employees.list role=customer code=FORBIDDEN result=403
+[2026-12-02 12:00:44,764] INFO in __init__: request_id=6cc3aa79634746a5ad5dcf24557d0eba operation=employees.create role=customer code=FORBIDDEN result=403
+[2026-12-02 12:00:44,766] INFO in __init__: request_id=262443898eb743179a89bce9d98158a2 operation=employees.list role=guest code=UNAUTHENTICATED result=401
+ok
+test_bad_password_and_account_rejected (test_employee_management.EmployeeValidationTests.test_bad_password_and_account_rejected) ... ok
+test_missing_csrf_blocks_management_before_database (test_employee_management.EmployeeValidationTests.test_missing_csrf_blocks_management_before_database) ... [2026-12-02 12:00:44,792] INFO in __init__: request_id=81777abd60db43b78539852b61da1ffc operation=employees.create_6 role=guest code=CSRF_REJECTED result=403
+ok
+test_reject_self_requested_role_change_and_arbitrary_id (test_employee_management.EmployeeValidationTests.test_reject_self_requested_role_change_and_arbitrary_id) ... ok
+test_role_and_extra_fields_not_accepted (test_employee_management.EmployeeValidationTests.test_role_and_extra_fields_not_accepted) ... ok
+test_fail_marker_prevents_capture_despite_pass_marker (test_evidence_tool.EvidenceToolTests.test_fail_marker_prevents_capture_despite_pass_marker) ... ok
+test_unexpected_sql_error_prevents_capture (test_evidence_tool.EvidenceToolTests.test_unexpected_sql_error_prevents_capture) ... ok
+test_execute_procedure_is_standalone_and_owner_controlled (test_opening_inventory.OpeningInventorySourceTests.test_execute_procedure_is_standalone_and_owner_controlled) ... ok
+test_bad_request_does_not_create_any_user (test_registration.RegistrationIntegrationTests.test_bad_request_does_not_create_any_user) ... [2026-12-02 12:00:46,067] INFO in __init__: request_id=62b8cb8a6d9b490a89778d7ac57615b8 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:46,069] INFO in __init__: request_id=c7fd5253d5eb4089b674f1dac48efd67 operation=register_customer role=guest code=INVALID_INPUT result=400
+ok
+test_register_and_login_duplicates_and_forbidden_admin (test_registration.RegistrationIntegrationTests.test_register_and_login_duplicates_and_forbidden_admin) ... [2026-12-02 12:00:46,070] INFO in __init__: request_id=21f2e273e585406fa3bf929889bf264e operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:46,551] INFO in __init__: request_id=5a558f9c24e14bfca9637629ce2619aa operation=register_customer role=customer code=OK result=200
+[2026-12-02 12:00:46,601] INFO in __init__: request_id=abb21ea538e346608a2285c353028c5d operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:46,873] INFO in __init__: request_id=4b66263504064ed59f5ec28c43b1ed62 operation=products.save role=customer code=FORBIDDEN result=403
+[2026-12-02 12:00:46,874] INFO in __init__: request_id=79f7b85705a64f829d0a746265524294 operation=register_customer role=guest code=INVALID_REQUEST result=409
+[2026-12-02 12:00:46,914] INFO in __init__: request_id=43f3958e45b94fe19f1ed72f6c7191e8 operation=logout role=guest code=OK result=200
+[2026-12-02 12:00:46,916] INFO in __init__: request_id=394ae1cfb66b48359138b2feb1787053 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:47,402] INFO in __init__: request_id=bea8d8488c1e4c5a9ce6e6d2e67ef9a3 operation=login role=customer code=OK result=200
+[2026-12-02 12:00:47,402] INFO in __init__: request_id=5c80ec06b1ff4309a6930941726e7d0b operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:47,844] ERROR in dao: database_failure request_id=1cbb7001fcbf467cac1aecdb8ec0836d operation=register_customer role=guest sqlstate=23000 native_codes=2627
+[2026-12-02 12:00:47,846] INFO in __init__: request_id=1cbb7001fcbf467cac1aecdb8ec0836d operation=register_customer role=guest code=CONSTRAINT_CONFLICT result=409
+[2026-12-02 12:00:48,338] ERROR in dao: database_failure request_id=e5336455aaf740a49171135cd57e9ace operation=register_customer role=guest sqlstate=23000 native_codes=2627
+[2026-12-02 12:00:48,340] INFO in __init__: request_id=e5336455aaf740a49171135cd57e9ace operation=register_customer role=guest code=CONSTRAINT_CONFLICT result=409
+ok
+test_csrf_is_required_before_db_access (test_registration.RegistrationValidationTests.test_csrf_is_required_before_db_access) ... [2026-12-02 12:00:48,361] INFO in __init__: request_id=ad30c7dc63cf4462a81f22afd5c20843 operation=register_customer role=guest code=CSRF_REJECTED result=403
+ok
+test_invalid_account_and_email (test_registration.RegistrationValidationTests.test_invalid_account_and_email) ... ok
+test_reject_role_escalation_and_unexpected_fields (test_registration.RegistrationValidationTests.test_reject_role_escalation_and_unexpected_fields) ... ok
+test_reject_weak_unmatched_or_nonstring_password (test_registration.RegistrationValidationTests.test_reject_weak_unmatched_or_nonstring_password) ... ok
+test_specific_conflicts_are_safe (test_restock_feedback.ConflictMessageTests.test_specific_conflicts_are_safe) ... ok
+test_expired_status_cannot_be_restocked (test_restock_feedback.RestockFeedbackTests.test_expired_status_cannot_be_restocked) ... ok
+test_restock_activation_rollback_and_duplicate (test_restock_feedback.RestockFeedbackTests.test_restock_activation_rollback_and_duplicate) ... ok
+test_restock_status_and_sellable_quota (test_restock_feedback.RestockFeedbackTests.test_restock_status_and_sellable_quota) ... ok
+test_web_restock_and_order_feedback (test_restock_feedback.RestockFeedbackTests.test_web_restock_and_order_feedback) ... [2026-12-02 12:00:50,433] INFO in __init__: request_id=3bd827d07ac24d31aab13e6ac29e2be5 operation=restocks.complete role=admin code=OK result=200
+[2026-12-02 12:00:50,503] ERROR in dao: database_failure request_id=aba276bf0e4147d7abd2e99cdcc25b6e operation=restocks.complete role=admin sqlstate=42000 native_codes=53311
+[2026-12-02 12:00:50,505] INFO in __init__: request_id=aba276bf0e4147d7abd2e99cdcc25b6e operation=restocks.complete role=admin code=RESTOCK_ALREADY_COMPLETED result=409
+[2026-12-02 12:00:50,610] ERROR in dao: database_failure request_id=452542695db746fba0905430d7895b9d operation=restocks.complete role=admin sqlstate=42000 native_codes=53312
+[2026-12-02 12:00:50,613] INFO in __init__: request_id=452542695db746fba0905430d7895b9d operation=restocks.complete role=admin code=RESTOCK_CLOSED result=409
+[2026-12-02 12:00:50,881] INFO in __init__: request_id=0635b40acf864ff8bcc7ac49348aa254 operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:00:51,129] INFO in __init__: request_id=8cb95c9a008f445898266d4026a2cc82 operation=orders.pay role=customer code=OK result=200
+[2026-12-02 12:00:51,214] ERROR in dao: database_failure request_id=6e9e84f113c44a3dbed1d2cb96b3d42a operation=orders.pay role=customer sqlstate=42000 native_codes=53131
+[2026-12-02 12:00:51,214] INFO in __init__: request_id=6e9e84f113c44a3dbed1d2cb96b3d42a operation=orders.pay role=customer code=ORDER_ALREADY_PAID result=409
+[2026-12-02 12:00:51,440] INFO in __init__: request_id=ebdc79f3510f46298ae0b47fdc96ed1b operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:00:51,520] INFO in __init__: request_id=e36a8d52907748f3b47dc843030da5e3 operation=orders.get role=customer code=OK result=200
+[2026-12-02 12:00:51,771] INFO in __init__: request_id=5cd749d933b3419f8a27ee8ee47ba673 operation=orders.item_delete role=customer code=OK result=200
+[2026-12-02 12:00:51,977] ERROR in dao: database_failure request_id=1a180798cf6347f49a12ad33abac1495 operation=orders.pay role=customer sqlstate=42000 native_codes=53125
+[2026-12-02 12:00:51,979] INFO in __init__: request_id=1a180798cf6347f49a12ad33abac1495 operation=orders.pay role=customer code=ORDER_EMPTY result=409
+[2026-12-02 12:00:52,318] INFO in __init__: request_id=6616ccf32bf54bfe9a035873d3fc650f operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:00:52,482] ERROR in dao: database_failure request_id=515e0378102b47f7aebb80dbc5470457 operation=orders.pay role=customer sqlstate=42000 native_codes=53132
+[2026-12-02 12:00:52,484] INFO in __init__: request_id=515e0378102b47f7aebb80dbc5470457 operation=orders.pay role=customer code=INSUFFICIENT_SELLABLE_QUOTA result=409
+[2026-12-02 12:00:52,716] INFO in __init__: request_id=5ad584dfcd0e4283bd67f01f2910feeb operation=orders.cancel role=customer code=OK result=200
+[2026-12-02 12:00:52,796] ERROR in dao: database_failure request_id=445ccdc81a844e1bb891856f2c9fcb8f operation=orders.pay role=customer sqlstate=42000 native_codes=55011
+[2026-12-02 12:00:52,797] INFO in __init__: request_id=445ccdc81a844e1bb891856f2c9fcb8f operation=orders.pay role=customer code=ORDER_NOT_PENDING result=409
+ok
+test_direct_customer_view_write_is_detected (test_sql_integration.SqlIntegrationTests.test_direct_customer_view_write_is_detected) ... ok
+test_direct_user_grant_is_detected (test_sql_integration.SqlIntegrationTests.test_direct_user_grant_is_detected) ... ok
+test_expiry_equal_boundary (test_sql_integration.SqlIntegrationTests.test_expiry_equal_boundary) ... ok
+test_historical_overdraft_with_correct_final_totals (test_sql_integration.SqlIntegrationTests.test_historical_overdraft_with_correct_final_totals) ... ok
+test_missing_one_manager_permission (test_sql_integration.SqlIntegrationTests.test_missing_one_manager_permission) ... ok
+test_provider_mismatch (test_sql_integration.SqlIntegrationTests.test_provider_mismatch) ... ok
+test_registration_order (test_sql_integration.SqlIntegrationTests.test_registration_order) ... ok
+test_registration_usage (test_sql_integration.SqlIntegrationTests.test_registration_usage) ... ok
+test_business_totals_are_preserved (test_timeline.TimelineTests.test_business_totals_are_preserved) ... ok
+test_expired_usage_is_rejected (test_timeline.TimelineTests.test_expired_usage_is_rejected) ... ok
+test_expiry_is_exclusive_and_null_expiry_is_supported (test_timeline.TimelineTests.test_expiry_is_exclusive_and_null_expiry_is_supported) ... ok
+test_final_balance_cannot_hide_historical_overdraft (test_timeline.TimelineTests.test_final_balance_cannot_hide_historical_overdraft) ... ok
+test_fixed_dataset_and_serialized_sql (test_timeline.TimelineTests.test_fixed_dataset_and_serialized_sql) ... ok
+test_insufficient_credit_cannot_be_scheduled (test_timeline.TimelineTests.test_insufficient_credit_cannot_be_scheduled) ... ok
+test_missing_parent_is_rejected_before_serialization (test_timeline.TimelineTests.test_missing_parent_is_rejected_before_serialization) ... ok
+test_no_eligible_account_fails_explicitly (test_timeline.TimelineTests.test_no_eligible_account_fails_explicitly) ... ok
+test_order_before_registration_is_rejected (test_timeline.TimelineTests.test_order_before_registration_is_rejected) ... ok
+test_payment_at_same_second_precedes_consumption (test_timeline.TimelineTests.test_payment_at_same_second_precedes_consumption) ... ok
+test_provider_mismatch_is_rejected (test_timeline.TimelineTests.test_provider_mismatch_is_rejected) ... ok
+test_usage_before_registration_is_rejected (test_timeline.TimelineTests.test_usage_before_registration_is_rejected) ... ok
+test_01_purchase_usage_partial_refund_and_idempotence (test_web_integration.WebIntegrationTests.test_01_purchase_usage_partial_refund_and_idempotence) ... [2026-12-02 12:00:55,488] INFO in __init__: request_id=db35da7b04d444748a7c9a076f4a5611 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:56,099] INFO in __init__: request_id=cb0b6ce21aaf43b9b6149b3da74297c1 operation=login role=customer code=OK result=200
+[2026-12-02 12:00:56,749] INFO in __init__: request_id=7f9fe774249841f895579076121bc385 operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:00:57,517] INFO in __init__: request_id=02fedc9c047c45c69f51482ed78711b6 operation=orders.pay role=customer code=OK result=200
+[2026-12-02 12:00:58,260] INFO in __init__: request_id=4974e15427c4405e9063875b50d63a3f operation=usage.create role=customer code=OK result=200
+[2026-12-02 12:00:58,973] INFO in __init__: request_id=16043b6d20b34b0785bee9267c72360a operation=refunds.request role=customer code=OK result=200
+[2026-12-02 12:00:59,122] INFO in __init__: request_id=5c76fd429a7b462ca15b71949f6c3dfa operation=refunds.request role=customer code=OK result=200
+[2026-12-02 12:00:59,123] INFO in __init__: request_id=41251782ef2444e78e92ea06b43e4f50 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:00:59,604] INFO in __init__: request_id=f08a8ab4a97d48b49e0539c4e74feef2 operation=login role=admin code=OK result=200
+[2026-12-02 12:01:00,105] INFO in __init__: request_id=0a3c194f92134b9f9835f9bb24027c92 operation=refunds.settle role=admin code=OK result=200
+ok
+test_02_detail_update_delete_and_empty_payment (test_web_integration.WebIntegrationTests.test_02_detail_update_delete_and_empty_payment) ... [2026-12-02 12:01:00,106] INFO in __init__: request_id=6bb6b0544b614d549c25f5e9c061f229 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:00,592] INFO in __init__: request_id=70ca8ce5980f43a997c7eed49769dd91 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:01,129] INFO in __init__: request_id=7d4a0b263dcd4f79932c8120fbdf2bfb operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:01:01,696] INFO in __init__: request_id=d5b49ee4f7bb4230b9de427072211c9d operation=orders.get role=customer code=OK result=200
+[2026-12-02 12:01:02,351] INFO in __init__: request_id=b6689e4f81264899b4659ecf93b8bec2 operation=orders.item_set role=customer code=OK result=200
+[2026-12-02 12:01:02,524] INFO in __init__: request_id=7e51e6dea1e342cabb05fce2a468fa8b operation=orders.get role=customer code=OK result=200
+[2026-12-02 12:01:03,134] INFO in __init__: request_id=3986ce1427104cf9bfcb94308a3992f8 operation=orders.item_delete role=customer code=OK result=200
+[2026-12-02 12:01:03,766] ERROR in dao: database_failure request_id=69e0f4d9b26a438397a9bec1c36ed98b operation=orders.pay role=customer sqlstate=42000 native_codes=53125
+[2026-12-02 12:01:03,768] INFO in __init__: request_id=69e0f4d9b26a438397a9bec1c36ed98b operation=orders.pay role=customer code=ORDER_EMPTY result=409
+ok
+test_03_cross_customer_and_role_bypass (test_web_integration.WebIntegrationTests.test_03_cross_customer_and_role_bypass) ... [2026-12-02 12:01:03,770] INFO in __init__: request_id=92895a55d6d04335b17efd2a46c2d37b operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:04,237] INFO in __init__: request_id=14505a66e859487e993d1b39a8da6954 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:04,766] INFO in __init__: request_id=b2ad3f5a7088427d8e165ae60911af01 operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:01:04,768] INFO in __init__: request_id=56a1ed548de04c1c83c05e519a38e502 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:05,246] INFO in __init__: request_id=d5ea8afc69f74c8f9794057820c55f35 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:05,613] ERROR in dao: database_failure request_id=032e6cb942c849bfbeba462f6e215a51 operation=orders.get role=customer sqlstate=42000 native_codes=55003
+[2026-12-02 12:01:05,616] INFO in __init__: request_id=032e6cb942c849bfbeba462f6e215a51 operation=orders.get role=customer code=FORBIDDEN result=403
+[2026-12-02 12:01:05,706] ERROR in dao: database_failure request_id=60b4dcfd1028459da1283fdcd63169ec operation=orders.pay role=customer sqlstate=42000 native_codes=55003
+[2026-12-02 12:01:05,708] INFO in __init__: request_id=60b4dcfd1028459da1283fdcd63169ec operation=orders.pay role=customer code=FORBIDDEN result=403
+[2026-12-02 12:01:05,710] INFO in __init__: request_id=3401cd03456140b090ccf6535a89af6f operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:06,324] INFO in __init__: request_id=1e98366a40474b53ad1c893a3a27f730 operation=login role=staff code=OK result=200
+[2026-12-02 12:01:06,402] INFO in __init__: request_id=b9a7e65a769e40f1af5b514a0f13a6a7 operation=products.save role=staff code=FORBIDDEN result=403
+[2026-12-02 12:01:06,581] INFO in __init__: request_id=05197fb4fcea44ff8c0918ddbd21cab6 operation=orders.create role=customer code=INVALID_INPUT result=400
+ok
+test_04_bad_input_and_injection_are_not_sql (test_web_integration.WebIntegrationTests.test_04_bad_input_and_injection_are_not_sql) ... [2026-12-02 12:01:06,582] INFO in __init__: request_id=3ef0b990448748358c8f3e3b7596bfcd operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:07,087] INFO in __init__: request_id=894f5404a2384592b32af39498aad512 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:07,509] INFO in __init__: request_id=f086dd6086d3425cbbd37fe722a4cb41 operation=products.list role=customer code=OK result=200
+[2026-12-02 12:01:07,616] INFO in __init__: request_id=33a630cbcb8d4865bbd6b8444817dc82 operation=usage.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:07,838] INFO in __init__: request_id=9336fd87569947978adef72cffc09646 operation=usage.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:07,891] INFO in __init__: request_id=7dd5abc57ff544c490c3faa20ac5ccc0 operation=usage.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:07,940] INFO in __init__: request_id=da6af1fc8cb34e24ae6cab4dfbc43e3d operation=usage.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:08,125] INFO in __init__: request_id=679cc725db6240efb2b083587e60a621 operation=usage.create role=customer code=INVALID_INPUT result=400
+ok
+test_05_logout_revokes_database_session (test_web_integration.WebIntegrationTests.test_05_logout_revokes_database_session) ... [2026-12-02 12:01:08,126] INFO in __init__: request_id=4a1e1d12ebd346bb82804bf2783a48f1 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:08,604] INFO in __init__: request_id=56f2ed547339488bb801c6a445e7bca2 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:08,643] INFO in __init__: request_id=5a2db6c492b04325a87320f8add7f029 operation=logout role=guest code=OK result=200
+[2026-12-02 12:01:08,694] INFO in __init__: request_id=0ab9702b23a04d5780ec926cba8b97d7 operation=orders.list role=guest code=UNAUTHENTICATED result=401
+ok
+test_06_atomic_create_rejects_second_invalid_item (test_web_integration.WebIntegrationTests.test_06_atomic_create_rejects_second_invalid_item) ... [2026-12-02 12:01:08,695] INFO in __init__: request_id=68078be57045418e9c28960372f8c843 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:09,330] INFO in __init__: request_id=c7f753a3a7e9486889bc354aacb39d38 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:09,797] INFO in __init__: request_id=d805acb1172e4e2fa0dbfc14b025c33d operation=orders.list role=customer code=OK result=200
+[2026-12-02 12:01:10,487] ERROR in dao: database_failure request_id=1e0b99876b154c8d9387184d1228844d operation=orders.create role=customer sqlstate=42000 native_codes=52127
+[2026-12-02 12:01:10,488] INFO in __init__: request_id=1e0b99876b154c8d9387184d1228844d operation=orders.create role=customer code=BUSINESS_RULE result=409
+[2026-12-02 12:01:11,010] INFO in __init__: request_id=1841d5b99c534318a727ed90380ea271 operation=orders.list role=customer code=OK result=200
+ok
+test_07_concurrent_payment_only_credits_once (test_web_integration.WebIntegrationTests.test_07_concurrent_payment_only_credits_once) ... [2026-12-02 12:01:11,012] INFO in __init__: request_id=3479e3ce9028485285d0e09f1ab8f6bb operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:11,483] INFO in __init__: request_id=94d8c322a9c94c318bdc0c52b32e2477 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:12,025] INFO in __init__: request_id=d607b096b1884875a05b62c9e2358715 operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:01:12,028] INFO in __init__: request_id=20316151fcd548fba65dfea51be38290 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:12,029] INFO in __init__: request_id=ee8e25c8120b47b8a5bac9f349bc107a operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:12,503] INFO in __init__: request_id=6b58f947a0234af0bc0bbb4c8a86358e operation=login role=customer code=OK result=200
+[2026-12-02 12:01:12,504] INFO in __init__: request_id=5bba375898434313858e24ed900fe8ab operation=login role=customer code=OK result=200
+[2026-12-02 12:01:13,048] INFO in __init__: request_id=6b4349b23ee6461489756c33aa63f10c operation=orders.pay role=customer code=OK result=200
+[2026-12-02 12:01:13,049] ERROR in dao: database_failure request_id=c4f635a54c2f4be7a796166252dc42e4 operation=orders.pay role=customer sqlstate=42000 native_codes=53131
+[2026-12-02 12:01:13,052] INFO in __init__: request_id=c4f635a54c2f4be7a796166252dc42e4 operation=orders.pay role=customer code=ORDER_ALREADY_PAID result=409
+ok
+test_08_token_values_are_wire_strings (test_web_integration.WebIntegrationTests.test_08_token_values_are_wire_strings) ... [2026-12-02 12:01:13,053] INFO in __init__: request_id=d1fa240c13ba46fdba1f068529065d5c operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:13,520] INFO in __init__: request_id=b95e72668e2044c39b2d103cb7722df5 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:13,893] INFO in __init__: request_id=c876edcd8116483dac6866f4581f9598 operation=products.list role=customer code=OK result=200
+ok
+test_09_connection_failure_is_safe (test_web_integration.WebIntegrationTests.test_09_connection_failure_is_safe) ... [2026-12-02 12:01:13,894] INFO in __init__: request_id=caa920a3aee548708764e9f5b0f25bda operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:14,402] INFO in __init__: request_id=d2876a78c354412f953f8682e3ce867b operation=login role=customer code=OK result=200
+[2026-12-02 12:01:14,404] ERROR in dao: database_failure request_id=3eadbefa8ae746c587cfda596ba69b70 operation=orders.list role=guest sqlstate=OS_IO native_codes=
+[2026-12-02 12:01:14,404] INFO in __init__: request_id=3eadbefa8ae746c587cfda596ba69b70 operation=orders.list role=guest code=DATABASE_UNAVAILABLE result=503
+ok
+test_10_concurrent_consumption_cannot_overdraw (test_web_integration.WebIntegrationTests.test_10_concurrent_consumption_cannot_overdraw) ... [2026-12-02 12:01:14,406] INFO in __init__: request_id=5ea1c3b5e753495f836dca00cca50555 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:14,897] INFO in __init__: request_id=e684ee3d01174e93b48dffd2976e4500 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:15,559] INFO in __init__: request_id=d5080abc4963440aa8ea055ce56248be operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:01:15,960] INFO in __init__: request_id=8d5d6f3c99104ace8abc616a46490bb4 operation=orders.pay role=customer code=OK result=200
+[2026-12-02 12:01:16,525] INFO in __init__: request_id=61c8e6234426417dbfb13d5011fa7c52 operation=balances.list role=customer code=OK result=200
+[2026-12-02 12:01:16,527] INFO in __init__: request_id=c0ff8116bd8943d7ab8ece113b7dfdaf operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:16,527] INFO in __init__: request_id=a2fa783ebcf244b78af557b7ebfea284 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:17,011] INFO in __init__: request_id=ad959d4b30894bfb8b3e61d18ef5f7af operation=login role=customer code=OK result=200
+[2026-12-02 12:01:17,012] INFO in __init__: request_id=401c4603cbb544bf8bf49ace0006cceb operation=login role=customer code=OK result=200
+[2026-12-02 12:01:17,595] INFO in __init__: request_id=3eb3ac1297e54d35bb09db3f018bbb2a operation=usage.create role=customer code=OK result=200
+[2026-12-02 12:01:17,603] ERROR in dao: database_failure request_id=e393308560394a279d081ab5edf591d4 operation=usage.create role=customer sqlstate=42000 native_codes=51956
+[2026-12-02 12:01:17,606] INFO in __init__: request_id=e393308560394a279d081ab5edf591d4 operation=usage.create role=customer code=BUSINESS_RULE result=409
+[2026-12-02 12:01:18,191] INFO in __init__: request_id=b015a38506474f269e9bb5267a3cecd4 operation=balances.list role=customer code=OK result=200
+ok
+test_11_refund_and_consumption_compete_for_same_tokens (test_web_integration.WebIntegrationTests.test_11_refund_and_consumption_compete_for_same_tokens) ... [2026-12-02 12:01:18,193] INFO in __init__: request_id=cb9db9c529734a769ebc2a1e495f4101 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:18,721] INFO in __init__: request_id=9e463314ab394947ad2ce23ca9168088 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:19,393] INFO in __init__: request_id=3a838dbf51df44b9957fafd98a367873 operation=orders.create role=customer code=OK result=200
+[2026-12-02 12:01:19,806] INFO in __init__: request_id=17616e7af9af4b7186dea5876d696926 operation=orders.pay role=customer code=OK result=200
+[2026-12-02 12:01:19,944] INFO in __init__: request_id=86e42c90beb243aa8194e9864e1c5d4e operation=orders.get role=customer code=OK result=200
+[2026-12-02 12:01:19,945] INFO in __init__: request_id=22cce14c41db4e5394744c450be64990 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:19,946] INFO in __init__: request_id=420f1a5168c3470caa84cd1f6161f4b2 operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:20,687] INFO in __init__: request_id=1147396d36b34284a9e4abe0397f6cb9 operation=login role=customer code=OK result=200
+[2026-12-02 12:01:20,687] INFO in __init__: request_id=31eb5f7818cb4c35aa990fef0f3c3b4b operation=login role=customer code=OK result=200
+[2026-12-02 12:01:21,853] ERROR in dao: database_failure request_id=0a81c02d747a47a1a94e57e0a9221225 operation=refunds.request role=customer sqlstate=40001 native_codes=1205
+[2026-12-02 12:01:21,856] INFO in __init__: request_id=0a81c02d747a47a1a94e57e0a9221225 operation=refunds.request role=customer code=TRANSACTION_CONFLICT result=409
+[2026-12-02 12:01:21,870] INFO in __init__: request_id=0c58deef61c14c389816efc8d2930aff operation=usage.create role=customer code=OK result=200
+[2026-12-02 12:01:22,023] INFO in __init__: request_id=f742eedb00cc424ba4e9323a053a96f5 operation=balances.list role=customer code=OK result=200
+ok
+test_database_unavailable_is_sanitized (test_webapp.HttpBoundaryTests.test_database_unavailable_is_sanitized) ... [2026-12-02 12:01:22,050] ERROR in dao: database_failure request_id=618afb4df41e47518d4076db5bee8de8 operation=products.list role=guest sqlstate=OS_IO native_codes=
+[2026-12-02 12:01:22,051] INFO in __init__: request_id=618afb4df41e47518d4076db5bee8de8 operation=products.list role=guest code=DATABASE_UNAVAILABLE result=503
+ok
+test_disconnect_cleanup_does_not_mask_service_unavailable (test_webapp.HttpBoundaryTests.test_disconnect_cleanup_does_not_mask_service_unavailable) ... [2026-12-02 12:01:22,076] ERROR in dao: database_failure request_id=ddc6047f152c4811a2ebc270896a79a8 operation=products.list role=guest sqlstate=08S01 native_codes=
+[2026-12-02 12:01:22,077] WARNING in dao: connection_cleanup_failed request_id=ddc6047f152c4811a2ebc270896a79a8 operation=products.list
+[2026-12-02 12:01:22,079] INFO in __init__: request_id=ddc6047f152c4811a2ebc270896a79a8 operation=products.list role=guest code=DATABASE_UNAVAILABLE result=503
+ok
+test_invalid_operation_not_exposed (test_webapp.HttpBoundaryTests.test_invalid_operation_not_exposed) ... [2026-12-02 12:01:22,104] INFO in __init__: request_id=c475b37c782442d5b251e6f2e83e8cb0 operation=unknown role=guest code=NOT_FOUND result=404
+ok
+test_login_rejects_structured_kind (test_webapp.HttpBoundaryTests.test_login_rejects_structured_kind) ... [2026-12-02 12:01:22,131] INFO in __init__: request_id=d7709e8a517f46cd80b2725cc27d8b4c operation=current_identity role=guest code=OK result=200
+[2026-12-02 12:01:22,135] INFO in __init__: request_id=4e56eb3fd25a45df881387c4a055b571 operation=login role=guest code=INVALID_INPUT result=400
+ok
+test_mutation_requires_csrf_before_database (test_webapp.HttpBoundaryTests.test_mutation_requires_csrf_before_database) ... [2026-12-02 12:01:22,159] INFO in __init__: request_id=8d20bc4fccd94740bc7e4f1c7f49a349 operation=orders.create_15 role=guest code=CSRF_REJECTED result=403
+ok
+test_shell_and_security_headers (test_webapp.HttpBoundaryTests.test_shell_and_security_headers) ... [2026-12-02 12:01:22,193] INFO in __init__: request_id=c41276609e9a46668ff173430a9d82b5 operation=index role=guest code=OK result=200
+ok
+test_unknown_api_is_json (test_webapp.HttpBoundaryTests.test_unknown_api_is_json) ... [2026-12-02 12:01:22,220] INFO in __init__: request_id=87df74b8727743ed9ccad2498c66db6c operation=unknown role=guest code=NOT_FOUND result=404
+ok
+test_extension_uses_guarded_entry_and_own_log (test_week10_prepare.Week10PreparationTests.test_extension_uses_guarded_entry_and_own_log) ... ok
+test_help_exposes_opt_in_without_connecting (test_week10_prepare.Week10PreparationTests.test_help_exposes_opt_in_without_connecting) ... ok
+test_rejects_unbounded_database_before_running_sql (test_week10_prepare.Week10PreparationTests.test_rejects_unbounded_database_before_running_sql) ... ok
+test_explicit_extension_and_narrow_grant (test_week10_sql.Week10SourceTests.test_explicit_extension_and_narrow_grant) ... ok
+test_adjustment_audit_and_same_key_idempotency (test_week10_sql.Week10SqlTests.test_adjustment_audit_and_same_key_idempotency) ... ok
+test_adjustment_ledger_failure_rolls_back_four_tables (test_week10_sql.Week10SqlTests.test_adjustment_ledger_failure_rolls_back_four_tables) ... ok
+test_discount_payment_fifo_partial_refund_and_repeat_refund (test_week10_sql.Week10SqlTests.test_discount_payment_fifo_partial_refund_and_repeat_refund) ... ok
+test_discount_thresholds_and_invalid_values (test_week10_sql.Week10SqlTests.test_discount_thresholds_and_invalid_values) ... ok
+test_draft_amount_overflow_rolls_back_without_partial_order (test_week10_sql.Week10SqlTests.test_draft_amount_overflow_rolls_back_without_partial_order) ... ok
+test_draft_repricing_add_set_delete_and_price_snapshot (test_week10_sql.Week10SqlTests.test_draft_repricing_add_set_delete_and_price_snapshot) ... ok
+test_duplicate_json_fields_are_rejected_at_runtime_boundary (test_week10_sql.Week10SqlTests.test_duplicate_json_fields_are_rejected_at_runtime_boundary) ... ok
+test_invalid_account_product_operator_and_pair_are_rejected (test_week10_sql.Week10SqlTests.test_invalid_account_product_operator_and_pair_are_rejected) ... ok
+test_invalid_quantity_and_reason_do_not_write (test_week10_sql.Week10SqlTests.test_invalid_quantity_and_reason_do_not_write) ... ok
+test_legacy_draft_preserves_zero_discount (test_week10_sql.Week10SqlTests.test_legacy_draft_preserves_zero_discount) ... ok
+test_operation_key_parameter_conflict_rolls_back (test_week10_sql.Week10SqlTests.test_operation_key_parameter_conflict_rolls_back) ... ok
+test_payment_lot_failure_rolls_back_order_balance_and_lots (test_week10_sql.Week10SqlTests.test_payment_lot_failure_rolls_back_order_balance_and_lots) ... ok
+test_refund_ledger_failure_rolls_back_balance_lots_and_refund (test_week10_sql.Week10SqlTests.test_refund_ledger_failure_rolls_back_balance_lots_and_refund) ... ok
+test_replenishment_boundaries_defaults_and_invalid_values (test_week10_sql.Week10SqlTests.test_replenishment_boundaries_defaults_and_invalid_values) ... ok
+test_rounding_is_per_line (test_week10_sql.Week10SqlTests.test_rounding_is_per_line) ... ok
+test_runtime_boundary_rejects_forged_fields_and_structured_quotas (test_week10_sql.Week10SqlTests.test_runtime_boundary_rejects_forged_fields_and_structured_quotas) ... ok
+test_runtime_cannot_execute_internal_week10_objects (test_week10_sql.Week10SqlTests.test_runtime_cannot_execute_internal_week10_objects) ... ok
+test_sales_empty_invalid_and_maximum_end_date (test_week10_sql.Week10SqlTests.test_sales_empty_invalid_and_maximum_end_date) ... ok
+test_sales_inclusive_dates_use_payment_time (test_week10_sql.Week10SqlTests.test_sales_inclusive_dates_use_payment_time) ... ok
+test_sales_two_results_distinct_orders_refunded_and_pending (test_week10_sql.Week10SqlTests.test_sales_two_results_distinct_orders_refunded_and_pending) ... ok
+test_settle_refund_for_single_digit_order_twice (test_week10_sql.Week10SqlTests.test_settle_refund_for_single_digit_order_twice) ... ok
+test_two_connections_payment_credits_exactly_once (test_week10_sql.Week10SqlTests.test_two_connections_payment_credits_exactly_once) ... ok
+test_two_connections_same_key_and_competing_debits (test_week10_sql.Week10SqlTests.test_two_connections_same_key_and_competing_debits) ... ok
+test_underflow_and_bigint_extremes_roll_back (test_week10_sql.Week10SqlTests.test_underflow_and_bigint_extremes_roll_back) ... ok
+test_week10_app_json_and_strict_dates (test_week10_sql.Week10SqlTests.test_week10_app_json_and_strict_dates) ... ok
+test_week10_authorization_and_forged_actor (test_week10_sql.Week10SqlTests.test_week10_authorization_and_forged_actor) ... ok
+test_adjustment_signed_range_and_forgery (test_week10_web.Week10WebTests.test_adjustment_signed_range_and_forgery) ... [2026-12-02 12:01:42,209] INFO in __init__: request_id=0df96cde0ce04f1eb452de0ea6bd7a64 operation=inventory.adjustments.create role=admin code=OK result=200
+[2026-12-02 12:01:42,212] INFO in __init__: request_id=433c6f14420d4721bf55258f123f5f0d operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,215] INFO in __init__: request_id=61ac501b1eb94e4192524919c5d85484 operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,217] INFO in __init__: request_id=bcaf1c99306845d1a19c8b96aeceac57 operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,220] INFO in __init__: request_id=1f101ecdf87a4527b90b761135bd2c2f operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,221] INFO in __init__: request_id=0271279213b841348aafe3ac36f17427 operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,224] INFO in __init__: request_id=9a1aa63786e24d8aa2c6262c86110058 operation=inventory.adjustments.create role=staff code=FORBIDDEN result=403
+ok
+test_dao_binds_week10_parameters_and_preserves_bigint (test_week10_web.Week10WebTests.test_dao_binds_week10_parameters_and_preserves_bigint) ... ok
+test_list_defaults_and_csrf (test_week10_web.Week10WebTests.test_list_defaults_and_csrf) ... [2026-12-02 12:01:42,315] INFO in __init__: request_id=59067db1bd5f4751b1513f5531f28f71 operation=inventory.adjustments.list role=admin code=OK result=200
+[2026-12-02 12:01:42,317] INFO in __init__: request_id=9fe9a6a4b9964acf90dc02c587d862a2 operation=inventory.adjustments.create_2 role=guest code=CSRF_REJECTED result=403
+ok
+test_list_optional_filters (test_week10_web.Week10WebTests.test_list_optional_filters) ... [2026-12-02 12:01:42,337] INFO in __init__: request_id=e0c6cf7c346c430a8dd64b8ce24f4911 operation=inventory.adjustments.list role=admin code=OK result=200
+[2026-12-02 12:01:42,339] INFO in __init__: request_id=7da78bf0856c48d6a6325182b4493161 operation=inventory.adjustments.list role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,340] INFO in __init__: request_id=0994ae4ba2fb42018bbf431d53f44aa5 operation=inventory.adjustments.list role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,342] INFO in __init__: request_id=83c564c57291408091e3ff330cb75739 operation=inventory.adjustments.list role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,344] INFO in __init__: request_id=125216be1cc54af6bcad529c289637fc operation=inventory.adjustments.list role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,346] INFO in __init__: request_id=e21aad98da1147dd81de5ccf5d2740f4 operation=inventory.adjustments.list role=admin code=INVALID_INPUT result=400
+ok
+test_numeric_sql_overflow_is_input_error (test_week10_web.Week10WebTests.test_numeric_sql_overflow_is_input_error) ... ok
+test_order_rejects_client_pricing (test_week10_web.Week10WebTests.test_order_rejects_client_pricing) ... [2026-12-02 12:01:42,385] INFO in __init__: request_id=e445be55f26947549ee15fcc4f4ba382 operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,387] INFO in __init__: request_id=1f4200ea4f934aacb94265e16b568a9f operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,390] INFO in __init__: request_id=9585274c75d34830be655ca88a03251c operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,391] INFO in __init__: request_id=9eaf7af688344fc4baa9e6f2a8679971 operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,393] INFO in __init__: request_id=584db96e92844e769eee812dacb724c3 operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,396] INFO in __init__: request_id=4d3c0b9025ec400c8729c81d799c02df operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,399] INFO in __init__: request_id=e8ec5467541d41eb8ebad50198d1adc4 operation=orders.create role=customer code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,401] INFO in __init__: request_id=8e206c81677d42b9bc931c478a30a2b7 operation=orders.create role=customer code=INVALID_INPUT result=400
+ok
+test_reason_uses_utf16_storage_limit (test_week10_web.Week10WebTests.test_reason_uses_utf16_storage_limit) ... [2026-12-02 12:01:42,421] INFO in __init__: request_id=6129c44835ec480b87ac9692e7a39d41 operation=inventory.adjustments.create role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,425] INFO in __init__: request_id=3e8ea64719b04bfab4a9105c9b9230b4 operation=inventory.adjustments.create role=admin code=OK result=200
+ok
+test_recommendation_bigint_and_optional_minimum (test_week10_web.Week10WebTests.test_recommendation_bigint_and_optional_minimum) ... [2026-12-02 12:01:42,450] INFO in __init__: request_id=a5d8c27b201146d085816c4fd6b616d1 operation=restocks.recommendation role=staff code=OK result=200
+[2026-12-02 12:01:42,452] INFO in __init__: request_id=02e827617a304c678ea1259649b5a9e0 operation=restocks.recommendation role=admin code=INVALID_INPUT result=400
+ok
+test_sales_validates_dates_and_roles (test_week10_web.Week10WebTests.test_sales_validates_dates_and_roles) ... [2026-12-02 12:01:42,472] INFO in __init__: request_id=cb73abf751604288a0f15a6d536682e0 operation=reports.sales role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,474] INFO in __init__: request_id=0359ade739f04744a45d604217f682d5 operation=reports.sales role=admin code=INVALID_INPUT result=400
+[2026-12-02 12:01:42,477] INFO in __init__: request_id=eec13d27efde4adfb609f7821923f518 operation=reports.sales role=staff code=OK result=200
+[2026-12-02 12:01:42,480] INFO in __init__: request_id=bdfc6a9cd0654fef810d5199ef4b3b7e operation=reports.sales role=customer code=FORBIDDEN result=403
+ok
+test_week10_bigint_list_total_preserves_precision (test_week10_web.Week10WebTests.test_week10_bigint_list_total_preserves_precision) ... ok
+test_wire_precision_and_errors (test_week10_web.Week10WebTests.test_wire_precision_and_errors) ... ok
+test_app_entries_set_actor_for_audit (test_week11_12_sql.Week11And12SourceTests.test_app_entries_set_actor_for_audit) ... ok
+test_old_entries_delegate_to_week12_transactions (test_week11_12_sql.Week11And12SourceTests.test_old_entries_delegate_to_week12_transactions) ... ok
+test_product_category_assignments_follow_product_lifecycle (test_week11_12_sql.Week11And12SourceTests.test_product_category_assignments_follow_product_lifecycle) ... ok
+test_triggers_handle_multiple_rows (test_week11_12_sql.Week11And12SourceTests.test_triggers_handle_multiple_rows) ... ok
+test_window_queries_cover_three_kinds (test_week11_12_sql.Week11And12SourceTests.test_window_queries_cover_three_kinds) ... ok
+test_category_cycle_is_rejected (test_week11_12_sql.Week11And12SqlTests.test_category_cycle_is_rejected) ... ok
+test_category_maintenance_script_cases_all_pass (test_week11_12_sql.Week11And12SqlTests.test_category_maintenance_script_cases_all_pass) ... ok
+test_descendants_for_each_node_kind (test_week11_12_sql.Week11And12SqlTests.test_descendants_for_each_node_kind) ... ok
+test_read_only_scripts_run (test_week11_12_sql.Week11And12SqlTests.test_read_only_scripts_run) ... ok
+test_transaction_script_cases_all_pass (test_week11_12_sql.Week11And12SqlTests.test_transaction_script_cases_all_pass) ... ok
+test_trigger_script_cases_all_pass (test_week11_12_sql.Week11And12SqlTests.test_trigger_script_cases_all_pass) ... ok
+test_manual_stock_timeouts_do_not_commit_restock (test_week13_sql.Week13ReviewTests.test_manual_stock_timeouts_do_not_commit_restock) ... ok
+test_provider_aliases_use_one_inventory_lock (test_week13_sql.Week13ReviewTests.test_provider_aliases_use_one_inventory_lock) ... ok
+test_web_restock_conflict_precedes_driver_timeout (test_week13_sql.Week13ReviewTests.test_web_restock_conflict_precedes_driver_timeout) ... [2026-12-02 12:02:01,477] ERROR in dao: database_failure request_id=58c0c771af454a1cb1d976d635fc762c operation=restocks.complete role=admin sqlstate=42000 native_codes=55010
+[2026-12-02 12:02:01,480] INFO in __init__: request_id=58c0c771af454a1cb1d976d635fc762c operation=restocks.complete role=admin code=INVENTORY_BUSY result=409
+ok
+
+----------------------------------------------------------------------
+Ran 135 tests in 97.870s
+
+OK

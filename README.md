@@ -14,9 +14,11 @@
 | **13** | 写入等待、读取隔离级别对照、反序死锁与同序更新、订单并发竞购 | [双会话脚本](sql/week13/README.md)、[第13周报告](report/week13_report.md) |
 
 第10周专项验证 **40项通过**。第12周隔离验收批次 `WebXY1124D` 中，商品分类维护 **6/6**、第11周触发器 **14/14**、第12周事务 **14/14**，全量 Python **126项通过、0跳过**；[原始验收记录](result/week12/WebXY1124D/README.md)。
-第13周正式批次 `WebW13Run03` 完成全量 Python **126 项通过、0 跳过**，并验证双会话等待、隔离、死锁与竞购；后续 `WebW13Fix01` 完成新增专项3/3、并发实验和事务14/14复验。见[正式验收](result/week13/WebW13Run03/README.md)及[审查修复复验](result/week13/WebW13Fix01/README.md)。最终批次 **WebW13Final01** 从空库安装当前完整版本，统一运行 **129项 Python 测试全部通过、0跳过**，5类并发场景、触发器14/14、事务14/14、分类维护6/6及 Ruff 检查均通过；见[统一复验](result/week13/WebW13Final01/README.md)。第13周后业务复查修复了上游额度耗尽账号补货后的状态恢复和 Web 错误提示，最新批次 **WebW13Restock2** 从空库构建并完成 **134项全量测试、0跳过**，5类并发场景、触发器14/14、事务14/14、分类6/6及 Ruff 均通过；见[最终验收](result/week13/WebW13Restock2/README.md)。
+第13周正式批次 `WebW13Run03` 完成全量 Python **126 项通过、0 跳过**，并验证双会话等待、隔离、死锁与竞购；后续 `WebW13Fix01` 完成新增专项3/3、并发实验和事务14/14复验。见[正式验收](result/week13/WebW13Run03/README.md)及[审查修复复验](result/week13/WebW13Fix01/README.md)。最终批次 **WebW13Final01** 从空库安装当前完整版本，统一运行 **129项 Python 测试全部通过、0跳过**，5类并发场景、触发器14/14、事务14/14、分类维护6/6及 Ruff 检查均通过；见[统一复验](result/week13/WebW13Final01/README.md)。第13周后业务复查修复了上游额度耗尽账号补货后的状态恢复和 Web 错误提示，补货修复批次 **WebW13Restock2** 从空库构建并完成 **134项全量测试、0跳过**，5类并发场景、触发器14/14、事务14/14、分类6/6及 Ruff 均通过；见[最终验收](result/week13/WebW13Restock2/README.md)。
 
 [第三阶段组内分工](docs/team_division.md) · [AI使用文档](docs/ai使用文档.md) · [AI详细日志](docs/ai_usage_log.md)
+
+提交前复查修复了下单失败后重试误用旧数量，以及一位数订单退款无法模拟结算。新批次从空库运行 135 项回归全部通过、0 跳过，Edge 下单专项 7 项通过。 [提交前复验](result/week13/WebW13C02115943/README.md)
 
 ## 第10周对象及人工核验
 
