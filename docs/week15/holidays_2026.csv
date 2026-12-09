@@ -1,0 +1,13 @@
+sales_date,day_type,holiday_name
+2026-09-20,adjusted_workday,国庆调休
+2026-09-25,holiday,中秋节
+2026-09-26,holiday,中秋节
+2026-09-27,holiday,中秋节
+2026-10-01,holiday,国庆节
+2026-10-02,holiday,国庆节
+2026-10-03,holiday,国庆节
+2026-10-04,holiday,国庆节
+2026-10-05,holiday,国庆节
+2026-10-06,holiday,国庆节
+2026-10-07,holiday,国庆节
+2026-10-10,adjusted_workday,国庆调休

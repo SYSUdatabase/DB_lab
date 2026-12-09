@@ -178,3 +178,5 @@ SQL/API和页面已分步本地提交。提交前diff检查曾提示sql/app/week
 - 静态审查第 14、15 周任务讲解、`agent.md`、`README.md`、`sql/week10/function.sql`、`sql/week12/order_transaction.sql`、`sql/app/dashboard_recent_data.sql` 和 `tools/app_prepare.py`。本地 `main` 起点为 `1292630`。第 12 周支付过程按系统时间写 `paid_at`，现有大屏样例不能替代历史销量输入。
 - 用户指定本轮产出为执行计划。AI 提议用只读投影和固定参考查询评估两轮生成 SQL，在独立数据库批次保存合成历史，按支付日与既有毛销量口径生成按日期切分的数据集。修改 `plan/week14-15-data-analysis-plan.md`、`ROADMAP.md` 及两份 AI 记录。验收限日期算术、题数、相对链接和 `git diff --check`。未执行数据库、模型及数据集验证。 [执行计划](../plan/week14-15-data-analysis-plan.md)
 - PowerShell 检查确认题号连续覆盖 Q01–Q14，日期分割为 72 天和 18 天，计划内相对链接可解析，`git diff --cached --check` 退出码为 0。
+- 执行阶段先加 `tests/test_week14.py` 和 `tests/test_week15.py`，用 unittest 定向发现确认两项因对应实现尚不存在而失败，退出码 1。首次准备后缀超过建库工具的 12 位上限且在建库前被拒，调整为 `WebW14` 或 `WebW15` 加八位日期时间，重新以独立批次启动。检查模型配置只读取环境变量名称，未发现已配置的模型 API。
+- 第 15 周实现 `sql/week15/install.sql`、`tools/week15_seed.py`、`docs/week15/holidays_2026.csv`。在 WebW1509102829、WebW15R09102950 安装并运行种子程序，退出码 0；两个批次的输入 SHA-256 均为 3f8cae82037cf36f3082f295fb21b79e6686dddc46688d35f36ec66b4c7caa45。种子重复执行时核对已有数据签名。
