@@ -1,0 +1,587 @@
+{
+  "database": "TokenHubDB_v11_WebW14C09103555",
+  "snapshot_sha256": "45724ec464cc8a5452eb9fa2fff90d373451d5e14c95724f51358c683e9abf22",
+  "references": {
+    "Q01": "SELECT product_id,name,price FROM w14.Products\n WHERE status='active'\n ORDER BY price,product_id;",
+    "Q02": "SELECT TOP (1) product_id,name,token_amount FROM w14.Products\n WHERE status='active' AND model_provider='Other'\n ORDER BY token_amount DESC,product_id;",
+    "Q03": "SELECT model_provider,COUNT_BIG(*) AS active_products FROM w14.Products\n WHERE status='active'\n GROUP BY model_provider ORDER BY model_provider;",
+    "Q04": "SELECT order_id,created_at FROM w14.Orders\n WHERE status='pending' AND created_at>='20260701' AND created_at<'20260901'\n ORDER BY created_at,order_id;",
+    "Q05": "SELECT d.product_id,p.name,d.quantity,d.subtotal\n FROM w14.OrderDetails d JOIN w14.Products p ON p.product_id=d.product_id\n WHERE d.order_id=1\n ORDER BY d.product_id;",
+    "Q06": "SELECT CONVERT(date,paid_at) AS sales_date,COUNT_BIG(*) AS order_count\n FROM w14.Orders WHERE paid_at>='20260701' AND paid_at<'20260901'\n AND status IN ('paid','partially_refunded','refunded')\n GROUP BY CONVERT(date,paid_at) ORDER BY sales_date;",
+    "Q07": "SELECT d.product_id,p.name,SUM(CONVERT(bigint,d.quantity)) AS sales_quantity,\n SUM(CONVERT(decimal(38,2),d.subtotal)) AS sales_amount\n FROM w14.Orders o JOIN w14.OrderDetails d ON d.order_id=o.order_id\n JOIN w14.Products p ON p.product_id=d.product_id\n WHERE o.paid_at>='20260701' AND o.paid_at<'20260901'\n AND o.status IN ('paid','partially_refunded','refunded')\n GROUP BY d.product_id,p.name ORDER BY d.product_id;",
+    "Q08": "SELECT a.account_id,a.provider,i.current_quota,a.safety_threshold\n FROM w14.UpstreamAccount a JOIN w14.Inventory i ON i.account_id=a.account_id\n WHERE a.status='active' AND a.created_at<='2026-08-31T23:59:59'\n AND (a.expires_at IS NULL OR a.expires_at>'2026-08-31T23:59:59')\n AND i.current_quota<a.safety_threshold\n ORDER BY a.account_id;",
+    "Q09": "SELECT a.provider,SUM(CONVERT(bigint,l.tokens_used)) AS customer_tokens,\n SUM(CONVERT(bigint,l.upstream_tokens_consumed)) AS upstream_tokens\n FROM w14.TokenUsageLogs l JOIN w14.UpstreamAccount a ON a.account_id=l.account_id\n WHERE l.used_at>='20260701' AND l.used_at<'20260901'\n GROUP BY a.provider ORDER BY a.provider;",
+    "Q10": "SELECT payout_state,COUNT_BIG(*) AS order_count,\n SUM(CONVERT(decimal(38,2),refund_amount)) AS refund_amount\n FROM w14.RefundLedger WHERE requested_at>='20260701' AND requested_at<'21000101'\n GROUP BY payout_state ORDER BY payout_state;",
+    "Q11": "SELECT p.product_id,p.name FROM w14.Products p\n WHERE p.status='active' AND NOT EXISTS (\n  SELECT 1 FROM w14.OrderDetails d JOIN w14.Orders o ON o.order_id=d.order_id\n  WHERE d.product_id=p.product_id AND o.paid_at>='20260701' AND o.paid_at<'20260901'\n  AND o.status IN ('paid','partially_refunded','refunded')\n ) ORDER BY p.product_id;",
+    "Q12": "SELECT order_id,COUNT_BIG(DISTINCT product_id) AS product_count FROM w14.OrderDetails\n GROUP BY order_id HAVING COUNT_BIG(DISTINCT product_id)>=2 ORDER BY order_id;",
+    "Q13": "WITH sales AS (\n SELECT p.model_provider,d.product_id,p.name,SUM(CONVERT(bigint,d.quantity)) AS sales_quantity\n FROM w14.OrderDetails d JOIN w14.Orders o ON d.order_id=o.order_id\n JOIN w14.Products p ON p.product_id=d.product_id\n WHERE o.paid_at>='20260703' AND o.paid_at<'20260704'\n AND o.status IN ('paid','partially_refunded','refunded')\n GROUP BY p.model_provider,d.product_id,p.name\n), ranked AS (\n SELECT *,DENSE_RANK() OVER(PARTITION BY model_provider ORDER BY sales_quantity DESC) AS rank_in_provider\n FROM sales\n)\nSELECT model_provider,product_id,name,sales_quantity FROM ranked\n WHERE rank_in_provider=1 ORDER BY model_provider,product_id;",
+    "Q14": "WITH ranked AS (\n SELECT d.product_id,o.order_id,o.paid_at,\n ROW_NUMBER() OVER(PARTITION BY d.product_id ORDER BY o.paid_at DESC,o.order_id DESC) AS latest\n FROM w14.OrderDetails d JOIN w14.Orders o ON d.order_id=o.order_id\n WHERE o.paid_at>='20260701' AND o.paid_at<'20260901'\n AND o.status IN ('paid','partially_refunded','refunded')\n)\nSELECT product_id,order_id,paid_at FROM ranked WHERE latest=1 ORDER BY product_id;"
+  },
+  "results": {
+    "Q01": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 12,
+        "sample": [
+          [
+            "8",
+            "Gemini 100K Token包",
+            "1.90"
+          ],
+          [
+            "1",
+            "OpenAI 50K Token包",
+            "3.90"
+          ],
+          [
+            "18",
+            "W14 Other 41K",
+            "4.10"
+          ],
+          [
+            "19",
+            "W14 Other 65K",
+            "6.50"
+          ],
+          [
+            "2",
+            "OpenAI 100K Token包",
+            "6.90"
+          ],
+          [
+            "5",
+            "Claude 100K Token包",
+            "6.90"
+          ],
+          [
+            "9",
+            "Gemini 500K Token包",
+            "7.90"
+          ],
+          [
+            "10",
+            "Gemini 1M Token包",
+            "14.90"
+          ],
+          [
+            "3",
+            "OpenAI 500K Token包",
+            "31.90"
+          ],
+          [
+            "6",
+            "Claude 500K Token包",
+            "31.90"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 12
+    },
+    "Q02": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 1,
+        "sample": [
+          [
+            "19",
+            "W14 Other 65K",
+            "65000"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 1
+    },
+    "Q03": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 4,
+        "sample": [
+          [
+            "Claude",
+            "3"
+          ],
+          [
+            "Gemini",
+            "3"
+          ],
+          [
+            "OpenAI",
+            "4"
+          ],
+          [
+            "Other",
+            "2"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 4
+    },
+    "Q04": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 7,
+        "sample": [
+          [
+            "112",
+            "2026-07-01 00:00:00"
+          ],
+          [
+            "10",
+            "2026-07-06 21:15:38"
+          ],
+          [
+            "19",
+            "2026-07-13 15:42:12"
+          ],
+          [
+            "36",
+            "2026-07-27 20:39:54"
+          ],
+          [
+            "38",
+            "2026-07-29 15:20:10"
+          ],
+          [
+            "43",
+            "2026-08-04 11:48:57"
+          ],
+          [
+            "64",
+            "2026-08-24 09:15:52"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 7
+    },
+    "Q05": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 2,
+        "sample": [
+          [
+            "4",
+            "OpenAI 1M Token包",
+            "1",
+            "59.90"
+          ],
+          [
+            "5",
+            "Claude 100K Token包",
+            "1",
+            "6.90"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 2
+    },
+    "Q06": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 41,
+        "sample": [
+          [
+            "2026-07-01",
+            "2"
+          ],
+          [
+            "2026-07-03",
+            "4"
+          ],
+          [
+            "2026-07-04",
+            "3"
+          ],
+          [
+            "2026-07-07",
+            "1"
+          ],
+          [
+            "2026-07-08",
+            "1"
+          ],
+          [
+            "2026-07-09",
+            "1"
+          ],
+          [
+            "2026-07-10",
+            "3"
+          ],
+          [
+            "2026-07-12",
+            "1"
+          ],
+          [
+            "2026-07-13",
+            "2"
+          ],
+          [
+            "2026-07-14",
+            "2"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 41
+    },
+    "Q07": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 10,
+        "sample": [
+          [
+            "1",
+            "OpenAI 50K Token包",
+            "15",
+            "58.50"
+          ],
+          [
+            "2",
+            "OpenAI 100K Token包",
+            "11",
+            "75.90"
+          ],
+          [
+            "3",
+            "OpenAI 500K Token包",
+            "22",
+            "701.80"
+          ],
+          [
+            "4",
+            "OpenAI 1M Token包",
+            "11",
+            "658.90"
+          ],
+          [
+            "5",
+            "Claude 100K Token包",
+            "15",
+            "103.50"
+          ],
+          [
+            "6",
+            "Claude 500K Token包",
+            "13",
+            "414.70"
+          ],
+          [
+            "7",
+            "Claude 1M Token包",
+            "13",
+            "778.70"
+          ],
+          [
+            "8",
+            "Gemini 100K Token包",
+            "10",
+            "19.00"
+          ],
+          [
+            "9",
+            "Gemini 500K Token包",
+            "11",
+            "86.90"
+          ],
+          [
+            "10",
+            "Gemini 1M Token包",
+            "18",
+            "268.20"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 10
+    },
+    "Q08": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 1,
+        "sample": [
+          [
+            "18",
+            "Other",
+            "100",
+            "200"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 1
+    },
+    "Q09": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 3,
+        "sample": [
+          [
+            "Claude",
+            "1080600",
+            "1296720"
+          ],
+          [
+            "Gemini",
+            "1112200",
+            "1334640"
+          ],
+          [
+            "OpenAI",
+            "1116000",
+            "1339200"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 3
+    },
+    "Q10": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 2,
+        "sample": [
+          [
+            "awaiting_transfer",
+            "1",
+            "4.10"
+          ],
+          [
+            "settled",
+            "1",
+            "6.50"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 2
+    },
+    "Q11": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 2,
+        "sample": [
+          [
+            "18",
+            "W14 Other 41K"
+          ],
+          [
+            "19",
+            "W14 Other 65K"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 2
+    },
+    "Q12": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 68,
+        "sample": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "2"
+          ],
+          [
+            "5",
+            "3"
+          ],
+          [
+            "6",
+            "2"
+          ],
+          [
+            "7",
+            "2"
+          ],
+          [
+            "8",
+            "2"
+          ],
+          [
+            "9",
+            "2"
+          ],
+          [
+            "10",
+            "2"
+          ],
+          [
+            "11",
+            "3"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 68
+    },
+    "Q13": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 4,
+        "sample": [
+          [
+            "Claude",
+            "6",
+            "Claude 500K Token包",
+            "3"
+          ],
+          [
+            "Gemini",
+            "10",
+            "Gemini 1M Token包",
+            "3"
+          ],
+          [
+            "OpenAI",
+            "1",
+            "OpenAI 50K Token包",
+            "1"
+          ],
+          [
+            "OpenAI",
+            "2",
+            "OpenAI 100K Token包",
+            "1"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 4
+    },
+    "Q14": {
+      "raw": {
+        "status": "correct",
+        "row_match": true,
+        "rows": 10,
+        "sample": [
+          [
+            "1",
+            "73",
+            "2026-08-29 10:26:11"
+          ],
+          [
+            "2",
+            "76",
+            "2026-08-31 15:38:18"
+          ],
+          [
+            "3",
+            "72",
+            "2026-08-27 17:30:40"
+          ],
+          [
+            "4",
+            "69",
+            "2026-08-25 20:52:08"
+          ],
+          [
+            "5",
+            "75",
+            "2026-08-31 09:44:18"
+          ],
+          [
+            "6",
+            "73",
+            "2026-08-29 10:26:11"
+          ],
+          [
+            "7",
+            "72",
+            "2026-08-27 17:30:40"
+          ],
+          [
+            "8",
+            "76",
+            "2026-08-31 15:38:18"
+          ],
+          [
+            "9",
+            "61",
+            "2026-08-20 12:20:47"
+          ],
+          [
+            "10",
+            "75",
+            "2026-08-31 09:44:18"
+          ]
+        ],
+        "issue": "用户在本对话批准第二轮 14 条只读执行。"
+      },
+      "edited": {
+        "status": "missing_sql"
+      },
+      "reference_rows": 10
+    }
+  },
+  "total": 14,
+  "executed": 14,
+  "correct": 14,
+  "pending_reviews": 0,
+  "regressions": []
+}

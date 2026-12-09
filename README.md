@@ -8,7 +8,7 @@
 
 两周都以现有第 10–13 周数据库为基线，分别使用全新 WebW14、WebW15 批次。按各周入口完成安装、验证和[按 RunId 清理](#每次复现后的清理按-runid)。全量回归中的第 13 周测试使用独立 WebW13 批次。
 
-- 第 14 周自然语言转 SQL。参考查询已验收，正式实验采用 Codex 直接生成两轮 SQL，人工核对后执行。 [执行计划](plan/week14-15-data-analysis-plan.md) · [SQL 核验](sql/week14/README.md)
+- 第 14 周自然语言转 SQL。Codex 两轮各生成 14 条，人工批准后在同一冻结库只读执行，两轮均 14/14 与参考结果一致，退化 0 题。 [验收报告](report/week14_report.md) · [SQL 核验](sql/week14/README.md)
 - 第 15 周套餐日销量。4 个套餐共 360 行，训练集 288 行，测试集 72 行；两个空库批次导出内容一致。 [复现命令](sql/week15/README.md) · [口径、数据与对账](report/week15_report.md)
 
 ## 第三阶段成果与证据
