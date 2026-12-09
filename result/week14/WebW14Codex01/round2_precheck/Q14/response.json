@@ -1,0 +1,4 @@
+{
+  "sql": "WITH Latest AS (\n    SELECT d.product_id, o.order_id, o.paid_at,\n           ROW_NUMBER() OVER (PARTITION BY d.product_id\n               ORDER BY o.paid_at DESC, o.order_id DESC) AS position\n    FROM w14.Orders AS o\n    JOIN w14.OrderDetails AS d ON d.order_id = o.order_id\n    WHERE o.paid_at >= '20260701' AND o.paid_at < '20260901'\n      AND o.status IN ('paid', 'refunded', 'partially_refunded')\n)\nSELECT product_id, order_id, paid_at\nFROM Latest\nWHERE position = 1\nORDER BY product_id;",
+  "explanation": "先限定窗口内的成交，再按商品选择支付时间最新的订单；时间相同取订单编号最大者。"
+}

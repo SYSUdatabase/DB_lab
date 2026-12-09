@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT a.provider, SUM(CONVERT(bigint, u.tokens_used)) AS customer_tokens,\n       SUM(CONVERT(bigint, u.upstream_tokens_consumed)) AS upstream_tokens\nFROM w14.TokenUsageLogs AS u\nJOIN w14.UpstreamAccount AS a ON a.account_id = u.account_id\nWHERE u.used_at >= '20260701' AND u.used_at < '20260901'\nGROUP BY a.provider\nORDER BY a.provider;",
+  "explanation": "按调用时间过滤，经实际账号归属供应商，各自汇总客户 Token 和上游 Token。"
+}

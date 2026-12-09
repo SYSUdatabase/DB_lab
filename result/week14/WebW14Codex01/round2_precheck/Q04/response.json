@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT o.order_id, o.created_at\nFROM w14.Orders AS o\nWHERE o.created_at >= '20260701' AND o.created_at < '20260901'\n  AND o.status = 'pending'\nORDER BY o.created_at, o.order_id;",
+  "explanation": "使用创建时间的半开区间，仅查询待支付订单。"
+}

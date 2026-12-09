@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT CONVERT(date, o.paid_at) AS paid_date, COUNT_BIG(*) AS order_count\nFROM w14.Orders AS o\nWHERE o.paid_at >= '20260701' AND o.paid_at < '20260901'\n  AND o.status IN ('paid', 'refunded', 'partially_refunded')\nGROUP BY CONVERT(date, o.paid_at)\nORDER BY paid_date;",
+  "explanation": "订单表每单一行，按支付日分组；统计包含之后退款的成交订单。"
+}

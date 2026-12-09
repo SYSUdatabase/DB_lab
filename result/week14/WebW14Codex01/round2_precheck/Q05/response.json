@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT d.product_id, p.name, d.quantity, d.subtotal\nFROM w14.OrderDetails AS d\nJOIN w14.Products AS p ON d.product_id = p.product_id\nWHERE d.order_id = 1\nORDER BY d.product_id;",
+  "explanation": "通过商品编号取得名称，份数和成交小计使用该订单明细保存的数值。"
+}

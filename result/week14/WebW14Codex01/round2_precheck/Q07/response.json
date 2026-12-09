@@ -1,0 +1,4 @@
+{
+  "sql": "WITH Totals AS (\n    SELECT d.product_id, SUM(CONVERT(bigint, d.quantity)) AS units,\n           SUM(d.subtotal) AS gross_amount\n    FROM w14.OrderDetails AS d\n    JOIN w14.Orders AS o ON d.order_id = o.order_id\n    WHERE o.paid_at >= '20260701' AND o.paid_at < '20260901'\n      AND o.status IN ('paid', 'refunded', 'partially_refunded')\n    GROUP BY d.product_id\n)\nSELECT t.product_id, p.name, t.units, t.gross_amount\nFROM Totals AS t JOIN w14.Products AS p ON p.product_id = t.product_id\nORDER BY t.product_id;",
+  "explanation": "先按商品汇总窗口内成交的明细份数和保存的小计，再通过商品主键取得名称。"
+}

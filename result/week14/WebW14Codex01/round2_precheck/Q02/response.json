@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT TOP (1) p.product_id, p.name, p.token_amount\nFROM w14.Products AS p\nWHERE p.status = 'active' AND p.model_provider = 'Other'\nORDER BY p.token_amount DESC, p.product_id ASC;",
+  "explanation": "限定 Other 在售套餐，按每份 Token 降序和商品编号升序后取首行。"
+}

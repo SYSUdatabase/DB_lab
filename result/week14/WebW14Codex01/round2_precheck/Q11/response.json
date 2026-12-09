@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT p.product_id, p.name\nFROM w14.Products AS p\nWHERE p.status = 'active'\n  AND NOT EXISTS (\n      SELECT 1 FROM w14.OrderDetails AS d\n      JOIN w14.Orders AS o ON o.order_id = d.order_id\n      WHERE d.product_id = p.product_id\n        AND o.paid_at >= '20260701' AND o.paid_at < '20260901'\n        AND o.status IN ('paid', 'refunded', 'partially_refunded')\n  )\nORDER BY p.product_id;",
+  "explanation": "保留在售商品，并排除在支付窗口内存在任意成交明细的商品。"
+}

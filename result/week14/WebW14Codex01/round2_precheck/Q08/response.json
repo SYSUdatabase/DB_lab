@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT a.account_id, a.provider, i.current_quota, a.safety_threshold\nFROM w14.UpstreamAccount AS a\nJOIN w14.Inventory AS i ON i.account_id = a.account_id\nWHERE a.status = 'active' AND a.created_at <= '2026-08-31T23:59:59'\n  AND (a.expires_at > '2026-08-31T23:59:59' OR a.expires_at IS NULL)\n  AND i.current_quota < a.safety_threshold\nORDER BY a.account_id;",
+  "explanation": "使用账号主键连接库存，排除恰好到期的账号，额度须严格低于阈值。"
+}

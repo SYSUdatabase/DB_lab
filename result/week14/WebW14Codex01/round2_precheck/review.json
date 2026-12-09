@@ -1,0 +1,100 @@
+{
+  "Q01": {
+    "decision": "pending",
+    "sha256": "17fbc8ed1d4492b94ee668fbbb7e9024ca9b631812b767b3994bed0e025d32b6",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q02": {
+    "decision": "pending",
+    "sha256": "d25e715f0ca8a9468cc28b28bb7043d2783c690e6318d73ad94a9d5963280961",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q03": {
+    "decision": "pending",
+    "sha256": "8293ea5aff746997c9e1230a75bd35ec73c210a3cc84d5abc7ac44c511032ed9",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q04": {
+    "decision": "pending",
+    "sha256": "872e5890510256921f8a9c35c02ad9a8df3bc5de84d3df9eb4d7c0f67d00d5ff",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q05": {
+    "decision": "pending",
+    "sha256": "f11cd98f60ef5215387140340e06ff53c99b1e57996a17a888cad0a591ecd191",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q06": {
+    "decision": "pending",
+    "sha256": "6f71e264c4dae0b9910baea9ad81f94cb4cad5965cfa6abdf8dbdafa430d7c1f",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q07": {
+    "decision": "pending",
+    "sha256": "11c1ce1a9604f33a24ee9369002b34c2d2120c60db3bb99fec5f603394b1afd5",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q08": {
+    "decision": "pending",
+    "sha256": "ce62edd34e6d18a19565c8c319f30bf1333066be64c5f968d611145f04efe2ae",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q09": {
+    "decision": "pending",
+    "sha256": "b01941e55622237de9fa73ece778b2056a0d7959b9275bc6e4700fe3becf3c30",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q10": {
+    "decision": "pending",
+    "sha256": "b568a9ba2ec9e3a69e9dbe0335a09c4ea631645dbcff766e19a66ad7182e3000",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q11": {
+    "decision": "pending",
+    "sha256": "e5ce46d099aba8c324b5a4f23826311b607124bc019f16a77e7e2207e144ee62",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q12": {
+    "decision": "pending",
+    "sha256": "11134ba1217558f451be51c33202cab104f1bf873dec6beb0cb9db2da065820b",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q13": {
+    "decision": "pending",
+    "sha256": "da1e7bafd9aef0b7bcb19e65a8c90fa4489856f68110ab2b6348a9a97c41bc66",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  },
+  "Q14": {
+    "decision": "pending",
+    "sha256": "c3ad409e4edac7f6b19f03fcbdec41bf62db3f2d794198b1d309315b949c9644",
+    "reviewer": "",
+    "issue": "",
+    "semantic_error": false
+  }
+}

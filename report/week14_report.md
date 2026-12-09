@@ -4,7 +4,7 @@
 
 批次 `WebW14Codex01` 已在独立 Codex 上下文中生成首轮 14 条 SQL。每题保存完整输入、原始响应及原样提取的 SQL。正式对照使用 `WebW14C09103555` 的冻结样本，已重新验证只读权限并执行 14 条参考查询，快照 SHA-256 与前次一致。 [执行计划](../plan/week14-15-data-analysis-plan.md) · [参考结果](../result/week14/WebW14Codex01/reference_check.json)
 
-首轮人工复核可直接打开下表中的原始 SQL。AI 静态核对建议 14 条均可进入只读评估，实际正确性待执行比对。
+下表列出首轮原始 SQL 和逐题核对点。首轮 14 条均已获用户批准并完成只读评估。
 
 | SQL | 核对点 |
 |---|---|
@@ -23,7 +23,13 @@
 | [Q13](../result/week14/WebW14Codex01/round1/Q13/raw.sql) | 先聚合再按供应商排名，保留并列第一 |
 | [Q14](../result/week14/WebW14Codex01/round1/Q14/raw.sql) | 每个商品最近一次支付，同秒按订单编号降序 |
 
-模型候选待[人工核对](../result/week14/WebW14Codex01/round1/review.json)。首轮执行结论用于修订第二轮提示。
+## 两轮对账
+
+首轮由用户批准 14 条只读执行，Codex 代录审批。以 `week14_reader` 在 `WebW14C09103555` 执行并复验，14 条候选的行值和排序均与参考查询一致。 [首轮审批](../result/week14/WebW14Codex01/round1/review.json) · [首轮评估](../result/week14/WebW14Codex01/round1/evaluation.json)
+
+首轮未发现错误，第二轮提示补充日期字段、汇总粒度、连接基数和并列顺序的自检要求。工作区中原有的次轮预检在可见首轮内容的 Codex 上下文生成，其记录已移入 `round2_precheck`。正式次轮按修订提示在独立上下文生成。 [修订提示](../docs/week14/prompt_codex_v2.md) · [原次轮预检](../result/week14/WebW14Codex01/round2_precheck/ai_evaluation.json)
+
+样本没有跨日支付和同商品同秒支付。首轮 Q06 按支付日期筛选和汇总，Q14 对相同支付时间按订单编号降序择一，均已核对 SQL 逻辑。
 
 ## Ollama 预实验
 

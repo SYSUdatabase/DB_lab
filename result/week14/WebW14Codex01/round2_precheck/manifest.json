@@ -1,0 +1,8 @@
+{
+  "provider": "Codex",
+  "template_sha256": "63777e9cc949e64dda554be95d2cb102df52c8feee79cb9cb623713e3837980f",
+  "schema_sha256": "202ef0d29e4698508f107e18d56fc477049c6faf801abec3e5467e843d0bfd9d",
+  "questions_sha256": "4d490d2a348e27027c5581068da962d972af6dde18183ee611548da0647cf324",
+  "model_version": "not exposed",
+  "generation_context": "current Codex context; first round visible"
+}

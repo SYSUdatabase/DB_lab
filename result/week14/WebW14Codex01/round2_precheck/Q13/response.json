@@ -1,0 +1,4 @@
+{
+  "sql": "WITH Demand AS (\n    SELECT p.model_provider, d.product_id, p.name,\n           SUM(CONVERT(bigint, d.quantity)) AS units\n    FROM w14.OrderDetails AS d\n    JOIN w14.Orders AS o ON o.order_id = d.order_id\n    JOIN w14.Products AS p ON p.product_id = d.product_id\n    WHERE o.paid_at >= '20260703' AND o.paid_at < '20260704'\n      AND o.status IN ('paid', 'refunded', 'partially_refunded')\n    GROUP BY p.model_provider, d.product_id, p.name\n), RankedDemand AS (\n    SELECT model_provider, product_id, name, units,\n           DENSE_RANK() OVER (PARTITION BY model_provider ORDER BY units DESC) AS position\n    FROM Demand\n)\nSELECT model_provider, product_id, name, units\nFROM RankedDemand\nWHERE position = 1\nORDER BY model_provider, product_id;",
+  "explanation": "先汇总每个商品在支付窗口内的成交份数，再在每家供应商内排名，保留所有并列第一。"
+}

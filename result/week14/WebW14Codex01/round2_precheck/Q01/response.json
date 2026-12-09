@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT product_id, name, price\nFROM w14.Products\nWHERE status = 'active'\nORDER BY price, product_id;",
+  "explanation": "直接筛选在售商品，按当前价格和商品编号排序。"
+}

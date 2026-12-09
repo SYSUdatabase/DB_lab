@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT r.payout_state, COUNT_BIG(*) AS refund_count,\n       SUM(r.refund_amount) AS total_refund\nFROM w14.RefundLedger AS r\nWHERE r.requested_at >= '20260701' AND r.requested_at < '21000101'\n  AND r.payout_state IN ('awaiting_transfer', 'settled')\nGROUP BY r.payout_state\nORDER BY r.payout_state;",
+  "explanation": "退款账本每单至多一行，按发起日过滤，再按保存的结算状态统计。"
+}

@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT d.order_id, COUNT_BIG(DISTINCT d.product_id) AS product_count\nFROM w14.OrderDetails AS d\nGROUP BY d.order_id\nHAVING COUNT_BIG(DISTINCT d.product_id) >= 2\nORDER BY d.order_id;",
+  "explanation": "每单按不同商品编号计数，筛出至少两种商品的订单。"
+}

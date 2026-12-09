@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT p.model_provider, COUNT_BIG(*) AS product_count\nFROM w14.Products AS p\nWHERE p.status = 'active'\nGROUP BY p.model_provider\nORDER BY p.model_provider;",
+  "explanation": "筛选在售商品后，按供应商逐组统计行数。"
+}
