@@ -172,3 +172,9 @@ SQL/API和页面已分步本地提交。提交前diff检查曾提示sql/app/week
 - AI 在 `tests/test_week10_sql.py` 补上一位数种子订单的结算回归。在隔离库 WebW13B02115647 上，旧版 `app.Execute` 生成的凭证触发 SQL 错误 54221，专项退出码 1。基础 Web 安装和第10周适配层统一对一位数订单号补前导零，保留两位数及以上订单的凭证格式。
 - 对 WebW13B02115647 应用 `sql/week13/upgrade.sql` 成功，重跑 `python -m unittest discover -s tests -p test_week10_sql.py -k single_digit -v`，1 项通过、退出码 0。断言包括结算状态、凭证格式及重复结算的账本快照。
 - WebW13C02115943 从空库安装后运行 `python -m unittest discover -s tests -v`，135 项通过、0 跳过，97.870 秒，退出码 0。Ruff 检查与格式检查、JavaScript 语法检查通过。两个本轮隔离批次均通过按 RunId 清理核验并保留结果。 [提交前复验](../result/week13/WebW13C02115943/README.md)
+
+## 2026-12-09 第 14–15 周执行计划
+
+- 静态审查第 14、15 周任务讲解、`agent.md`、`README.md`、`sql/week10/function.sql`、`sql/week12/order_transaction.sql`、`sql/app/dashboard_recent_data.sql` 和 `tools/app_prepare.py`。本地 `main` 起点为 `1292630`。第 12 周支付过程按系统时间写 `paid_at`，现有大屏样例不能替代历史销量输入。
+- 用户指定本轮产出为执行计划。AI 提议用只读投影和固定参考查询评估两轮生成 SQL，在独立数据库批次保存合成历史，按支付日与既有毛销量口径生成按日期切分的数据集。修改 `plan/week14-15-data-analysis-plan.md`、`ROADMAP.md` 及两份 AI 记录。验收限日期算术、题数、相对链接和 `git diff --check`。未执行数据库、模型及数据集验证。 [执行计划](../plan/week14-15-data-analysis-plan.md)
+- PowerShell 检查确认题号连续覆盖 Q01–Q14，日期分割为 72 天和 18 天，计划内相对链接可解析，`git diff --cached --check` 退出码为 0。
