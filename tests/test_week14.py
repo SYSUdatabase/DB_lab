@@ -7,10 +7,16 @@ from unittest.mock import Mock
 import pyodbc
 
 from tools.week14_evaluate import MAX_ROWS, Review, approved_sql, assess, compare_rows
-from tools.week14_generate import extract_sql
+from tools.week14_generate import codex_input, extract_sql
 
 
 class ReviewTests(unittest.TestCase):
+    def test_codex_input_keeps_generation_context_separate(self) -> None:
+        prompt = codex_input("First template", "Allowed views", "First question")
+        self.assertIn("First template\n\nAllowed views\n\nFirst question", prompt)
+        self.assertIn("只使用", prompt)
+        self.assertNotIn("reference_queries.sql", prompt)
+
     def test_cte_requires_current_hash(self) -> None:
         query = b"WITH report AS (SELECT 1 AS id) SELECT id FROM report;"
         digest = hashlib.sha256(query).hexdigest()

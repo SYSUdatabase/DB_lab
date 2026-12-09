@@ -1,4 +1,4 @@
-"""Generate a fixed Week 14 question set through a Chat Completions endpoint."""
+"""Generate the Week 14 SQL candidates with an isolated Codex context per question."""
 
 from __future__ import annotations
 
@@ -7,8 +7,11 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import TypedDict, cast
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
@@ -48,6 +51,134 @@ def extract_sql(content: str) -> tuple[str, str]:
     if not isinstance(sql, str) or not isinstance(explanation, str) or not sql.strip():
         raise ValueError("Response must include SQL and explanation strings")
     return sql, explanation
+
+
+def codex_input(template: str, schema: str, question: str) -> str:
+    return (
+        "只使用下列材料作答。不要使用工具、读取文件或执行 SQL。\n\n"
+        f"{template.strip()}\n\n{schema.strip()}\n\n{question.strip()}\n"
+    )
+
+
+def codex_question(folder: Path, model: str) -> bool:
+    prompt = (folder / "input.txt").read_bytes()
+    with TemporaryDirectory(prefix="tokenhub-week14-codex-") as temp:
+        directory = Path(temp)
+        response = directory / "response.json"
+        shape = directory / "output-schema.json"
+        write_json(
+            shape,
+            {
+                "type": "object",
+                "properties": {"sql": {"type": "string"}, "explanation": {"type": "string"}},
+                "required": ["sql", "explanation"],
+                "additionalProperties": False,
+            },
+        )
+        try:
+            result = subprocess.run(
+                [
+                    "codex.cmd" if os.name == "nt" else "codex",
+                    "exec",
+                    "--skip-git-repo-check",
+                    "--ephemeral",
+                    "--ignore-user-config",
+                    "--sandbox",
+                    "read-only",
+                    "--model",
+                    model,
+                    "-c",
+                    'model_reasoning_effort="low"',
+                    "--color",
+                    "never",
+                    "--output-schema",
+                    str(shape),
+                    "--output-last-message",
+                    str(response),
+                    "-",
+                ],
+                cwd=directory,
+                input=prompt,
+                capture_output=True,
+                timeout=150,
+                check=False,
+            )
+            if response.exists():
+                (folder / "response.json").write_bytes(response.read_bytes())
+            if result.returncode:
+                write_json(folder / "generation_error.json", {"exit_code": result.returncode})
+                return False
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            write_json(folder / "generation_error.json", {"error_type": type(exc).__name__})
+            return False
+    return archive_codex(folder)
+
+
+def codex_round(run_id: str, round_number: int, model: str | None) -> Path:
+    template = DOCS / ("prompt_v1.md" if round_number == 1 else "prompt_codex_v2.md")
+    schema = DOCS / "schema_context.md"
+    folder = artifact_root(run_id) / f"round{round_number}"
+    metadata: dict[str, str] = {
+        "provider": "Codex CLI" if model is not None else "Codex isolated generation context",
+        "template_sha256": hashlib.sha256(template.read_bytes()).hexdigest(),
+        "schema_sha256": hashlib.sha256(schema.read_bytes()).hexdigest(),
+        "questions_sha256": hashlib.sha256((DOCS / "questions.json").read_bytes()).hexdigest(),
+    }
+    if model is not None:
+        metadata.update(model=model, reasoning_effort="low")
+    else:
+        metadata["model_version"] = "not exposed"
+    if round_number == 2:
+        first_folder = folder.parent / "round1"
+        if not (first_folder / "evaluation.json").is_file():
+            raise ValueError("Finish the first round review and evaluation before round 2")
+        first = json.loads((first_folder / "manifest.json").read_text(encoding="utf-8"))
+        for name in (
+            "provider",
+            "model",
+            "model_version",
+            "reasoning_effort",
+            "schema_sha256",
+            "questions_sha256",
+        ):
+            if first.get(name) != metadata.get(name):
+                raise ValueError(f"Round 2 changed {name}")
+        if first["template_sha256"] == metadata["template_sha256"]:
+            raise ValueError("Round 2 must use a revised prompt")
+    template_text = template.read_text(encoding="utf-8")
+    schema_text = schema.read_text(encoding="utf-8")
+    items = questions()
+    folder.mkdir(parents=True, exist_ok=False)
+    write_json(folder / "manifest.json", metadata)
+    for item in items:
+        record = folder / item["id"]
+        record.mkdir()
+        prompt = codex_input(template_text, schema_text, item["question"])
+        (record / "input.txt").write_bytes(prompt.encode())
+    return folder
+
+
+def archive_codex(record: Path) -> bool:
+    try:
+        sql, explanation = extract_sql((record / "response.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        write_json(record / "generation_error.json", {"error_type": type(exc).__name__})
+        return False
+    with (record / "raw.sql").open("xb") as output:
+        output.write(sql.encode())
+    write_json(record / "explanation.json", explanation)
+    return True
+
+
+def generate_codex(run_id: str, round_number: int, model: str) -> int:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]{1,79}", model):
+        raise ValueError("Invalid Codex model identifier")
+    folder = codex_round(run_id, round_number, model)
+    inputs = [folder / qid for qid in QUESTION_IDS]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        generated = sum(pool.map(lambda item: codex_question(item, model), inputs))
+    print(f"Saved {generated}/{len(inputs)} Codex SQL responses to {folder}")
+    return int(generated != len(inputs))
 
 
 def request_sql(endpoint: str, key: str, body: dict[str, object]) -> bytes:
@@ -140,8 +271,26 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--round", type=int, choices=(1, 2), required=True)
+    operation = parser.add_mutually_exclusive_group()
+    operation.add_argument("--codex-model", help="Generate with the named model via the Codex CLI")
+    operation.add_argument(
+        "--prepare-codex", action="store_true", help="Save isolated Codex inputs"
+    )
+    operation.add_argument(
+        "--import-codex", action="store_true", help="Extract saved Codex responses"
+    )
     args = parser.parse_args()
     try:
+        if args.prepare_codex:
+            print(codex_round(args.run_id, args.round, None))
+            return 0
+        if args.import_codex:
+            folder = artifact_root(args.run_id) / f"round{args.round}"
+            generated = sum(archive_codex(folder / qid) for qid in QUESTION_IDS)
+            print(f"Saved {generated}/{len(QUESTION_IDS)} Codex SQL responses to {folder}")
+            return int(generated != len(QUESTION_IDS))
+        if args.codex_model:
+            return generate_codex(args.run_id, args.round, args.codex_model)
         return generate(args.run_id, args.round)
     except (OSError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
