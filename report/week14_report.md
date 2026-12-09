@@ -1,5 +1,7 @@
 # 第 14 周自然语言转 SQL
 
+本文件当前记录 Ollama 预实验。正式批次按修订后的计划使用 Codex 生成两轮 SQL，结果待记录。 [执行计划](../plan/week14-15-data-analysis-plan.md)
+
 使用本机 Ollama 的 qwen3:4b-instruct 对同一组 14 题生成两轮 SQL，每轮提取 14 条。模式为项目 SQL Server 17.0.1000.7 的只读投影。独立干净批次 WebW14C09103555 中，受限身份已执行全部 14 条参考查询，商品成交汇总与第 10 周统计函数逐行双向一致。
 
 来源及复现见[问题清单](../docs/week14/questions.json)、[模式上下文](../docs/week14/schema_context.md)、[首轮提示](../docs/week14/prompt_v1.md)、[修订提示](../docs/week14/prompt_v2.md)、[参考结果](../result/week14/WebW14C09103555/reference_check.json)和[操作命令](../sql/week14/README.md)。

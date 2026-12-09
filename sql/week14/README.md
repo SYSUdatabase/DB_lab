@@ -26,28 +26,26 @@ foreach ($name in 'install','prepare_fixture','verify_permissions','verify_refer
 
 ## 生成、人工核对与比较
 
-本机验证使用 Ollama 和 qwen3:4b-instruct。模型调用凭据按服务要求配置到环境变量；本地无鉴权端点可以省略 DB_LAB_WEEK14_API_KEY。运行前检查 Ollama 已启动且模型可用。
+正式实验由 Codex 直接生成。按[执行计划](../../plan/week14-15-data-analysis-plan.md)使用同一组问题、模式和初版模板保存首轮原始输出。生成记录和每题的 `raw.sql` 存入新的 `result/week14/<RunId>/round1/Q01/` 至 `Q14/`。Ollama 预实验与静态检查见[阶段记录](../../report/week14_report.md)。
 
-\`\`\`powershell
-$env:DB_LAB_WEEK14_ENDPOINT = 'http://127.0.0.1:11434/v1/chat/completions'
-$env:DB_LAB_WEEK14_MODEL = 'qwen3:4b-instruct'
-.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 1
+候选写入后，沿用现有评估器生成核对清单。以下命令中的 RunId 指向新一轮产物所在目录。
+
+```powershell
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --reference-only
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --prepare-review 1
-\`\`\`
+```
 
-在 \`result/week14/<RunId>/round1/review.json\` 逐项填写审核人 \`reviewer\`、决定 \`decision\`（\`approved\` 或 \`rejected\`）和依据 \`issue\`。对只读但存在口径错误、需要运行留证的查询，批准执行的同时将 \`semantic_error\` 设为 \`true\`。保持原始 SQL 和已生成的 SHA-256。人工改写另存为同题的 \`edited.sql\`，以 \`Q01.edited\` 等键添加同样的核对记录，其中 \`sha256\` 用 \`Get-FileHash -Algorithm SHA256\` 读取。报告分别记录原始文件和人工改写。
+在 `result/week14/<RunId>/round1/review.json` 逐项填写审核人 `reviewer`、决定 `decision`（`approved` 或 `rejected`）和依据 `issue`。对只读但存在口径错误、需要运行留证的查询，批准执行时将 `semantic_error` 设为 `true`。保留原始 SQL 和 SHA-256。人工改写另存为同题的 `edited.sql`，用 `Q01.edited` 等键登记对应核对及 SHA-256。
 
-\`\`\`powershell
+```powershell
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --round 1
-\`\`\`
+```
 
-依据首轮记录核对[修订提示](../../docs/week14/prompt_v2.md)，保持问题、模式和模型不变。生成第二轮，按同样标准填写第二轮核对记录，再执行评估。
+用首轮检查结果修订 Codex 提示。保持同一模型、问题、模式、数据库快照和对账标准，保存第二轮原始输出到 `round2/`。完成第二轮人工审批后运行评估。
 
-\`\`\`powershell
-.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 2
+```powershell
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --prepare-review 2
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --round 2
-\`\`\`
+```
 
-两轮评估使用独立冻结库时，两次评估命令都加 \`--database-run-id\` 和该库对应的 RunId。评估器核对身份、审批摘要、库数据签名及参考 SQL。具备有效人工记录的候选才会进入只读执行。执行结果见各轮 \`evaluation.json\`，使用[批次清理](../../README.md#每次复现后的清理按-runid)移除本轮实验库并保留结果。
+两轮共用另一独立冻结库时，评估命令都加 `--database-run-id` 和该库 RunId。评估器核对身份、审批摘要、数据签名及参考 SQL。执行结果见各轮 `evaluation.json`，使用[批次清理](../../README.md#每次复现后的清理按-runid)移除本轮实验库并保留结果。
