@@ -1,0 +1,1 @@
+"按订单编号连接 w14.Orders 和 w14.OrderDetails，再按商品编号连接 w14.Products。筛选支付时间在 2026-07-01 含至 2026-09-01 不含、状态为 paid、refunded 或 partially_refunded 的订单。按商品汇总明细数量与原折后成交小计，只输出有成交的套餐，按商品编号升序。"

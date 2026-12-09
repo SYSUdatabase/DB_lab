@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT TOP (1) product_id, name, token_amount\nFROM w14.Products\nWHERE model_provider = 'Other'\n  AND status = 'active'\nORDER BY token_amount DESC, product_id ASC;",
+  "explanation": "从 w14.Products 筛选 Other 供应商的在售套餐，按每份 Token 量降序及商品编号升序取第一条。每份 Token 量并列时选商品编号最小的套餐。"
+}

@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT model_provider AS provider, COUNT_BIG(*) AS active_product_count\nFROM w14.Products\nWHERE status = 'active'\nGROUP BY model_provider\nORDER BY provider ASC;",
+  "explanation": "从 w14.Products 筛选状态为 active 的商品，按 model_provider 分组统计套餐数，再按供应商升序返回。分组来自筛选后的商品，所以只包含有在售套餐的供应商。"
+}

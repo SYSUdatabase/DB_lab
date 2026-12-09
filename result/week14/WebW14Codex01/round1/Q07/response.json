@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT p.product_id, p.name,\n       SUM(CAST(d.quantity AS bigint)) AS sold_quantity,\n       SUM(d.subtotal) AS original_sales_amount\nFROM w14.Orders AS o\nINNER JOIN w14.OrderDetails AS d ON d.order_id = o.order_id\nINNER JOIN w14.Products AS p ON p.product_id = d.product_id\nWHERE o.status IN ('paid', 'refunded', 'partially_refunded')\n  AND o.paid_at >= '20260701'\n  AND o.paid_at < '20260901'\nGROUP BY p.product_id, p.name\nORDER BY p.product_id ASC;",
+  "explanation": "按订单编号连接 w14.Orders 和 w14.OrderDetails，再按商品编号连接 w14.Products。筛选支付时间在 2026-07-01 含至 2026-09-01 不含、状态为 paid、refunded 或 partially_refunded 的订单。按商品汇总明细数量与原折后成交小计，只输出有成交的套餐，按商品编号升序。"
+}

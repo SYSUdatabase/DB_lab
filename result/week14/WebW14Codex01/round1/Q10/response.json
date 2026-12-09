@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT payout_state,\n       COUNT_BIG(*) AS refund_order_count,\n       SUM(refund_amount) AS total_refund_amount\nFROM w14.RefundLedger\nWHERE requested_at >= '20260701'\n  AND requested_at < '21000101'\n  AND payout_state IN ('awaiting_transfer', 'settled')\nGROUP BY payout_state\nORDER BY payout_state ASC;",
+  "explanation": "从 w14.RefundLedger 筛选 2026-07-01 含至 2100-01-01 不含发起的退款，按当前存储的待结算和已结算状态值分组。每笔退款对应一单，每组统计订单数及应退款金额合计，并按状态值升序返回。"
+}

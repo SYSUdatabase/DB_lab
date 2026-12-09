@@ -1,6 +1,31 @@
 # 第 14 周自然语言转 SQL
 
-本文件当前记录 Ollama 预实验。正式批次按修订后的计划使用 Codex 生成两轮 SQL，结果待记录。 [执行计划](../plan/week14-15-data-analysis-plan.md)
+## Codex 正式批次
+
+批次 `WebW14Codex01` 已在独立 Codex 上下文中生成首轮 14 条 SQL。每题保存完整输入、原始响应及原样提取的 SQL。正式对照使用 `WebW14C09103555` 的冻结样本，已重新验证只读权限并执行 14 条参考查询，快照 SHA-256 与前次一致。 [执行计划](../plan/week14-15-data-analysis-plan.md) · [参考结果](../result/week14/WebW14Codex01/reference_check.json)
+
+首轮人工复核可直接打开下表中的原始 SQL。AI 静态核对建议 14 条均可进入只读评估，实际正确性待执行比对。
+
+| SQL | 核对点 |
+|---|---|
+| [Q01](../result/week14/WebW14Codex01/round1/Q01/raw.sql) | 在售、价格升序及同价商品编号 |
+| [Q02](../result/week14/WebW14Codex01/round1/Q02/raw.sql) | Other 在售、只取一行及并列规则 |
+| [Q03](../result/week14/WebW14Codex01/round1/Q03/raw.sql) | 按供应商统计在售套餐 |
+| [Q04](../result/week14/WebW14Codex01/round1/Q04/raw.sql) | 待支付状态与创建时间半开区间 |
+| [Q05](../result/week14/WebW14Codex01/round1/Q05/raw.sql) | 订单 1 的明细数量、保存的小计 |
+| [Q06](../result/week14/WebW14Codex01/round1/Q06/raw.sql) | 使用支付日筛选与分组 |
+| [Q07](../result/week14/WebW14Codex01/round1/Q07/raw.sql) | 按套餐汇总份数和折后成交额 |
+| [Q08](../result/week14/WebW14Codex01/round1/Q08/raw.sql) | 账号有效区间与严格低于库存阈值 |
+| [Q09](../result/week14/WebW14Codex01/round1/Q09/raw.sql) | 按实际账号供应商汇总两类 Token |
+| [Q10](../result/week14/WebW14Codex01/round1/Q10/raw.sql) | 按结算状态汇总窗口内退款 |
+| [Q11](../result/week14/WebW14Codex01/round1/Q11/raw.sql) | 在售且窗口内无成交的反连接 |
+| [Q12](../result/week14/WebW14Codex01/round1/Q12/raw.sql) | 每单至少两种不同商品 |
+| [Q13](../result/week14/WebW14Codex01/round1/Q13/raw.sql) | 先聚合再按供应商排名，保留并列第一 |
+| [Q14](../result/week14/WebW14Codex01/round1/Q14/raw.sql) | 每个商品最近一次支付，同秒按订单编号降序 |
+
+模型候选待[人工核对](../result/week14/WebW14Codex01/round1/review.json)。首轮执行结论用于修订第二轮提示。
+
+## Ollama 预实验
 
 使用本机 Ollama 的 qwen3:4b-instruct 对同一组 14 题生成两轮 SQL，每轮提取 14 条。模式为项目 SQL Server 17.0.1000.7 的只读投影。独立干净批次 WebW14C09103555 中，受限身份已执行全部 14 条参考查询，商品成交汇总与第 10 周统计函数逐行双向一致。
 

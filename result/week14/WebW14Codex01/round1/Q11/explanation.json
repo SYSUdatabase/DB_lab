@@ -1,0 +1,1 @@
+"从 w14.Products 选取在售套餐，并按商品编号检查 w14.OrderDetails 是否有符合条件的成交明细。明细按订单编号连接 w14.Orders，成交要求支付时间在 2026-07-01 含至 2026-09-01 不含，且状态为 paid、refunded 或 partially_refunded。仅保留找不到此类明细的套餐，按商品编号升序。"
