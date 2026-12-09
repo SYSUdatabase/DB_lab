@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT a.account_id, a.provider, i.current_quota, a.safety_threshold\nFROM w14.UpstreamAccount AS a\nJOIN w14.Inventory AS i ON i.account_id = a.account_id\nWHERE a.status = 'active'\n  AND a.created_at <= '2026-08-31T23:59:59'\n  AND (a.expires_at IS NULL OR a.expires_at > '2026-08-31T23:59:59')\n  AND i.current_quota < a.safety_threshold\nORDER BY a.account_id ASC;",
+  "explanation": "按账号编号连接 w14.UpstreamAccount 与 w14.Inventory，只检查有当前库存记录的账号。有效账号状态为 active，创建时间不晚于 2026-08-31 23:59:59，且无到期时间或到期时间晚于该时点。比较固定库存快照中的当前额度与账号安全阈值，保留严格低于阈值的账号，按账号编号升序排列。"
+}

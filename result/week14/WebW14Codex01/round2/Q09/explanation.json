@@ -1,0 +1,1 @@
+"按实际使用的账号编号将 w14.TokenUsageLogs 连接至 w14.UpstreamAccount。按调用时间筛选 2026-07-01（含）至 2026-09-01（不含）的记录，再按账号供应商分组，分别以 BIGINT 累加客户 Token 和上游 Token，按供应商升序排列。"

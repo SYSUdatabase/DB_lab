@@ -1,0 +1,1 @@
+"从 w14.OrderDetails 筛选订单 1 的明细，并按商品编号连接 w14.Products 取得名称。每条明细返回一行，份数和折后成交小计直接取明细保存的 quantity 和 subtotal，按商品编号升序排列。"

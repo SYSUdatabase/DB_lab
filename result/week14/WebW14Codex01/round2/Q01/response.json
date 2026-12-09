@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT product_id, name, price\nFROM w14.Products\nWHERE status = 'active'\nORDER BY price ASC, product_id ASC;",
+  "explanation": "从 w14.Products 筛选状态为 active 的套餐，每个套餐返回一行，显示商品编号、名称和当前价格。价格升序，同价按商品编号升序。"
+}

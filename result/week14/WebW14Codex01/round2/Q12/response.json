@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT order_id, COUNT_BIG(DISTINCT product_id) AS distinct_product_count\nFROM w14.OrderDetails\nGROUP BY order_id\nHAVING COUNT_BIG(DISTINCT product_id) >= 2\nORDER BY order_id ASC;",
+  "explanation": "在 w14.OrderDetails 中按订单编号分组，统计不同的商品编号，只保留至少两种商品的订单。统计涵盖所有日期与状态，每个符合条件的订单返回一行，按订单编号升序排列。"
+}

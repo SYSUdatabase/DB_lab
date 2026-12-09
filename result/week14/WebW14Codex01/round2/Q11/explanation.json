@@ -1,0 +1,1 @@
+"以 w14.Products 的在售套餐为候选，按商品编号查找 w14.OrderDetails，并按订单编号连接 w14.Orders。若没有状态为 paid、refunded 或 partially_refunded 且支付时间在 2026-07-01（含）至 2026-09-01（不含）的关联订单，就返回该套餐，按商品编号升序排列。"

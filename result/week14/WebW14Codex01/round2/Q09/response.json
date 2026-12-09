@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT a.provider,\n       SUM(CAST(l.tokens_used AS bigint)) AS total_customer_tokens,\n       SUM(CAST(l.upstream_tokens_consumed AS bigint)) AS total_upstream_tokens\nFROM w14.TokenUsageLogs AS l\nJOIN w14.UpstreamAccount AS a ON a.account_id = l.account_id\nWHERE l.used_at >= '20260701'\n  AND l.used_at < '20260901'\nGROUP BY a.provider\nORDER BY a.provider ASC;",
+  "explanation": "按实际使用的账号编号将 w14.TokenUsageLogs 连接至 w14.UpstreamAccount。按调用时间筛选 2026-07-01（含）至 2026-09-01（不含）的记录，再按账号供应商分组，分别以 BIGINT 累加客户 Token 和上游 Token，按供应商升序排列。"
+}

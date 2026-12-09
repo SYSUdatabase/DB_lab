@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT CAST(paid_at AS date) AS paid_date, COUNT_BIG(*) AS order_count\nFROM w14.Orders\nWHERE status IN ('paid', 'refunded', 'partially_refunded')\n  AND paid_at >= '20260701'\n  AND paid_at < '20260901'\nGROUP BY CAST(paid_at AS date)\nORDER BY paid_date ASC;",
+  "explanation": "从 w14.Orders 筛选 paid、refunded 和 partially_refunded 订单，支付时间从 2026-07-01 零点起计，到 2026-09-01 零点截止且排除上界。按本地支付日期统计订单行数，有成交的日期各返回一行，按日期升序排列。"
+}

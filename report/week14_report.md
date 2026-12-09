@@ -6,22 +6,22 @@
 
 下表列出首轮原始 SQL 和逐题核对点。首轮 14 条均已获用户批准并完成只读评估。
 
-| SQL | 核对点 |
-|---|---|
-| [Q01](../result/week14/WebW14Codex01/round1/Q01/raw.sql) | 在售、价格升序及同价商品编号 |
-| [Q02](../result/week14/WebW14Codex01/round1/Q02/raw.sql) | Other 在售、只取一行及并列规则 |
-| [Q03](../result/week14/WebW14Codex01/round1/Q03/raw.sql) | 按供应商统计在售套餐 |
-| [Q04](../result/week14/WebW14Codex01/round1/Q04/raw.sql) | 待支付状态与创建时间半开区间 |
-| [Q05](../result/week14/WebW14Codex01/round1/Q05/raw.sql) | 订单 1 的明细数量、保存的小计 |
-| [Q06](../result/week14/WebW14Codex01/round1/Q06/raw.sql) | 使用支付日筛选与分组 |
-| [Q07](../result/week14/WebW14Codex01/round1/Q07/raw.sql) | 按套餐汇总份数和折后成交额 |
-| [Q08](../result/week14/WebW14Codex01/round1/Q08/raw.sql) | 账号有效区间与严格低于库存阈值 |
-| [Q09](../result/week14/WebW14Codex01/round1/Q09/raw.sql) | 按实际账号供应商汇总两类 Token |
-| [Q10](../result/week14/WebW14Codex01/round1/Q10/raw.sql) | 按结算状态汇总窗口内退款 |
-| [Q11](../result/week14/WebW14Codex01/round1/Q11/raw.sql) | 在售且窗口内无成交的反连接 |
-| [Q12](../result/week14/WebW14Codex01/round1/Q12/raw.sql) | 每单至少两种不同商品 |
-| [Q13](../result/week14/WebW14Codex01/round1/Q13/raw.sql) | 先聚合再按供应商排名，保留并列第一 |
-| [Q14](../result/week14/WebW14Codex01/round1/Q14/raw.sql) | 每个商品最近一次支付，同秒按订单编号降序 |
+| 首轮 SQL | 核对点 | 正式次轮 SQL |
+|---|---|---|
+| [Q01](../result/week14/WebW14Codex01/round1/Q01/raw.sql) | 在售、价格升序及同价商品编号 | [Q01](../result/week14/WebW14Codex01/round2/Q01/raw.sql) |
+| [Q02](../result/week14/WebW14Codex01/round1/Q02/raw.sql) | Other 在售、只取一行及并列规则 | [Q02](../result/week14/WebW14Codex01/round2/Q02/raw.sql) |
+| [Q03](../result/week14/WebW14Codex01/round1/Q03/raw.sql) | 按供应商统计在售套餐 | [Q03](../result/week14/WebW14Codex01/round2/Q03/raw.sql) |
+| [Q04](../result/week14/WebW14Codex01/round1/Q04/raw.sql) | 待支付状态与创建时间半开区间 | [Q04](../result/week14/WebW14Codex01/round2/Q04/raw.sql) |
+| [Q05](../result/week14/WebW14Codex01/round1/Q05/raw.sql) | 订单 1 的明细数量、保存的小计 | [Q05](../result/week14/WebW14Codex01/round2/Q05/raw.sql) |
+| [Q06](../result/week14/WebW14Codex01/round1/Q06/raw.sql) | 使用支付日筛选与分组 | [Q06](../result/week14/WebW14Codex01/round2/Q06/raw.sql) |
+| [Q07](../result/week14/WebW14Codex01/round1/Q07/raw.sql) | 按套餐汇总份数和折后成交额 | [Q07](../result/week14/WebW14Codex01/round2/Q07/raw.sql) |
+| [Q08](../result/week14/WebW14Codex01/round1/Q08/raw.sql) | 账号有效区间与严格低于库存阈值 | [Q08](../result/week14/WebW14Codex01/round2/Q08/raw.sql) |
+| [Q09](../result/week14/WebW14Codex01/round1/Q09/raw.sql) | 按实际账号供应商汇总两类 Token | [Q09](../result/week14/WebW14Codex01/round2/Q09/raw.sql) |
+| [Q10](../result/week14/WebW14Codex01/round1/Q10/raw.sql) | 按结算状态汇总窗口内退款 | [Q10](../result/week14/WebW14Codex01/round2/Q10/raw.sql) |
+| [Q11](../result/week14/WebW14Codex01/round1/Q11/raw.sql) | 在售且窗口内无成交的反连接 | [Q11](../result/week14/WebW14Codex01/round2/Q11/raw.sql) |
+| [Q12](../result/week14/WebW14Codex01/round1/Q12/raw.sql) | 每单至少两种不同商品 | [Q12](../result/week14/WebW14Codex01/round2/Q12/raw.sql) |
+| [Q13](../result/week14/WebW14Codex01/round1/Q13/raw.sql) | 先聚合再按供应商排名，保留并列第一 | [Q13](../result/week14/WebW14Codex01/round2/Q13/raw.sql) |
+| [Q14](../result/week14/WebW14Codex01/round1/Q14/raw.sql) | 每个商品最近一次支付，同秒按订单编号降序 | [Q14](../result/week14/WebW14Codex01/round2/Q14/raw.sql) |
 
 ## 两轮对账
 
@@ -30,6 +30,8 @@
 首轮未发现错误，第二轮提示补充日期字段、汇总粒度、连接基数和并列顺序的自检要求。工作区中原有的次轮预检在可见首轮内容的 Codex 上下文生成，其记录已移入 `round2_precheck`。正式次轮按修订提示在独立上下文生成。 [修订提示](../docs/week14/prompt_codex_v2.md) · [原次轮预检](../result/week14/WebW14Codex01/round2_precheck/ai_evaluation.json)
 
 样本没有跨日支付和同商品同秒支付。首轮 Q06 按支付日期筛选和汇总，Q14 对相同支付时间按订单编号降序择一，均已核对 SQL 逻辑。
+
+正式次轮已生成 14 条。AI 静态复核建议全部进入只读评估。Q13 改用 RANK，筛选排名 1 时与首轮保留并列第一的规则相同。模型具体版本未由生成环境提供。次轮候选等待用户审批及实际结果比对。 [次轮审批清单](../result/week14/WebW14Codex01/round2/review.json)
 
 ## Ollama 预实验
 

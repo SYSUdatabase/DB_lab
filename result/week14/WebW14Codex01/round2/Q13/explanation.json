@@ -1,0 +1,1 @@
+"按订单编号连接 w14.Orders 和 w14.OrderDetails，再按商品编号连接 w14.Products。筛选状态为 paid、refunded 或 partially_refunded 且支付时间在 2026-07-03（含）至 2026-07-04（不含）的订单，按供应商和套餐汇总 BIGINT 明细份数。各供应商仅按成交份数排名，保留全部并列第一的套餐，最后按供应商及商品编号升序排列。"

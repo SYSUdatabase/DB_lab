@@ -1,0 +1,4 @@
+{
+  "sql": "SELECT order_id, created_at\nFROM w14.Orders\nWHERE status = 'pending'\n  AND created_at >= '20260701'\n  AND created_at < '20260901'\nORDER BY created_at ASC, order_id ASC;",
+  "explanation": "从 w14.Orders 选取状态为 pending 的订单，按创建时间筛选，包含 2026-07-01 零点，排除 2026-09-01 零点及以后。每个订单返回一行，按创建时间及订单编号升序排列。"
+}
