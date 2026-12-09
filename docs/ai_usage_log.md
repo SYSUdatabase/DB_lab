@@ -191,3 +191,9 @@ SQL/API和页面已分步本地提交。提交前diff检查曾提示sql/app/week
 - 正式次轮隔离上下文生成 Q01–Q14，导入与生成核对清单退出 0。14 条 SQL 与各自哈希一致，均通过只读语句检查。审批仍待用户确认，正式次轮候选未执行。 [次轮审批](../result/week14/WebW14Codex01/round2/review.json)
 - 用户批准第二轮 14 条，Codex 按现有哈希代录。运行 `python -m tools.week14_evaluate --run-id WebW14Codex01 --database-run-id WebW14C09103555 --round 2` 退出 0，执行 14/14、正确 14/14、退化 0。快照签名与首轮一致。第 14 周 unittest 七项通过，三个相关 Python 文件 Ruff 检查和格式检查通过。 [次轮评估](../result/week14/WebW14Codex01/round2/evaluation.json)
 - 用 Playwright 将两轮评估 JSON 中核对一致的 Q08、Q10、Q13 结果截图。首次截图断言按可见文本匹配过宽，改为逐题核对表格行数后截图成功，已目视检查。按 RunId 对 WebW14C09103555 先预览再执行 `-KeepEvidence`，清理验收通过，SQL 查询确认三个库均已移除。 [结果截图](../result/week14/WebW14Codex01/comparison.png) · [清理日志](../result/week14/WebW14C09103555/cleanup.log)
+
+## 2026-12-09 第 14–15 周交付复查修复
+
+- 用户要求立即修复复查的四处问题。先在 `tests/test_week14.py` 增加续导、待审原稿与待审改写稿反例，旧版 2 个失败、1 个错误，退出 1。随后调整 `tools/week14_generate.py` 和 `tools/week14_evaluate.py`，复用一致归档并拒绝覆盖冲突内容，原稿和改写稿均计入待审。同步第 14 周复现说明。
+- `tests/test_week15.py` 的清单反例先因溯源函数缺失失败，退出 1。更新 `tools/week15_export.py`，记录五份来源文件 SHA-256、基线 HEAD 和可复现提交，补充专用 WebW15 建库命令与两份历史清单的版本说明。历史 SQL、评估结果、清单和 CSV 无改动。 [历史版本说明](../report/week15_report.md#验证结果)
+- 运行 `python -B -m unittest discover -s tests -p 'test_week1[45].py' -v`，12 项通过，2 项数据库测试因未设置专用批次而跳过，退出 0。相关五个 Python 文件 Ruff 检查和格式检查退出 0。核对 WebW15 命令参数、现有种子签名、三份历史 CSV 签名与当前来源文件哈希。未重建数据库。

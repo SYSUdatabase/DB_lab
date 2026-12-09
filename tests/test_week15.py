@@ -1,9 +1,14 @@
 import json
 import os
+import subprocess
 import unittest
 from contextlib import closing
 from datetime import date, datetime, time, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+from tools import week15_export
 from tools.week15_export import csv_bytes, export_files, read_features, split_rows
 from tools.week15_seed import END, START, connect, make_history
 
@@ -13,6 +18,45 @@ PRODUCT_IDS = {101, 102, 201, 301}
 
 
 class DatasetTests(unittest.TestCase):
+    def test_manifest_distinguishes_committed_dirty_and_untracked_sources(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "source.py"
+            source.write_text("version = 1\n", encoding="utf-8")
+            for args in (
+                ["init", "-q"],
+                ["add", "source.py"],
+                [
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.invalid",
+                    "-c",
+                    "commit.gpgsign=false",
+                    "commit",
+                    "-qm",
+                    "base",
+                ],
+            ):
+                subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+            with (
+                patch.object(week15_export, "ROOT", root),
+                patch.object(week15_export, "SOURCE_PATHS", ("source.py",), create=True),
+            ):
+                baseline = week15_export.source_provenance()
+                self.assertIsNotNone(baseline["git_commit"])
+                self.assertEqual(baseline["git_base_commit"], baseline["git_commit"])
+                source.write_text("version = 2\n", encoding="utf-8")
+                dirty = week15_export.source_provenance()
+                self.assertIsNone(dirty["git_commit"])
+                self.assertEqual(dirty["git_base_commit"], baseline["git_commit"])
+                self.assertNotEqual(dirty["source_sha256"], baseline["source_sha256"])
+                novel = root / "new.py"
+                novel.write_text("version = 1\n", encoding="utf-8")
+                with patch.object(week15_export, "SOURCE_PATHS", ("new.py",)):
+                    untracked = week15_export.source_provenance()
+                self.assertIsNone(untracked["git_commit"])
+
     def test_seed_has_repeatable_inventory_and_order_variation(self) -> None:
         history = make_history(15)
         self.assertEqual(history, make_history(15))

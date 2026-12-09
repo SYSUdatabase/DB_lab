@@ -30,6 +30,8 @@ foreach ($name in 'install','prepare_fixture','verify_permissions','verify_refer
 
 在 Codex 会话中运行时，先执行 `.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 1 --prepare-codex`。在独立生成上下文中，逐题使用 `input.txt` 得到 `response.json`，再运行 `.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 1 --import-codex` 提取原始 SQL。若使用已登录的 Codex CLI 批量调用，使用 `--codex-model` 和账号支持的模型名称完成准备、生成和提取。第二轮沿用同一种调用方式，并在首轮评估完成后提供 `docs/week14/prompt_codex_v2.md`。
 
+补齐缺失或格式无效的 `response.json` 后，可用同一个 RunId 重跑导入。已有 SQL 和说明一致时会复用；发现内容冲突时停止，并保留原归档。
+
 候选写入后，沿用现有评估器生成核对清单。以下命令中的 RunId 指向新一轮产物所在目录。
 
 ```powershell
@@ -38,6 +40,8 @@ foreach ($name in 'install','prepare_fixture','verify_permissions','verify_refer
 ```
 
 在 `result/week14/<RunId>/round1/review.json` 逐项填写审核人 `reviewer`、决定 `decision`（`approved` 或 `rejected`）和依据 `issue`。对只读但存在口径错误、需要运行留证的查询，批准执行时将 `semantic_error` 设为 `true`。保留原始 SQL 和 SHA-256。人工改写另存为同题的 `edited.sql`，用 `Q01.edited` 等键登记对应核对及 SHA-256。
+
+任何已提供的原始 SQL 或改写稿仍待审核时，评估器不会封存 `evaluation.json`。填写审核人后仍需明确批准或拒绝。
 
 ```powershell
 .\.venv\Scripts\python.exe -m tools.week14_evaluate --run-id $Suffix --round 1

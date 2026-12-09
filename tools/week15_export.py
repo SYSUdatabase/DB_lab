@@ -37,6 +37,13 @@ COLUMNS = (
     "sales_quantity",
 )
 FEATURE_SQL = ROOT / "sql/week15/feature_dataset.sql"
+SOURCE_PATHS = (
+    "tools/week15_seed.py",
+    "tools/week15_export.py",
+    "sql/week15/install.sql",
+    "sql/week15/feature_dataset.sql",
+    "docs/week15/holidays_2026.csv",
+)
 SALES_STATUSES = {"paid", "refunded", "partially_refunded"}
 
 
@@ -160,6 +167,30 @@ def save_artifacts(directory: Path, artifacts: dict[str, bytes]) -> None:
                 handle.write(data)
 
 
+def source_provenance() -> dict[str, object]:
+    base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    tracked = subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", base, "--", *SOURCE_PATHS],
+        cwd=ROOT,
+        text=True,
+    ).splitlines()
+    differences = subprocess.run(
+        ["git", "diff", "--quiet", "--no-ext-diff", base, "--", *SOURCE_PATHS],
+        cwd=ROOT,
+        check=False,
+    )
+    if differences.returncode not in (0, 1):
+        differences.check_returncode()
+    committed = set(tracked) == set(SOURCE_PATHS) and differences.returncode == 0
+    return {
+        "git_base_commit": base,
+        "git_commit": base if committed else None,
+        "source_sha256": {
+            path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in SOURCE_PATHS
+        },
+    }
+
+
 def export_files(connection: pyodbc.Connection, server: str, suffix: str) -> dict[str, bytes]:
     with closing(connection.cursor()) as cursor:
         meta = cursor.execute(
@@ -183,9 +214,7 @@ def export_files(connection: pyodbc.Connection, server: str, suffix: str) -> dic
         "run_id": suffix,
         "server": server,
         "database": f"TokenHubDB_v11_{suffix}",
-        "git_commit": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-        ).strip(),
+        **source_provenance(),
         "seed": meta.seed,
         "algorithm_version": meta.algorithm_version,
         "window_start_inclusive": START.isoformat(),

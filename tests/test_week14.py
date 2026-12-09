@@ -2,12 +2,12 @@ import hashlib
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pyodbc
 
-from tools.week14_evaluate import MAX_ROWS, Review, approved_sql, assess, compare_rows
-from tools.week14_generate import codex_input, extract_sql
+from tools.week14_evaluate import MAX_ROWS, Review, approved_sql, assess, compare_rows, evaluate
+from tools.week14_generate import archive_codex, codex_input, extract_sql, write_json
 
 
 class ReviewTests(unittest.TestCase):
@@ -56,9 +56,51 @@ class ReviewTests(unittest.TestCase):
                 "issue": "",
             }
             self.assertEqual(
+                assess(cursor, candidate, {**review, "decision": "pending"}, [], ordered=True)[
+                    "status"
+                ],
+                "awaiting_review",
+            )
+            self.assertEqual(
                 assess(cursor, candidate, review, [], ordered=True)["status"], "validation_failed"
             )
         cursor.execute.assert_not_called()
+
+    def test_pending_edited_query_keeps_round_open(self) -> None:
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            write_json(folder / "review.json", {})
+            with (
+                patch("tools.week14_evaluate.reference_sql", return_value={"Q01": "SELECT 1"}),
+                patch("tools.week14_evaluate.snapshot", return_value="frozen"),
+                patch("tools.week14_evaluate.rows", return_value=[(1,)]),
+                patch(
+                    "tools.week14_evaluate.questions",
+                    return_value=[{"id": "Q01", "ordered": True}],
+                ),
+                patch(
+                    "tools.week14_evaluate.assess",
+                    side_effect=[{"status": "correct"}, {"status": "awaiting_review"}],
+                ),
+            ):
+                report = evaluate(Mock(), folder, 1, "test")
+            self.assertEqual(report["pending_reviews"], 1)
+
+    def test_partial_import_resumes_and_preserves_archived_sql(self) -> None:
+        with TemporaryDirectory() as directory:
+            first, second = (Path(directory) / qid for qid in ("Q01", "Q02"))
+            for folder in (first, second):
+                folder.mkdir()
+            write_json(first / "response.json", {"sql": "SELECT 1", "explanation": "one"})
+            self.assertTrue(archive_codex(first))
+            self.assertFalse(archive_codex(second))
+            write_json(second / "response.json", {"sql": "SELECT 2", "explanation": "two"})
+            self.assertTrue(all(archive_codex(folder) for folder in (first, second)))
+            write_json(first / "response.json", {"sql": "SELECT 9", "explanation": "nine"})
+            with self.assertRaises(FileExistsError):
+                archive_codex(first)
+            self.assertEqual((first / "raw.sql").read_bytes(), b"SELECT 1")
+            self.assertEqual((second / "raw.sql").read_bytes(), b"SELECT 2")
 
     def test_result_row_limit_and_timeout(self) -> None:
         cursor = Mock()

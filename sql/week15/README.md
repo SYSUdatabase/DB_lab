@@ -1,8 +1,18 @@
 # 第 15 周套餐日销量数据集
 
-在仓库根目录执行。先按[空库复现](../../README.md#第三阶段从空库复现)创建第 10–13 周基线。RunId 使用 `WebW15` 加 1 至 9 位字母或数字，单独留存。下列命令沿用该步骤设置的 `$Suffix` 和 `$ServerInstance`。
+在仓库根目录执行。以下命令按本周专用 `WebW15` 后缀从空库创建第 10–13 周基线，再安装第 15 周对象。运行环境和 SQL Server 建库权限见[空库复现要求](../../README.md#第三阶段从空库复现)。
 
 ```powershell
+if (-not (Test-Path .venv/Scripts/python.exe)) { python -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if ($LASTEXITCODE -ne 0) { throw '依赖安装失败' }
+
+$ServerInstance = 'localhost\SQLEXPRESS'
+$Suffix = 'WebW15' + (Get-Date -Format 'ddHHmmss')
+$env:DB_LAB_DEMO_PASSWORD = Read-Host '设置本轮实验密码（12–72 UTF-8 字节）'
+.\.venv\Scripts\python.exe tools/app_prepare.py --server $ServerInstance --suffix $Suffix --with-week10 --with-week11 --with-week12
+if ($LASTEXITCODE -ne 0) { throw '第 15 周基线建库失败' }
+
 $db = "TokenHubDB_v11_$Suffix"
 sqlcmd -S $ServerInstance -E -C -b -f 65001 -d $db -v "DatabaseName=$db" -i sql/week15/install.sql
 if ($LASTEXITCODE -ne 0) { throw '第 15 周初始化失败' }
@@ -17,6 +27,8 @@ if ($LASTEXITCODE -ne 0) { throw '第 15 周专项检查失败' }
 ```
 
 专项中的基准行和销量断言使用种子 15。切换种子时使用新批次。相同种子重复运行生成器会重新计算并核对数据库中所有源行的 SHA-256。直接运行导出脚本会生成完整集、训练集、测试集、清单和对账结果。已有同名产物内容不同时，使用新 RunId。
+
+新清单的 `git_base_commit` 记录导出时的 HEAD。仅当五个直接来源文件均与该提交一致时，`git_commit` 才记录可复现提交。`source_sha256` 记录实际读取的生成脚本、导出脚本、安装 SQL、提取 SQL 和日历文件的字节签名。
 
 SQL 从 `w15.Calendar` 与 `w15.Products` 生成日历网格，单独聚合按支付日计算的订单销量、按供应商计算的期初额度，再连接网格。数据库使用现有 SQL Server 日期约定，以 Asia/Shanghai 的 `DATETIME2` 本地时间记录样本。
 

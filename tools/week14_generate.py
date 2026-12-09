@@ -164,9 +164,19 @@ def archive_codex(record: Path) -> bool:
     except (OSError, ValueError, TypeError, KeyError) as exc:
         write_json(record / "generation_error.json", {"error_type": type(exc).__name__})
         return False
-    with (record / "raw.sql").open("xb") as output:
-        output.write(sql.encode())
-    write_json(record / "explanation.json", explanation)
+    raw = record / "raw.sql"
+    note = record / "explanation.json"
+    sql_bytes = sql.encode()
+    if raw.exists() and raw.read_bytes() != sql_bytes:
+        raise FileExistsError(f"Response conflicts with archived SQL: {raw}")
+    if note.exists() and json.loads(note.read_text(encoding="utf-8")) != explanation:
+        raise FileExistsError(f"Response conflicts with archived explanation: {note}")
+    if not raw.exists():
+        with raw.open("xb") as output:
+            output.write(sql_bytes)
+    if not note.exists():
+        with note.open("x", encoding="utf-8") as output:
+            output.write(json.dumps(explanation, ensure_ascii=False) + "\n")
     return True
 
 

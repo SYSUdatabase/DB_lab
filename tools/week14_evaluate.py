@@ -147,7 +147,11 @@ def assess(
 ) -> dict[str, object]:
     if not candidate.is_file():
         return {"status": "missing_sql"}
-    if review is None or not review.get("reviewer", "").strip():
+    if (
+        review is None
+        or not review.get("reviewer", "").strip()
+        or review.get("decision") not in {"approved", "rejected"}
+    ):
         return {"status": "awaiting_review"}
     if review.get("decision") != "approved":
         return {"status": "rejected", "issue": review.get("issue")}
@@ -216,7 +220,11 @@ def evaluate(
         "total": len(QUESTION_IDS),
         "executed": states.count("correct") + states.count("incorrect"),
         "correct": states.count("correct"),
-        "pending_reviews": states.count("awaiting_review"),
+        "pending_reviews": sum(
+            question[version]["status"] == "awaiting_review"
+            for question in results.values()
+            for version in ("raw", "edited")
+        ),
         "regressions": [
             qid
             for qid, item in results.items()
@@ -309,7 +317,7 @@ def main() -> int:
             return 0
         report = evaluate(cursor, folder, args.round, database)
     if report["pending_reviews"]:
-        print(f"{report['pending_reviews']} raw SQL files await review")
+        print(f"{report['pending_reviews']} SQL files await review")
         return 1
     write_json(destination, {"database": database, **report})
     print(
