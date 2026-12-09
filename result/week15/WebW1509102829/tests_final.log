@@ -1,0 +1,9 @@
+test_seed_has_repeatable_inventory_and_order_variation (test_week15.DatasetTests.test_seed_has_repeatable_inventory_and_order_variation) ... ok
+test_split_checks_complete_grid_and_dates (test_week15.DatasetTests.test_split_checks_complete_grid_and_dates) ... ok
+test_full_export_reconciles_source_and_known_seed (test_week15.SqlDatasetTests.test_full_export_reconciles_source_and_known_seed) ... ok
+test_future_payment_preserves_all_exports_and_lower_bound_counts (test_week15.SqlDatasetTests.test_future_payment_preserves_all_exports_and_lower_bound_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.384s
+
+OK

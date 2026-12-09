@@ -180,3 +180,4 @@ SQL/API和页面已分步本地提交。提交前diff检查曾提示sql/app/week
 - PowerShell 检查确认题号连续覆盖 Q01–Q14，日期分割为 72 天和 18 天，计划内相对链接可解析，`git diff --cached --check` 退出码为 0。
 - 执行阶段先加 `tests/test_week14.py` 和 `tests/test_week15.py`，用 unittest 定向发现确认两项因对应实现尚不存在而失败，退出码 1。首次准备后缀超过建库工具的 12 位上限且在建库前被拒，调整为 `WebW14` 或 `WebW15` 加八位日期时间，重新以独立批次启动。检查模型配置只读取环境变量名称，未发现已配置的模型 API。
 - 第 15 周实现 `sql/week15/install.sql`、`tools/week15_seed.py`、`docs/week15/holidays_2026.csv`。在 WebW1509102829、WebW15R09102950 安装并运行种子程序，退出码 0；两个批次的输入 SHA-256 均为 3f8cae82037cf36f3082f295fb21b79e6686dddc46688d35f36ec66b4c7caa45。种子重复执行时核对已有数据签名。
+- 第 15 周新增 `sql/week15/feature_dataset.sql`、`tools/week15_export.py` 和 `tests/test_week15.py`。运行导出及专项，4 项通过、0 跳过。验证源聚合、上下界、共享供应商库存和三份导出签名。复验批次 WebW15R09102950 使用 -KeepEvidence 清理成功。 [双批次签名比较](../result/week15/WebW1509102829/reproduction.json)

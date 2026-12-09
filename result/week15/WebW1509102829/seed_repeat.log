@@ -1,0 +1,14 @@
+{
+  "run_id": "WebW1509102829",
+  "seed": 15,
+  "algorithm_version": "week15-v1",
+  "input_sha256": "3f8cae82037cf36f3082f295fb21b79e6686dddc46688d35f36ec66b4c7caa45",
+  "source_rows": {
+    "Calendar": 90,
+    "Products": 4,
+    "Orders": 1402,
+    "OrderDetails": 1747,
+    "UpstreamAccount": 4,
+    "InventoryDaily": 360
+  }
+}

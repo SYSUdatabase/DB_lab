@@ -1,0 +1,17 @@
+[
+  {
+    "file": "dataset.csv",
+    "sha256": "20ca0a13a2dcaac840c211bbcf232cabdf0d0d17122552c26e985961091fce8f",
+    "equal": true
+  },
+  {
+    "file": "train.csv",
+    "sha256": "ae4e1de71e2df01137e8f978becc8f6cc7c58bf55932c39bc79ff789469827bd",
+    "equal": true
+  },
+  {
+    "file": "test.csv",
+    "sha256": "608167af36ef8394295b5466c86a0186e36cf0ad3da63e1fc06be25b84273a95",
+    "equal": true
+  }
+]

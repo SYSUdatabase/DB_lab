@@ -1,0 +1,50 @@
+{
+  "run_id": "WebW1509102829",
+  "server": "localhost\\SQLEXPRESS",
+  "database": "TokenHubDB_v11_WebW1509102829",
+  "git_commit": "17e6fe4b98458749cc229883f0403c66c878fc71",
+  "seed": 15,
+  "algorithm_version": "week15-v1",
+  "window_start_inclusive": "2026-09-10",
+  "window_end_exclusive": "2026-12-09",
+  "test_start_inclusive": "2026-11-21",
+  "timezone": "Asia/Shanghai",
+  "products": [
+    [
+      101,
+      "OpenAI 入门套餐",
+      "OpenAI"
+    ],
+    [
+      102,
+      "OpenAI 进阶套餐",
+      "OpenAI"
+    ],
+    [
+      201,
+      "Claude 入门套餐",
+      "Claude"
+    ],
+    [
+      301,
+      "Gemini 入门套餐",
+      "Gemini"
+    ]
+  ],
+  "source_rows": {
+    "Calendar": 90,
+    "Products": 4,
+    "Orders": 1402,
+    "OrderDetails": 1747,
+    "UpstreamAccount": 4,
+    "InventoryDaily": 360
+  },
+  "input_sha256": "3f8cae82037cf36f3082f295fb21b79e6686dddc46688d35f36ec66b4c7caa45",
+  "calendar_source_sha256": "3eae2b3b9da8c0fc6b01bfa1747ae43778a45eeea20a35d92eb339d78af40f88",
+  "feature_sql_sha256": "30836670b6cd29053555da3d2744ca365c7d14b4f28d99516f2c6f7cf64ac3d9",
+  "csv_sha256": {
+    "dataset.csv": "20ca0a13a2dcaac840c211bbcf232cabdf0d0d17122552c26e985961091fce8f",
+    "train.csv": "ae4e1de71e2df01137e8f978becc8f6cc7c58bf55932c39bc79ff789469827bd",
+    "test.csv": "608167af36ef8394295b5466c86a0186e36cf0ad3da63e1fc06be25b84273a95"
+  }
+}

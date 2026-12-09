@@ -1,0 +1,26 @@
+Run suffix: WebW15R09102950
+SQL Server: localhost\SQLEXPRESS
+Databases to drop:
+  TokenHubDB_v11_WebW15R09102950
+  TokenHubDB_v10_WebW15R09102950
+  TokenHubDB_v01_WebW15R09102950
+Run-specific SQL backup directory to delete:
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950
+SQL backup files to delete:
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950\TokenHubDB_v01_WebW15R09102950_W6_fe5e34ffb0fe.bak
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950\TokenHubDB_v10_WebW15R09102950_W6_21d778d5f5bd.bak
+Evidence directories: KEEP
+Cache directories to delete:
+  D:\Desktop\DB\DB_lab\.ruff_cache
+  D:\Desktop\DB\DB_lab\db_tools\v11\__pycache__
+  D:\Desktop\DB\DB_lab\tests\__pycache__
+  D:\Desktop\DB\DB_lab\tools\__pycache__
+  D:\Desktop\DB\DB_lab\webapp\__pycache__
+Dropped and verified absent: TokenHubDB_v11_WebW15R09102950
+Dropped and verified absent: TokenHubDB_v10_WebW15R09102950
+Dropped and verified absent: TokenHubDB_v01_WebW15R09102950
+Deleted backup: D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950\TokenHubDB_v01_WebW15R09102950_W6_fe5e34ffb0fe.bak
+Deleted backup: D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950\TokenHubDB_v10_WebW15R09102950_W6_21d778d5f5bd.bak
+Deleted run backup directory: D:\Desktop\DB\DB_lab\result\sql_backups\WebW15R09102950
+Cleanup verification PASS for WebW15R09102950.
+Evidence was intentionally retained; all run databases/backups and disposable caches were removed.
