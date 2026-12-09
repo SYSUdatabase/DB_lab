@@ -1,0 +1,1 @@
+"查询基于 w14.Products 表，筛选状态为 'active' 的在售商品，按 model_provider（供应商）分组，统计每个供应商的在售套餐数量。使用 COUNT(p.product_id) 统计每个供应商下满足条件的商品数量，通过 HAVING COUNT(p.product_id) > 0 确保只返回有在售套餐的供应商。最终结果按 supplier 升序排列。连接条件仅在表内字段上进行，无需跨表连接。"

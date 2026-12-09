@@ -1,0 +1,1 @@
+"本查询基于固定参考时点 '2026-08-31 23:59:59'，判断上游账号是否满足有效条件（状态为 active，创建时间在该时点前，且到期时间在该时点或之后），并检查其当前库存额度是否严格低于安全阈值。连接 w14.UpstreamAccount 和 w14.Inventory 通过 account_id 字段，筛选出满足条件的记录。输出字段为账号编号（account_id）、供应商（provider）、当前额度（current_quota）、安全阈值（safety_threshold），按账号编号升序排序。"

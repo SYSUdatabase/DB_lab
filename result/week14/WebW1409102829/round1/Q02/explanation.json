@@ -1,0 +1,1 @@
+"查询目标是找出 Other 供应商的在售套餐中，每份 Token 最多的商品。根据模式，Products 表包含 product_id（商品编号）、name（商品名称）、token_amount（每份 Token 数量）和 status（商品状态）。条件为 model_provider = 'Other' 且 status = 'active'，确保是 Other 供应商且在售。排序先按 token_amount 降序（取最多 Token 的），再按 product_id 升序（并列时取商品编号最小的）。最终输出商品编号、名称和每份 Token 数量。"

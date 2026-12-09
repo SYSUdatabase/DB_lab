@@ -1,0 +1,58 @@
+﻿product_id name price model_provider token_amount status
+---------- ---- ----- -------------- ------------ ------
+order_id status created_at paid_at
+-------- ------ ---------- -------
+detail_id order_id product_id quantity subtotal
+--------- -------- ---------- -------- --------
+account_id provider safety_threshold status created_at expires_at
+---------- -------- ---------------- ------ ---------- ----------
+account_id current_quota
+---------- -------------
+log_id account_id tokens_used upstream_tokens_consumed used_at
+------ ---------- ----------- ------------------------ -------
+order_id requested_at refund_amount payout_state
+-------- ------------ ------------- ------------
+object_name select_allowed insert_allowed update_allowed delete_allowed
+----------- -------------- -------------- -------------- --------------
+[app].[Sessions] 0 0 0 0
+[dbo].[Employees] 0 0 0 0
+[dbo].[ExceptionLog] 0 0 0 0
+[dbo].[Inventory] 0 0 0 0
+[dbo].[InventoryLog] 0 0 0 0
+[dbo].[OrderDetails] 0 0 0 0
+[dbo].[Orders] 0 0 0 0
+[dbo].[OrderTokenLots] 0 0 0 0
+[dbo].[Products] 0 0 0 0
+[dbo].[RefundLedger] 0 0 0 0
+[dbo].[RestockTask] 0 0 0 0
+[dbo].[Roles] 0 0 0 0
+[dbo].[TokenBalances] 0 0 0 0
+[dbo].[TokenUsageLogs] 0 0 0 0
+[dbo].[UpstreamAccount] 0 0 0 0
+[dbo].[UsagePeriod] 0 0 0 0
+[dbo].[UsageSummary] 0 0 0 0
+[dbo].[UsageSummaryCore] 0 0 0 0
+[dbo].[Users] 0 0 0 0
+[dbo].[v_CustomerService] 0 0 0 0
+[dbo].[v_InventoryStatus] 0 0 0 0
+[dbo].[v_MemberSpending] 0 0 0 0
+[dbo].[v_MyBalances] 0 0 0 0
+[dbo].[v_MyOrders] 0 0 0 0
+[dbo].[v_MyUsage] 0 0 0 0
+[dbo].[v_OrderDetail] 0 0 0 0
+[dbo].[v_ProductCatalog] 0 0 0 0
+[dbo].[v_ProductSales] 0 0 0 0
+[dbo].[v_StaffOrderQueue] 0 0 0 0
+[w10].[InventoryAdjustments] 0 0 0 0
+[w11].[InventoryAudit] 0 0 0 0
+[w11].[v_InventoryAuditProduct] 0 0 0 0
+[w12].[ProductCategories] 0 0 0 0
+[w12].[ProductCategoryAssignments] 0 0 0 0
+[w14].[Inventory] 1 0 0 0
+[w14].[OrderDetails] 1 0 0 0
+[w14].[Orders] 1 0 0 0
+[w14].[Products] 1 0 0 0
+[w14].[RefundLedger] 1 0 0 0
+[w14].[TokenUsageLogs] 1 0 0 0
+[w14].[UpstreamAccount] 1 0 0 0
+PASS Week 14 actual projection reads, table/view and DB permissions, and SQL error 229

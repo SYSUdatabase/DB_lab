@@ -1,0 +1,8 @@
+{
+  "model": "qwen3:4b-instruct",
+  "provider_host": "127.0.0.1",
+  "temperature": 0,
+  "template_sha256": "5d68aa1626fa302323314de2bd43480484c413ea49d0bc2ea1d68230366c654a",
+  "schema_sha256": "202ef0d29e4698508f107e18d56fc477049c6faf801abec3e5467e843d0bfd9d",
+  "questions_sha256": "4d490d2a348e27027c5581068da962d972af6dde18183ee611548da0647cf324"
+}

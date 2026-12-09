@@ -1,0 +1,22 @@
+Run suffix: WebW13F09103608
+SQL Server: localhost\SQLEXPRESS
+Databases to drop:
+  TokenHubDB_v11_WebW13F09103608
+  TokenHubDB_v10_WebW13F09103608
+  TokenHubDB_v01_WebW13F09103608
+Run-specific SQL backup directory to delete:
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608
+SQL backup files to delete:
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608\TokenHubDB_v01_WebW13F09103608_W6_59b64952f554.bak
+  D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608\TokenHubDB_v10_WebW13F09103608_W6_6a954e9de62a.bak
+Evidence directories: KEEP
+Cache directories to delete:
+  (none)
+Dropped and verified absent: TokenHubDB_v11_WebW13F09103608
+Dropped and verified absent: TokenHubDB_v10_WebW13F09103608
+Dropped and verified absent: TokenHubDB_v01_WebW13F09103608
+Deleted backup: D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608\TokenHubDB_v01_WebW13F09103608_W6_59b64952f554.bak
+Deleted backup: D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608\TokenHubDB_v10_WebW13F09103608_W6_6a954e9de62a.bak
+Deleted run backup directory: D:\Desktop\DB\DB_lab\result\sql_backups\WebW13F09103608
+Cleanup verification PASS for WebW13F09103608.
+Evidence was intentionally retained; all run databases/backups and disposable caches were removed.

@@ -1,0 +1,1 @@
+"本查询基于时间窗口 [2026-07-03, 2026-07-04) 内的支付订单，筛选出状态为已支付（paid）、部分退款（partially_refunded）或退款（refunded）的订单，这些订单被视为成交。通过连接 Orders 与 OrderDetails 获取商品明细，再关联 Products 获取商品信息，计算每个商品在该窗口内的总成交份数（quantity）。按供应商（model_provider）分组，统计每家供应商下各商品的总销量，保留并列第一的销量商品。最终结果按供应商和商品编号升序排列。涉及的表包括：w14.Orders（订单主表）、w14.OrderDetails（明细表）、w14.Products（商品表）。条件基于 paid_at 时间范围和订单状态，确保只统计实际成交的订单。"

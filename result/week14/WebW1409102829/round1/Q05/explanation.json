@@ -1,0 +1,1 @@
+"查询订单 1 的明细信息，通过连接 OrderDetails 和 Products 表，获取每条明细的商品编号（product_id）、商品名称（name）、购买数量（quantity）和成交小计（subtotal）。条件是 order_id = 1，确保只包含订单 1 的明细。结果按 product_id 升序排序，满足题目要求的输出顺序。"

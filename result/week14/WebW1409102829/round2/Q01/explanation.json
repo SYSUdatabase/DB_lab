@@ -1,0 +1,1 @@
+"本查询的目标是列出在售套餐的商品信息。根据题目要求，'在售'表示商品状态为 'active'，因此在 WHERE 条件中筛选 status = 'active'。查询字段包括商品编号（product_id）、名称（name）和当前价格（price）。数据来源于 w14.Products 视图，该视图已包含商品主键、名称和价格等必要字段。排序要求为按价格升序，若价格相同则按商品编号升序，因此使用 ORDER BY p.price ASC, p.product_id ASC。所有字段均直接来自 Products 表，无需关联其他表，逻辑清晰且符合业务定义。"

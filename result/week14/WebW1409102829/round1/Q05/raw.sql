@@ -1,0 +1,1 @@
+SELECT \u0022product_id\u0022 AS \u0022product_id\u0022, \u0022name\u0022 AS \u0022name\u0022, \u0022quantity\u0022 AS \u0022quantity\u0022, \u0022subtotal\u0022 AS \u0022subtotal\u0022 FROM w14.OrderDetails AS od JOIN w14.Products AS p ON od.product_id = p.product_id WHERE od.order_id = 1 ORDER BY od.product_id ASC

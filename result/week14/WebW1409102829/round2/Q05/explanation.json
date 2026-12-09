@@ -1,0 +1,1 @@
+"本查询的目标是获取订单 1 的每条明细的购买份数和成交小计。\n\n- 使用 w14.OrderDetails 表获取订单明细，其中 order_id 为 1，包含 product_id、quantity（购买份数）和 subtotal（成交小计）。\n- 通过 JOIN 连接 w14.Products 表，以 product_id 为键，获取商品名称（name）。\n- 筛选条件为 order_id = 1，确保只返回订单 1 的明细。\n- 返回字段为：product_id（商品编号）、name（商品名称）、quantity（明细数量）、subtotal（明细成交小计）。\n- 按 product_id 升序排序，满足题目要求的排序规则。\n\n所有数据均来自允许访问的视图，逻辑清晰，符合业务语义。"

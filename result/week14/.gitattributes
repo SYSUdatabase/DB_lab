@@ -1,0 +1,4 @@
+# Preserve the model output bytes and recorded approval hashes.
+**/raw.sql -text -whitespace
+**/response.json -text -whitespace
+**/*.log -whitespace

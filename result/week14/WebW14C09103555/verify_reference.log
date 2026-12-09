@@ -1,0 +1,270 @@
+﻿product_version edition compatibility_level
+--------------- ------- -------------------
+17.0.1000.7 Express Edition (64-bit) 170
+projection column_id column_name type_name max_length precision scale is_nullable
+---------- --------- ----------- --------- ---------- --------- ----- -----------
+Inventory 1 account_id int 4 10 0 0
+Inventory 2 current_quota bigint 8 19 0 0
+OrderDetails 1 detail_id int 4 10 0 0
+OrderDetails 2 order_id int 4 10 0 0
+OrderDetails 3 product_id int 4 10 0 0
+OrderDetails 4 quantity int 4 10 0 0
+OrderDetails 5 subtotal decimal 9 10 2 0
+Orders 1 order_id int 4 10 0 0
+Orders 2 status varchar 20 0 0 0
+Orders 3 created_at datetime2 6 19 0 0
+Orders 4 paid_at datetime2 6 19 0 1
+Products 1 product_id int 4 10 0 0
+Products 2 name nvarchar 200 0 0 0
+Products 3 price decimal 9 10 2 0
+Products 4 model_provider varchar 50 0 0 0
+Products 5 token_amount int 4 10 0 0
+Products 6 status varchar 20 0 0 0
+RefundLedger 1 order_id int 4 10 0 0
+RefundLedger 2 requested_at datetime2 6 19 0 0
+RefundLedger 3 refund_amount decimal 9 10 2 0
+RefundLedger 4 payout_state varchar 24 0 0 0
+TokenUsageLogs 1 log_id int 4 10 0 0
+TokenUsageLogs 2 account_id int 4 10 0 0
+TokenUsageLogs 3 tokens_used int 4 10 0 0
+TokenUsageLogs 4 upstream_tokens_consumed int 4 10 0 0
+TokenUsageLogs 5 used_at datetime2 6 19 0 0
+UpstreamAccount 1 account_id int 4 10 0 0
+UpstreamAccount 2 provider varchar 50 0 0 0
+UpstreamAccount 3 safety_threshold bigint 8 19 0 0
+UpstreamAccount 4 status varchar 20 0 0 0
+UpstreamAccount 5 created_at datetime2 6 19 0 0
+UpstreamAccount 6 expires_at datetime2 6 19 0 1
+source_table source_column target_table target_column trusted
+------------ ------------- ------------ ------------- -------
+Inventory account_id UpstreamAccount account_id 1
+OrderDetails order_id Orders order_id 1
+OrderDetails product_id Products product_id 1
+RefundLedger order_id Orders order_id 1
+TokenUsageLogs account_id UpstreamAccount account_id 1
+source_table constraint_name trusted
+------------ --------------- -------
+Inventory CK_Inventory_current_quota 1
+OrderDetails CK_OrderDetails_quantity 1
+OrderDetails CK_OrderDetails_subtotal 1
+OrderDetails CK_OrderDetails_subtotal_formula 1
+OrderDetails CK_OrderDetails_tokens_formula 1
+OrderDetails CK_OrderDetails_tokens_per_unit 1
+OrderDetails CK_OrderDetails_total_tokens 1
+OrderDetails CK_OrderDetails_unit_price 1
+Orders CK_Orders_amount 1
+Orders CK_Orders_payment_time 1
+Orders CK_Orders_status 1
+Orders CK_Orders_tokens 1
+Orders CK_W10_OrderRule 1
+Products CK_Products_price 1
+Products CK_Products_provider 1
+Products CK_Products_status 1
+Products CK_Products_token_amount 1
+Products CK_Products_upstream_tokens 1
+RefundLedger CK_Refund_positive 1
+RefundLedger CK_Refund_state 1
+TokenUsageLogs CK_TokenUsageLogs_tokens 1
+TokenUsageLogs CK_TokenUsageLogs_upstream 1
+UpstreamAccount CK_UpstreamAccount_provider 1
+UpstreamAccount CK_UpstreamAccount_status 1
+UpstreamAccount CK_UpstreamAccount_threshold 1
+UpstreamAccount CK_UpstreamAccount_total 1
+UpstreamAccount CK_UpstreamAccount_used 1
+PASS Q07 projected sales match Week 10 by product, quantity and amount
+product_id name price
+---------- ---- -----
+8 Gemini 100K Token包 1.90
+1 OpenAI 50K Token包 3.90
+18 W14 Other 41K 4.10
+19 W14 Other 65K 6.50
+2 OpenAI 100K Token包 6.90
+5 Claude 100K Token包 6.90
+9 Gemini 500K Token包 7.90
+10 Gemini 1M Token包 14.90
+3 OpenAI 500K Token包 31.90
+6 Claude 500K Token包 31.90
+4 OpenAI 1M Token包 59.90
+7 Claude 1M Token包 59.90
+product_id name token_amount
+---------- ---- ------------
+19 W14 Other 65K 65000
+model_provider active_products
+-------------- ---------------
+Claude 3
+Gemini 3
+OpenAI 4
+Other 2
+order_id created_at
+-------- ----------
+112 2026-07-01 00:00:00
+10 2026-07-06 21:15:38
+19 2026-07-13 15:42:12
+36 2026-07-27 20:39:54
+38 2026-07-29 15:20:10
+43 2026-08-04 11:48:57
+64 2026-08-24 09:15:52
+product_id name quantity subtotal
+---------- ---- -------- --------
+4 OpenAI 1M Token包 1 59.90
+5 Claude 100K Token包 1 6.90
+sales_date order_count
+---------- -----------
+2026-07-01 2
+2026-07-03 4
+2026-07-04 3
+2026-07-07 1
+2026-07-08 1
+2026-07-09 1
+2026-07-10 3
+2026-07-12 1
+2026-07-13 2
+2026-07-14 2
+2026-07-17 1
+2026-07-18 1
+2026-07-19 1
+2026-07-20 1
+2026-07-21 1
+2026-07-22 2
+2026-07-23 1
+2026-07-24 1
+2026-07-26 1
+2026-07-27 1
+2026-07-29 1
+2026-07-30 1
+2026-07-31 1
+2026-08-03 1
+2026-08-04 3
+2026-08-05 1
+2026-08-07 2
+2026-08-11 2
+2026-08-13 1
+2026-08-14 3
+2026-08-17 2
+2026-08-18 1
+2026-08-19 3
+2026-08-20 1
+2026-08-21 1
+2026-08-23 1
+2026-08-24 1
+2026-08-25 2
+2026-08-27 3
+2026-08-29 1
+2026-08-31 2
+product_id name sales_quantity sales_amount
+---------- ---- -------------- ------------
+1 OpenAI 50K Token包 15 58.50
+2 OpenAI 100K Token包 11 75.90
+3 OpenAI 500K Token包 22 701.80
+4 OpenAI 1M Token包 11 658.90
+5 Claude 100K Token包 15 103.50
+6 Claude 500K Token包 13 414.70
+7 Claude 1M Token包 13 778.70
+8 Gemini 100K Token包 10 19.00
+9 Gemini 500K Token包 11 86.90
+10 Gemini 1M Token包 18 268.20
+account_id provider current_quota safety_threshold
+---------- -------- ------------- ----------------
+18 Other 100 200
+provider customer_tokens upstream_tokens
+-------- --------------- ---------------
+Claude 1080600 1296720
+Gemini 1112200 1334640
+OpenAI 1116000 1339200
+payout_state order_count refund_amount
+------------ ----------- -------------
+awaiting_transfer 1 4.10
+settled 1 6.50
+product_id name
+---------- ----
+18 W14 Other 41K
+19 W14 Other 65K
+order_id product_count
+-------- -------------
+1 2
+2 2
+3 2
+5 3
+6 2
+7 2
+8 2
+9 2
+10 2
+11 3
+12 2
+13 2
+15 3
+16 3
+17 3
+19 2
+22 2
+23 2
+24 2
+25 3
+28 2
+29 2
+31 2
+34 2
+35 2
+36 2
+37 2
+39 3
+40 2
+42 2
+43 3
+44 2
+45 2
+47 2
+48 2
+50 2
+53 2
+54 2
+56 2
+57 2
+60 2
+61 3
+62 3
+64 2
+68 3
+69 2
+71 2
+72 3
+73 2
+74 2
+75 3
+76 2
+77 3
+78 3
+81 2
+83 2
+84 3
+85 2
+86 2
+88 2
+89 2
+92 2
+93 2
+94 2
+96 2
+97 2
+98 2
+100 2
+model_provider product_id name sales_quantity
+-------------- ---------- ---- --------------
+Claude 6 Claude 500K Token包 3
+Gemini 10 Gemini 1M Token包 3
+OpenAI 1 OpenAI 50K Token包 1
+OpenAI 2 OpenAI 100K Token包 1
+product_id order_id paid_at
+---------- -------- -------
+1 73 2026-08-29 10:26:11
+2 76 2026-08-31 15:38:18
+3 72 2026-08-27 17:30:40
+4 69 2026-08-25 20:52:08
+5 75 2026-08-31 09:44:18
+6 73 2026-08-29 10:26:11
+7 72 2026-08-27 17:30:40
+8 76 2026-08-31 15:38:18
+9 61 2026-08-20 12:20:47
+10 75 2026-08-31 09:44:18
+PASS 14 reference queries executed as week14_reader
