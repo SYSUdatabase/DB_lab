@@ -1,0 +1,218 @@
+{
+  "database": "TokenHubDB_v11_WebW14Time1210",
+  "reader": "week14_reader",
+  "fixture_rows": [
+    {
+      "product_id": 20,
+      "order_id": 116,
+      "created_at": "2026-06-30 23:59:59",
+      "paid_at": "2026-07-01 00:00:00"
+    },
+    {
+      "product_id": 20,
+      "order_id": 117,
+      "created_at": "2026-07-01 00:00:00",
+      "paid_at": "2026-07-01 00:00:00"
+    }
+  ],
+  "codex_archived_query_run": [
+    {
+      "round": 1,
+      "snapshot_sha256": "390d77614e3a2a24a90e621c13a856698b0ea18c80a7031e699747ec0ef9b49e",
+      "executed": 14,
+      "correct": 14,
+      "total": 14,
+      "regressions": [],
+      "questions": {
+        "Q01": {
+          "status": "correct",
+          "rows": 13
+        },
+        "Q02": {
+          "status": "correct",
+          "rows": 1
+        },
+        "Q03": {
+          "status": "correct",
+          "rows": 4
+        },
+        "Q04": {
+          "status": "correct",
+          "rows": 7
+        },
+        "Q05": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q06": {
+          "status": "correct",
+          "rows": 41
+        },
+        "Q07": {
+          "status": "correct",
+          "rows": 11
+        },
+        "Q08": {
+          "status": "correct",
+          "rows": 1
+        },
+        "Q09": {
+          "status": "correct",
+          "rows": 3
+        },
+        "Q10": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q11": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q12": {
+          "status": "correct",
+          "rows": 68
+        },
+        "Q13": {
+          "status": "correct",
+          "rows": 4
+        },
+        "Q14": {
+          "status": "correct",
+          "rows": 11
+        }
+      }
+    },
+    {
+      "round": 2,
+      "snapshot_sha256": "390d77614e3a2a24a90e621c13a856698b0ea18c80a7031e699747ec0ef9b49e",
+      "executed": 14,
+      "correct": 14,
+      "total": 14,
+      "regressions": [],
+      "questions": {
+        "Q01": {
+          "status": "correct",
+          "rows": 13
+        },
+        "Q02": {
+          "status": "correct",
+          "rows": 1
+        },
+        "Q03": {
+          "status": "correct",
+          "rows": 4
+        },
+        "Q04": {
+          "status": "correct",
+          "rows": 7
+        },
+        "Q05": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q06": {
+          "status": "correct",
+          "rows": 41
+        },
+        "Q07": {
+          "status": "correct",
+          "rows": 11
+        },
+        "Q08": {
+          "status": "correct",
+          "rows": 1
+        },
+        "Q09": {
+          "status": "correct",
+          "rows": 3
+        },
+        "Q10": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q11": {
+          "status": "correct",
+          "rows": 2
+        },
+        "Q12": {
+          "status": "correct",
+          "rows": 68
+        },
+        "Q13": {
+          "status": "correct",
+          "rows": 4
+        },
+        "Q14": {
+          "status": "correct",
+          "rows": 11
+        }
+      }
+    }
+  ],
+  "ollama_diagnostics": {
+    "Q04": [
+      {
+        "round": 1,
+        "sha256": "2e10706eb0a0dd46d75201bffe05b76e8831bbb8c5c94e95c070047037cfcf51",
+        "correct": true,
+        "actual_rows": 7,
+        "reference_rows": 7
+      },
+      {
+        "round": 2,
+        "sha256": "8f595b4759c3dda84ef5020cd8fc199dd42157582e9c976c8a658a1c79025a2f",
+        "correct": false,
+        "actual_rows": 1,
+        "reference_rows": 7
+      }
+    ],
+    "Q06": [
+      {
+        "round": 1,
+        "sha256": "419367ee32ce835c8f93938e3f0a0723ce35513ebd35f621a31327bbdea692b8",
+        "correct": false,
+        "actual_rows": 42,
+        "reference_rows": 41,
+        "2026-06-30": {
+          "actual": 1,
+          "reference": 0
+        },
+        "2026-07-01": {
+          "actual": 3,
+          "reference": 4
+        }
+      },
+      {
+        "round": 2,
+        "sha256": "fed718d05a7b61d0936890903c35fa7443db882f04c2d0b22beee6f513815a80",
+        "correct": true,
+        "actual_rows": 41,
+        "reference_rows": 41,
+        "2026-06-30": {
+          "actual": 0,
+          "reference": 0
+        },
+        "2026-07-01": {
+          "actual": 4,
+          "reference": 4
+        }
+      }
+    ],
+    "Q12": [
+      {
+        "round": 1,
+        "sha256": "a103975034b6918315ee63af13c0aff9f59da78a6570fa30854aaf340a2cb0dc",
+        "correct": true,
+        "actual_rows": 68,
+        "reference_rows": 68
+      },
+      {
+        "round": 2,
+        "sha256": "7cae3b7c6e3dffe583f1e9086e18daface9f961dceb71049943f316249b181ee",
+        "correct": false,
+        "actual_rows": 106,
+        "reference_rows": 68
+      }
+    ]
+  }
+}

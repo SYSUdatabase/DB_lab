@@ -1,6 +1,6 @@
 # 第 15 周套餐日销量数据集
 
-在仓库根目录执行。以下命令按本周专用 `WebW15` 后缀从空库创建第 10–13 周基线，再安装第 15 周对象。运行环境和 SQL Server 建库权限见[空库复现要求](../../README.md#第三阶段从空库复现)。
+在仓库根目录执行。以下命令按本周专用 `WebW15` 后缀从空库创建第 10–13 周基线，再安装第 15 周对象。运行环境和 SQL Server 建库权限见[空库复现要求](../../README.md#空库复现要求)。
 
 ```powershell
 if (-not (Test-Path .venv/Scripts/python.exe)) { python -m venv .venv }

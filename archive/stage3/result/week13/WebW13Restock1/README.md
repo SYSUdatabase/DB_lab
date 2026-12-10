@@ -12,4 +12,4 @@ WebW13Restock1 是从修复前代码新建的独立测试批次，用于复现�
 
 专项用例覆盖 active、depleted、suspended、已到期和 expired 状态，检查账号总额度、已用额度、当前库存、可售额度、流水、审计、补货单及失败回滚；通过 Flask 测试客户端与 SQL 实际交互核对重复支付、空订单、可售不足、已取消订单、重复入库及关闭单据的错误提示。没有运行浏览器界面验收。
 
-当前完整代码与测试另见 [补货事务](../../../sql/week12/restock_transaction.sql)、[专项测试](../../../tests/test_restock_feedback.py)。
+当前完整代码与测试另见 [补货事务](../../../../../sql/week12/restock_transaction.sql)、[专项测试](../../../../../tests/test_restock_feedback.py)。

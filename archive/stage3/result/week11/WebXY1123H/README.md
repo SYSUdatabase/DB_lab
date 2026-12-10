@@ -1,6 +1,6 @@
 # 第11周触发器验证记录（WebXY1123H）
 
-数据库 `TokenHubDB_v11_WebXY1123H` 于 2026-11-23 用 `tools/app_prepare.py --with-week10 --with-week11 --with-week12` 从空 v0.1 新建，建库后第一次运行 [test_trigger.sql](../../../sql/week11/test_trigger.sql)。脚本每次用运行时间生成新的测试账号、商品和订单，需要回滚的用例在用例内部开启并回滚事务。以下内容由[原始输出](test_trigger.log)整理，未改动数值；汇总为 `SUMMARY|13/13|TRANCOUNT=0`。
+数据库 `TokenHubDB_v11_WebXY1123H` 于 2026-11-23 用 `tools/app_prepare.py --with-week10 --with-week11 --with-week12` 从空 v0.1 新建，建库后第一次运行 [test_trigger.sql](../../../../../sql/week11/test_trigger.sql)。脚本每次用运行时间生成新的测试账号、商品和订单，需要回滚的用例在用例内部开启并回滚事务。以下内容由[原始输出](test_trigger.log)整理，未改动数值；汇总为 `SUMMARY|13/13|TRANCOUNT=0`。
 
 ## 用例结果
 

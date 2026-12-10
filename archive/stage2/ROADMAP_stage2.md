@@ -3,9 +3,9 @@
 ## 2026-11-11 第10周计划
 
 - [x] 重新读取当前提交 `afbcf54`、项目文档、SQL与Web入口及第10周任务说明，确认顾客注册、员工管理和受限账户验收已有后续成果。
-- [x] 整理[第10周执行计划](../../plan/week10-procedures-functions-plan.md)，覆盖销售统计、库存校正、补货函数、销售TVF、折扣快照及页面整合。
+- [x] 整理[第10周执行计划](../stage3/plan/week10-procedures-functions-plan.md)，覆盖销售统计、库存校正、补货函数、销售TVF、折扣快照及页面整合。
 - [ ] 审核建议的金额阶梯折扣、管理员校正权限、补货阈值和成交统计口径后实施。第10周数据库对象、代码和运行验收尚未执行。
-  - 2026-11-23 补记：普通 Windows 受限账户运行验收已于 2026-11-23 补做，见 [WebXY1123R](../../result/week12/WebXY1123R/README.md)；第10周数据库对象与代码的实施见下文“第10周P0实施”。
+  - 2026-11-23 补记：普通 Windows 受限账户运行验收已于 2026-11-23 补做，见 [WebXY1123R](../stage3/result/week12/WebXY1123R/README.md)；第10周数据库对象与代码的实施见下文“第10周P0实施”。
 
 本文件只记录第二阶段的当前进度；第 1—4 周和整合前的完整执行过程保留在 [历史 ROADMAP](../coursework/week4/ROADMAP_combined_before_stage2.md)。详细技术过程见 [AI 日志](../../docs/ai_usage_log.md)。
 

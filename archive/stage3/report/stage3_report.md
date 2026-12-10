@@ -76,7 +76,7 @@ FROM w10.fn_SalesSummary('2026-07-01', '2026-09-30');
 | 安装失败回滚 | 注入56998后结构及数据回滚，历史保护恢复 |
 | 账务与历史数据保护 | 安装前后8张核心表计数及校验一致；校正、余额及快照一致性检查通过 |
 
-原始记录：[40项逐例结果](../result/week10/W10FinalVerify03/results.json)、[独立 SQL 回归](../result/week10/WebW10Final03/sql_regression.log)、[115项日志](../result/week10/WebW10Final03/full_unittest.log)、[安装回滚](../result/week10/WebW10Rollback1/rollback_result.json)。对象及参数的详细定义见[第10周报告](week10_report.md)和[SQL说明](../sql/week10/README.md)。
+原始记录：[40项逐例结果](../result/week10/W10FinalVerify03/results.json)、[独立 SQL 回归](../result/week10/WebW10Final03/sql_regression.log)、[115项日志](../result/week10/WebW10Final03/full_unittest.log)、[安装回滚](../result/week10/WebW10Rollback1/rollback_result.json)。对象及参数的详细定义见[第10周报告](week10_report.md)和[SQL说明](../../../sql/week10/README.md)。
 
 ## 三、第11周：触发器与窗口函数
 
@@ -115,7 +115,7 @@ FROM w10.fn_SalesSummary('2026-07-01', '2026-09-30');
 
 触发器验证覆盖单条插入、单条更新、批量更新、无额度变化、非法库存、审计不可修改及订单完成拒绝。后续加入实际连接登录名和审计对应商品视图的检查。最终14项全部符合，`@@TRANCOUNT=0`；三类窗口查询正常运行。
 
-原始记录：[窗口查询输出（WebXY1123H）](../result/week11/WebXY1123H/window_query.log)、[第11—12周验收（WebXY1124D）](../result/week12/WebXY1124D/README.md)。详见[第11周报告](week11_report.md)和[SQL说明](../sql/week11/README.md)。
+原始记录：[窗口查询输出（WebXY1123H）](../result/week11/WebXY1123H/window_query.log)、[第11—12周验收（WebXY1124D）](../result/week12/WebXY1124D/README.md)。详见[第11周报告](week11_report.md)和[SQL说明](../../../sql/week11/README.md)。
 
 ## 四、第12周：递归查询与业务事务
 
@@ -320,7 +320,7 @@ WebW13Fix01 中，两会话同时完成不同订单，各购买P×6，初始可�
 
 复现时在 Windows、SQL Server Express、ODBC Driver 18 和项目 Python 环境中，使用唯一的 WebW13 批次后缀。构建顺序为基础 v0.1 → v1.0 → v1.1/Web → 第10周 → 第11周 → 第12周（同时安装第13周共用锁）。随后在隔离库运行各周测试，再执行 `tools/week13_verify.py` 或按 A/B 脚本分段操作。不得将两个会话的全部脚本一次执行。每轮结束检查事务计数、恢复会话设置并重置实验数据；最终关闭连接，按 RunId 清理数据库与备份并保留结果。
 
-主要入口：[根 README](../README.md)、[第10周](../sql/week10/README.md)、[第11周](../sql/week11/README.md)、[第12周](../sql/week12/README.md)、[第13周双会话脚本](../sql/week13/README.md)、[正式批次](../result/week13/WebW13Run03/README.md)、[最后修复批次](../result/week13/WebW13Fix01/README.md)。
+主要入口：[根 README](../README.md)、[第10周](../../../sql/week10/README.md)、[第11周](../../../sql/week11/README.md)、[第12周](../../../sql/week12/README.md)、[第13周双会话脚本](../../../sql/week13/README.md)、[正式批次](../result/week13/WebW13Run03/README.md)、[最后修复批次](../result/week13/WebW13Fix01/README.md)。
 
 ## 七、组内分工与 AI 辅助记录
 
@@ -336,8 +336,8 @@ WebW13Fix01 中，两会话同时完成不同订单，各购买P×6，初始可�
 
 用户委托提交前复查并确认修复范围，AI 辅助修改与自动化回归。
 
-- 下单首次提交被拒后，直接修改表单数量再提交时会使用之前的数量。显式加入的明细仍按添加时的数量保存，未加入明细时每次提交重新读取表单。Edge 反例由两次发送 4 份改为依次发送 4、10 份。 [浏览器专项](../tools/check_order_quantity.py)
-- 一位数订单结算时，原凭证如 `SIM-1` 只有 5 个字符，触发 SQL 错误 54221。基础 Web 与第 10 周入口统一生成 `SIM-01`，两位数及以上订单继续使用原格式。隔离库专项验证首次结算成功，重复结算后凭证和结算时间一致。 [基础 Web 入口](../sql/app/install.sql) · [第 10 周入口](../sql/week10/app_adapters.sql) · [SQL 回归](../tests/test_week10_sql.py)
+- 下单首次提交被拒后，直接修改表单数量再提交时会使用之前的数量。显式加入的明细仍按添加时的数量保存，未加入明细时每次提交重新读取表单。Edge 反例由两次发送 4 份改为依次发送 4、10 份。 [浏览器专项](../../../tools/check_order_quantity.py)
+- 一位数订单结算时，原凭证如 `SIM-1` 只有 5 个字符，触发 SQL 错误 54221。基础 Web 与第 10 周入口统一生成 `SIM-01`，两位数及以上订单继续使用原格式。隔离库专项验证首次结算成功，重复结算后凭证和结算时间一致。 [基础 Web 入口](../../../sql/app/install.sql) · [第 10 周入口](../../../sql/week10/app_adapters.sql) · [SQL 回归](../../../tests/test_week10_sql.py)
 
 修复后的 WebW13C02115943 从空库安装，135 项 Python 回归通过、0 跳过。浏览器专项覆盖下单数量，完整浏览器业务流程、普通 Windows 受限账户和独立双会话执行器沿用历史验收。 [提交前复验](../result/week13/WebW13C02115943/README.md)
 

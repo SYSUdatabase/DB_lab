@@ -2,7 +2,7 @@
 
 ## 统计口径
 
-统计窗口为 2026-09-10 至 2026-12-08，按 Asia/Shanghai 的支付日处理，查询范围为 `[2026-09-10, 2026-12-09)`。销量单位是套餐份数，按订单明细 `quantity` 求和。依据现行毛销量定义，包含 `paid`、`refunded` 和 `partially_refunded`，排除 `pending` 与 `cancelled`。退款状态保留原成交份数。 [第 10 周统计口径](../sql/week10/README.md)
+本周统计 TokenHub 中转站的每日套餐销量。统计窗口为 2026-09-10 至 2026-12-08，按北京时间的支付日归类，查询范围为 `[2026-09-10, 2026-12-09)`。销量以套餐份数为单位，按订单明细 `quantity` 求和。毛销量包含 `paid`、`refunded` 和 `partially_refunded`，排除 `pending` 与 `cancelled`。退款订单保留原成交份数。 [第 10 周统计口径](../sql/week10/README.md)
 
 样本商品为 OpenAI 入门套餐、OpenAI 进阶套餐、Claude 入门套餐和 Gemini 入门套餐。日历覆盖 90 天，普通工作日、周末、假期与调休工作日分别采用 12、20、28、11 个基础日订单，再施加固定种子的订单量、商品和件数变化。每周固定一个商品的零销量场景。日历包含中秋假期 9 月 25–27 日、国庆假期 10 月 1–7 日及 9 月 20 日、10 月 10 日调休工作日。 [国务院办公厅通知](https://www.gov.cn/zhengce/content/202511/content_7047090.htm) · [日历输入](../docs/week15/holidays_2026.csv)
 
@@ -35,7 +35,7 @@
 
 复验批次按 RunId 核对并清理，已确认该批次三份实验库和两份备份移除。 [复验批次清理](../result/week15/WebW15R09102950/cleanup.log)
 
-主批次完成 145 项合并回归后也已清理，保留全部导出与专项证据。 [主批次清理](../result/week15/WebW1509102829/cleanup.log) · [全量回归](../result/week13/WebW13F09103608/unittest.log)
+主批次完成 145 项合并回归后也已清理，保留全部导出与专项证据。 [主批次清理](../result/week15/WebW1509102829/cleanup.log) · [全量回归](../archive/stage3/result/week13/WebW13F09103608/unittest.log)
 
 日销量与独立源表聚合逐行一致，总计 3,849 份，19 个商品日销量为 0。专项测试 4 项通过、0 跳过。SQL 测试插入支付恰在排除上界的订单，比较全部三个 CSV 内容均无变化。将该支付移动到下界后仅对应商品首日增加 1,000 份。两个 OpenAI 套餐的首日期初额度都为 2,076,000，上游账号的数量不放大销量。 [对账结果](../result/week15/WebW1509102829/quality.json) · [专项日志](../result/week15/WebW1509102829/tests_final.log)
 

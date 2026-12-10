@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent))
+sys.path.insert(0, str(ROOT.parents[2]))
 from db_tools.v11 import render_er_v11 as drawing  # noqa: E402
 
 

@@ -1,6 +1,6 @@
 # 第12周事务验证记录（WebXY1123H）
 
-数据库同[第11周记录](../../week11/WebXY1123H/README.md)，在第11周测试之后运行 [test_transactions.sql](../../../sql/week12/test_transactions.sql)。每个用例先新建自己的订单或补货单并记录初始值，检查涉及的余额、批次、库存、总额度、流水、审计和单据状态。下表由[原始输出](test_transactions.log)整理，订单事务在前、补货事务在后；汇总为 `SUMMARY|12/12|TRANCOUNT=0`。
+数据库同[第11周记录](../../week11/WebXY1123H/README.md)，在第11周测试之后运行 [test_transactions.sql](../../../../../sql/week12/test_transactions.sql)。每个用例先新建自己的订单或补货单并记录初始值，检查涉及的余额、批次、库存、总额度、流水、审计和单据状态。下表由[原始输出](test_transactions.log)整理，订单事务在前、补货事务在后；汇总为 `SUMMARY|12/12|TRANCOUNT=0`。
 
 | 编号 | 类别 | 初始数据 | 操作 | 预期结果 | 实际结果 | 是否符合 |
 |---|---|---|---|---|---|---|

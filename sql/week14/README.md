@@ -1,6 +1,6 @@
 # 第 14 周自然语言转 SQL
 
-在仓库根目录运行。先按[第三阶段从空库复现](../../README.md#第三阶段从空库复现)创建以 WebW14 开头的独立批次并核验原业务基线，再安装只读投影和本周查询样例。
+在仓库根目录运行。确认满足[空库复现要求](../../README.md#空库复现要求)，使用下列命令创建以 WebW14 开头的独立批次，再安装并核验只读投影和本周查询样例。
 
 ```powershell
 $ServerInstance = 'localhost\SQLEXPRESS'
@@ -9,7 +9,7 @@ $env:DB_LAB_DEMO_PASSWORD = Read-Host '设置本轮实验密码'
 .\.venv\Scripts\python.exe tools/app_prepare.py --server $ServerInstance --suffix $Suffix --with-week10 --with-week11 --with-week12
 if ($LASTEXITCODE -ne 0) { throw '第 14 周数据库准备失败' }
 $DatabaseName = "TokenHubDB_v11_$Suffix"
-foreach ($name in 'install','prepare_fixture','verify_permissions','verify_reference') {
+foreach ($name in 'install','prepare_fixture','prepare_temporal_fixture','verify_permissions','verify_reference') {
     sqlcmd -S $ServerInstance -E -C -b -f 65001 -d $DatabaseName -i "sql/week14/$name.sql"
     if ($LASTEXITCODE -ne 0) { throw "第 14 周 $name 失败" }
 }
@@ -19,6 +19,7 @@ foreach ($name in 'install','prepare_fixture','verify_permissions','verify_refer
 |---|---|
 | [install.sql](install.sql) | 从现行业务表投影 7 个查询视图，`week14_reader` 仅授予这些视图的 SELECT。 |
 | [prepare_fixture.sql](prepare_fixture.sql) | 在隔离库加入两个 Other 套餐、窗口起止边界的两张待支付单、四种库存边界，以及两种退款状态。退款通过已有交易过程写入。 |
+| [prepare_temporal_fixture.sql](prepare_temporal_fixture.sql) | 增加同一套餐的两笔同秒支付，第一笔在窗口下界前一秒创建。两笔均在支付窗口下界入账，用于核验 Q06 的支付日口径与 Q14 的订单编号并列规则。 |
 | [verify_permissions.sql](verify_permissions.sql) | 实测 7 个投影视图可读，逐表、逐视图检查四项访问权限，核对数据库级建表、建视图和执行权限，断言底表直读、视图写入返回 229。 |
 | [verify_reference.sql](verify_reference.sql) | 查看当前实例版本、投影字段、相关外键与检查约束；对账第 10 周销售统计，然后以受限身份执行[参考查询](reference_queries.sql)。 |
 
@@ -55,3 +56,13 @@ foreach ($name in 'install','prepare_fixture','verify_permissions','verify_refer
 ```
 
 两轮共用另一独立冻结库时，评估命令都加 `--database-run-id` 和该库 RunId。评估器核对身份、审批摘要、数据签名及参考 SQL。执行结果见各轮 `evaluation.json`，使用[批次清理](../../README.md#每次复现后的清理按-runid)移除本轮实验库并保留结果。
+
+## 支付时间边界回归
+
+在装好两份样例的独立库运行下列测试。测试以 `week14_reader` 对照正式两轮 Q06、Q14，并断言按创建日筛选或分组、同秒取较小订单号的 SQL 会返回错误结果。
+
+```powershell
+$env:DB_LAB_TEST_SERVER = $ServerInstance
+$env:DB_LAB_WEEK14_DATABASE = $DatabaseName
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_week14.py -v
+```

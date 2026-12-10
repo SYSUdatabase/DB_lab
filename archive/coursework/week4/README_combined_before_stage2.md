@@ -201,7 +201,7 @@ $env:DB_LAB_TEST_DATABASE = 'TokenHubDB_v01_FinalA'
 第二阶段课程交付版本v1.0，数据库采用内部v1.1。新增Flask/Jinja/pyodbc应用，包含顾客/店员/管理员、商品与库存维护、订单明细、模拟支付/调用/补货/退款，业务规则仍为调用时扣库存。
 
 - [运行配置与角色操作手册](docs/webapp.md)
-- [第5–9周阶段报告](report/stage2_report.md)、[应用会话数据字典](docs/app_data_dictionary.md)
+- [第5–9周阶段报告](report/stage2_report.md)、[应用会话数据字典](../../stage3/docs/app_data_dictionary.md)
 - [实施计划](plan/week7-9-webapp-plan.md)、[应用证据](result/webapp/README.md)
 - [任务书](docs/requirements/week7-9.docx)
 

@@ -29,4 +29,4 @@
 
 ## 历史结果归档与重复构建日志精简（2026-11-25）
 
-第5—9周的结果和历史构建日志整理见[历史结果索引](result/README.md)。第三阶段受限账户补验收 WebXY1123R 保留在活动结果目录；旧备份和压缩归档校验见[清理清单](result/cleanup_manifest_20261125.json)。
+第5—9周的结果和历史构建日志整理见[历史结果索引](result/README.md)。第三阶段受限账户补验收 WebXY1123R 见[第三阶段结果索引](../stage3/result/README.md)；旧备份和压缩归档校验见[清理清单](result/cleanup_manifest_20261125.json)。

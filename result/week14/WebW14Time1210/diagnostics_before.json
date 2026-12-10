@@ -1,0 +1,69 @@
+{
+  "snapshot_sha256": "04b49cda9b5ece8003c5001f46fea1fd473c402de46f78dea46f3e0ed8d9e6b3",
+  "ollama_diagnostics": {
+    "Q04": [
+      {
+        "round": 1,
+        "sha256": "2e10706eb0a0dd46d75201bffe05b76e8831bbb8c5c94e95c070047037cfcf51",
+        "correct": true,
+        "actual_rows": 7,
+        "reference_rows": 7
+      },
+      {
+        "round": 2,
+        "sha256": "8f595b4759c3dda84ef5020cd8fc199dd42157582e9c976c8a658a1c79025a2f",
+        "correct": false,
+        "actual_rows": 1,
+        "reference_rows": 7
+      }
+    ],
+    "Q06": [
+      {
+        "round": 1,
+        "sha256": "419367ee32ce835c8f93938e3f0a0723ce35513ebd35f621a31327bbdea692b8",
+        "correct": true,
+        "actual_rows": 41,
+        "reference_rows": 41,
+        "2026-06-30": {
+          "actual": 0,
+          "reference": 0
+        },
+        "2026-07-01": {
+          "actual": 2,
+          "reference": 2
+        }
+      },
+      {
+        "round": 2,
+        "sha256": "fed718d05a7b61d0936890903c35fa7443db882f04c2d0b22beee6f513815a80",
+        "correct": true,
+        "actual_rows": 41,
+        "reference_rows": 41,
+        "2026-06-30": {
+          "actual": 0,
+          "reference": 0
+        },
+        "2026-07-01": {
+          "actual": 2,
+          "reference": 2
+        }
+      }
+    ],
+    "Q12": [
+      {
+        "round": 1,
+        "sha256": "a103975034b6918315ee63af13c0aff9f59da78a6570fa30854aaf340a2cb0dc",
+        "correct": true,
+        "actual_rows": 68,
+        "reference_rows": 68
+      },
+      {
+        "round": 2,
+        "sha256": "7cae3b7c6e3dffe583f1e9086e18daface9f961dceb71049943f316249b181ee",
+        "correct": false,
+        "actual_rows": 104,
+        "reference_rows": 68
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Web应用数据字典增量
 
-业务结构继承[v1.1数据字典](../archive/coursework/week6/v11/data_dictionary_v11.md)：17张业务表、20条可信外键。新增app.Sessions后共18表22外键，不把兼容视图UsageSummary计作物理表。
+业务结构继承[v1.1数据字典](../../coursework/week6/v11/data_dictionary_v11.md)：17张业务表、20条可信外键。新增app.Sessions后共18表22外键，不把兼容视图UsageSummary计作物理表。
 
 | 字段 | SQL类型 | 键及规则 |
 |---|---|---|
@@ -25,7 +25,7 @@ erDiagram
     }
 ```
 
-两条父联系分别可空，但同一会话恰好选择一个；顾客和员工分别可有多个会话。整体业务ER可编辑源见[原17表模型](../archive/coursework/week6/v11/er_diagram_v11.mmd)，本增量源见[完整18表模型](../report/er_diagram_app.mmd)。
+两条父联系分别可空，但同一会话恰好选择一个；顾客和员工分别可有多个会话。整体业务ER可编辑源见[原17表模型](../../coursework/week6/v11/er_diagram_v11.mmd)，本增量源见[完整18表模型](../../../report/er_diagram_app.mmd)。
 
 公共过程为AuthLookup、RegisterCustomer、StartSession、ResolveSession、EndSession和[Execute]，仅app_runtime获得指定执行权限；查询返回白名单字段，不包含上游密钥或用户密码哈希。AuthLookup仅供后端密码验证使用，结果不返回浏览器。
 
@@ -44,7 +44,7 @@ erDiagram
 
 ## 第10周可选扩展
 
-通过`--with-week10`安装后，当前应用为19张表、26条启用可信外键。第二阶段18表模型用于原交付，第10周模型见[可编辑源](../report/er_diagram_week10.mmd)与[ER图](../report/er_diagram_week10.png)。
+第 10 周通过 `--with-week10` 安装后，应用为 19 张表、26 条启用可信外键。第二阶段 18 表模型用于原交付，第 10 周模型见[可编辑源](../report/er_diagram_week10.mmd)与[ER 图](../report/er_diagram_week10.png)。
 
 ### 定价快照
 
@@ -73,4 +73,4 @@ erDiagram
 | before_total_quota / after_total_quota | BIGINT | 正数，差额等于change_amount |
 | created_at | DATETIME2(0) | Asia/Shanghai本地时间 |
 
-调整记录只追加。正负校正同时改变账号总额度与可用额度，已消费额度不变。manual流水reference_id保持NULL，由新表的log_id外键保存关联。数据库程序参数、异常号与SELECT示例见[第10周SQL说明](../sql/week10/README.md)。
+调整记录只追加。正负校正同时改变账号总额度与可用额度，已消费额度不变。manual流水reference_id保持NULL，由新表的log_id外键保存关联。数据库程序参数、异常号与SELECT示例见[第10周SQL说明](../../../sql/week10/README.md)。

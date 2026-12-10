@@ -1,13 +1,30 @@
 import hashlib
+import json
+import os
 import unittest
+from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 import pyodbc
 
-from tools.week14_evaluate import MAX_ROWS, Review, approved_sql, assess, compare_rows, evaluate
+from tools.week14_evaluate import (
+    MAX_ROWS,
+    Review,
+    approved_sql,
+    assess,
+    compare_rows,
+    evaluate,
+    reference_sql,
+    rows,
+)
 from tools.week14_generate import archive_codex, codex_input, extract_sql, write_json
+
+DATABASE = os.environ.get("DB_LAB_WEEK14_DATABASE", "")
+SERVER = os.environ.get("DB_LAB_TEST_SERVER", r"localhost\SQLEXPRESS")
+CODEX_BATCH = Path(__file__).resolve().parents[1] / "result/week14/WebW14Codex01"
 
 
 class ReviewTests(unittest.TestCase):
@@ -130,3 +147,67 @@ class ReviewTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             extract_sql('{"sql":7,"explanation":"constant"}')
+
+
+@unittest.skipUnless(DATABASE, "Set DB_LAB_WEEK14_DATABASE to the prepared Week 14 database")
+class TemporalFixtureTests(unittest.TestCase):
+    def test_payment_day_and_latest_tie_distinguish_incorrect_queries(self) -> None:
+        self.assertRegex(DATABASE, r"^TokenHubDB_v11_WebW14[A-Za-z0-9]{1,9}$")
+        with (
+            closing(
+                pyodbc.connect(
+                    f"DRIVER={{ODBC Driver 18 for SQL Server}};SERVER={SERVER};DATABASE={DATABASE};"
+                    "Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=yes;",
+                    autocommit=True,
+                    timeout=5,
+                )
+            ) as connection,
+            closing(connection.cursor()) as cursor,
+        ):
+            cursor.execute("EXECUTE AS USER = 'week14_reader' WITH NO REVERT;")
+            self.assertEqual(
+                tuple(cursor.execute("SELECT DB_NAME(), USER_NAME()").fetchone()),
+                (DATABASE, "week14_reader"),
+            )
+            fixture = cursor.execute(
+                """SELECT d.product_id,o.order_id,o.created_at,o.paid_at
+                   FROM w14.Orders o JOIN w14.OrderDetails d ON d.order_id=o.order_id
+                   JOIN w14.Products p ON p.product_id=d.product_id
+                   WHERE p.name=? AND o.status='paid' ORDER BY o.order_id""",
+                "W14 Other Time",
+            ).fetchall()
+            paid_at = datetime(2026, 7, 1)
+            self.assertEqual(
+                [(order.created_at, order.paid_at) for order in fixture],
+                [(datetime(2026, 6, 30, 23, 59, 59), paid_at), (paid_at, paid_at)],
+            )
+            earlier, later = fixture
+            reference = reference_sql()
+            daily = rows(cursor, reference["Q06"])
+            wrong_group = reference["Q06"].replace(
+                "CONVERT(date,paid_at)", "CONVERT(date,created_at)"
+            )
+            wrong_filter = reference["Q06"].replace("WHERE paid_at>=", "WHERE created_at>=")
+            self.assertEqual(
+                dict(daily)[paid_at.date()], dict(rows(cursor, wrong_filter))[paid_at.date()] + 1
+            )
+            self.assertEqual(dict(rows(cursor, wrong_group))[earlier.created_at.date()], 1)
+            self.assertNotIn(earlier.created_at.date(), dict(daily))
+
+            latest = rows(cursor, reference["Q14"])
+            self.assertIn((later.product_id, later.order_id, paid_at), latest)
+            self.assertNotIn((earlier.product_id, earlier.order_id, paid_at), latest)
+            wrong_tie = reference["Q14"].replace("o.order_id DESC", "o.order_id ASC")
+            self.assertIn((earlier.product_id, earlier.order_id, paid_at), rows(cursor, wrong_tie))
+
+            for number in (1, 2):
+                folder = CODEX_BATCH / f"round{number}"
+                reviews = json.loads((folder / "review.json").read_text(encoding="utf-8"))
+                for qid, expected in (("Q06", daily), ("Q14", latest)):
+                    with self.subTest(round=number, question=qid):
+                        review = reviews[qid]
+                        self.assertEqual(review["decision"], "approved")
+                        query = (folder / qid / "raw.sql").read_bytes()
+                        self.assertEqual(
+                            rows(cursor, approved_sql(query, review["sha256"])), expected
+                        )

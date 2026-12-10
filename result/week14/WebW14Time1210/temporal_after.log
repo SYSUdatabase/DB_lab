@@ -1,0 +1,15 @@
+test_codex_input_keeps_generation_context_separate (test_week14.ReviewTests.test_codex_input_keeps_generation_context_separate) ... ok
+test_cte_requires_current_hash (test_week14.ReviewTests.test_cte_requires_current_hash) ... ok
+test_model_response_is_extracted_without_editing_sql (test_week14.ReviewTests.test_model_response_is_extracted_without_editing_sql) ... ok
+test_partial_import_resumes_and_preserves_archived_sql (test_week14.ReviewTests.test_partial_import_resumes_and_preserves_archived_sql) ... ok
+test_pending_edited_query_keeps_round_open (test_week14.ReviewTests.test_pending_edited_query_keeps_round_open) ... ok
+test_pending_or_changed_query_never_executes (test_week14.ReviewTests.test_pending_or_changed_query_never_executes) ... ok
+test_result_comparison_keeps_duplicates_and_optional_order (test_week14.ReviewTests.test_result_comparison_keeps_duplicates_and_optional_order) ... ok
+test_result_row_limit_and_timeout (test_week14.ReviewTests.test_result_row_limit_and_timeout) ... ok
+test_write_and_multiple_statements_are_rejected (test_week14.ReviewTests.test_write_and_multiple_statements_are_rejected) ... ok
+test_payment_day_and_latest_tie_distinguish_incorrect_queries (test_week14.TemporalFixtureTests.test_payment_day_and_latest_tie_distinguish_incorrect_queries) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.381s
+
+OK

@@ -8,7 +8,7 @@
 
 ## 0. 空库基线与批次管理
 
-- [ ] 在原项目 `D:\Desktop\DB\DB_lab` 检查 `git status --short --branch` 和 `git rev-parse --short HEAD`，保留现有未提交文件。按照[根 README](../README.md#第三阶段从空库复现)准备 `.venv`，设置实验密码，给第 14、15 周分别分配未使用的 `WebW14...`、`WebW15...` RunId。在每周结果目录写入 RunId、SQL Server 实例、库名、提交号和运行配置，凭据由环境变量提供。
+- [ ] 在原项目 `D:\Desktop\DB\DB_lab` 检查 `git status --short --branch` 和 `git rev-parse --short HEAD`，保留现有未提交文件。按照[根 README](../README.md#空库复现要求)准备 `.venv`，设置实验密码，给第 14、15 周分别分配未使用的 `WebW14...`、`WebW15...` RunId。在每周结果目录写入 RunId、SQL Server 实例、库名、提交号和运行配置，凭据由环境变量提供。
 - [ ] 每个批次执行 `.\.venv\Scripts\python.exe tools/app_prepare.py --server $ServerInstance --suffix $Suffix --with-week10 --with-week11 --with-week12`。按根 README 设置测试变量，运行 `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`，记录实际测试数和跳过项。已有第 13 周验收只作参照。全量回归用干净批次状态，查询评分使用固定样例快照，两轮之间保持数据一致。
 
 ## 1. 第 14 周 · 自然语言转 SQL
