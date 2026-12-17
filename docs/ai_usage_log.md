@@ -42,3 +42,7 @@
 - 新增样例返回订单 116 和 117，商品编号为 20。运行 `verify_permissions.sql` 与 `verify_reference.sql` 均退出 0，含第 10 周销售对账。设置 `DB_LAB_WEEK14_DATABASE` 后执行 `unittest discover -s tests -p test_week14.py -v`，10 项通过、0 跳过。重复装载被 57007 拒绝，专用批次清理验证通过。 [专项日志](../result/week14/WebW14Time1210/temporal_after.log) · [清理日志](../result/week14/WebW14Time1210/cleanup.log)
 - 用同一补样快照执行两轮已归档的 28 条 Codex SQL，原审批摘要保持一致，两轮均 14/14 正确。定向检查已读核对的 Ollama Q04、Q06、Q12，只以 `week14_reader` 执行。Q06 首轮在原样本通过，补样后把订单 116 错归到 6 月 30 日，次轮归属正确。Q04 次轮返回 1 行而参考为 7 行。Q12 次轮返回 106 行而参考为 68 行。未重新调用模型，Ollama 的三题结果限于诊断，Codex 正式题集观察到的正确率变化为 0 个百分点。 [补样前对照](../result/week14/WebW14Time1210/diagnostics_before.json) · [补样后对账](../result/week14/WebW14Time1210/evaluation.json)
 - 最终 Ruff 检查、格式检查和 `git diff --check` 通过。检查 235 处本地链接与锚点。清理后再跑两周专项，12 项通过，3 项需专用数据库的检查跳过，数据库通过记录见各自隔离批次。
+
+## 2026-12-17 第 16 周预测与补货建议
+
+用户要求完成第 16 周。AI 依据任务讲解选用分商品回归、留后 18 日逐日评价及独立批次事务。成员尚未复核。原开发路径在本机不存在，使用当前工作区的 main。LocalDB 无服务账号，初次建库和类型转换失败，重试触发旧证据保护。在临时构建目录将 IsLocalDB 转为 int，使用当前用户独立备份目录，不修改系统 ACL。新批次 WebW15Lab16 通过第 12 周基线构建及 week15_seed，源签名与第 15 周一致。初查 dbo.Products.product_name 无此列，核对实际字段 name 和 required_upstream_tokens。新增 tests/test_week16.py，python -m unittest discover -s tests -p test_week16.py 首轮因缺少 train_predict 模块预期失败。待实现并复验。

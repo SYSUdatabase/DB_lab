@@ -37,3 +37,7 @@
 阮依成指出原样本缺少跨日支付和同商品同秒支付，要求补验 Q06 和 Q14。AI 先用测试确认缺口，再在独立实验库补入两笔交易。旧 Web 数据字典只在历史报告中引用，已[归档](../archive/stage3/docs/app_data_dictionary.md)。
 
 专项回归补样前因缺少两笔交易失败，补样后 10 项全部通过。订单 116 在午夜前创建，与 117 在午夜同秒支付。Q06 将两笔都归入支付日，Q14 取编号更大的 117。正式 Codex 两轮均为 14/14。Ollama 定向复验确认修订提示后的 Q06 正确，Q04、Q12 各有一处退化。 [第 14 周报告](../report/week14_report.md#支付时间边界复验) · [对账证据](../result/week14/WebW14Time1210/evaluation.json)
+
+## 2026-12-17 第 16 周预测与补货建议
+
+用户要求完成第 16 周。AI 依据任务讲解选用分商品回归、留后 18 日逐日评价及独立批次事务。成员尚未复核。原开发路径在本机不存在，使用当前工作区的 main。LocalDB 无服务账号，初次建库和类型转换失败，重试触发旧证据保护。在临时构建目录将 IsLocalDB 转为 int，使用当前用户独立备份目录，不修改系统 ACL。新批次 WebW15Lab16 通过第 12 周基线构建及 week15_seed，源签名与第 15 周一致。初查 dbo.Products.product_name 无此列，核对实际字段 name 和 required_upstream_tokens。新增 tests/test_week16.py，python -m unittest discover -s tests -p test_week16.py 首轮因缺少 train_predict 模块预期失败。待实现并复验。
