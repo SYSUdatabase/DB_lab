@@ -49,3 +49,7 @@ sql/week16/install.sql 首次安装报 8141，跨列条件改用表级 CHECK。�
 首轮命令行批次 4 生成四条结果。新增归档对照、错误输入测试和 sql/week16/verify.sql。首轮 SQL 聚合引用外层日期报 8124，改用内层关联批次日期后查询成功。db_tools/v11/build_sandbox.py 补充已在临时库验证的 LocalDB 独立备份路径，常规实例仍使用原服务账号检查。
 
 在 WebW15Lab16 运行 python -m unittest discover -s tests -p "test_week1[56].py" -v，11 项通过、0 跳过。第 15 周归档与 72 条实际值逐行相符。批次 8 人为注入异常，结果及回测均为 0 行。批次 9 正常，sqlcmd -b 查询通过。[核对明细](../result/week16/WebW15Lab16/checks.txt) · [测试日志](../result/week16/WebW15Lab16/tests.log)。
+
+README、sql/week16/README.md、report/week16_report.md、result/README.md、ROADMAP 和 team_division 已同步。AI 采用同供应商按档映射、共享额度均分、近七日均量的半天缓冲，合计建议 20 份。未指定组员，分工留待确认，未执行第 17 周补货。
+
+文档批次 9 查询已在 SQL Server 返回 4 行。链接初查误识别旧 PowerShell 代码块，排除代码块后新增链接、git diff --check 和两份预测 Python 文件的 Ruff 检查通过。未运行其他周次全量回归。
