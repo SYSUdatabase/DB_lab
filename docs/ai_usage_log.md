@@ -58,3 +58,5 @@ sql/week16/install.sql 首次安装报 8141，跨列条件改用表级 CHECK。�
 README、sql/week16/README.md、report/week16_report.md、result/README.md、ROADMAP 和 team_division 已同步。AI 采用同供应商按档映射、共享额度均分、近七日均量的半天缓冲，合计建议 20 份。未指定组员，分工留待确认，未执行第 17 周补货。
 
 文档批次 9 查询已在 SQL Server 返回 4 行。链接初查误识别旧 PowerShell 代码块，排除代码块后新增链接、git diff --check 和两份预测 Python 文件的 Ruff 检查通过。未运行其他周次全量回归。
+
+用户确认第 16 周由肖懿负责，另两名成员复核。按既有分工核对姓名后，同步更新[分工](team_division.md)、[复核记录](../report/week16_report.md#复核记录)和 ROADMAP。陈诗翰、阮依成的独立复现结果尚未提供。

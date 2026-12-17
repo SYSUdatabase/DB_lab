@@ -10,7 +10,7 @@
 
 | 工作 | 负责人 | 交付与证据 |
 |---|---|---|
-| 销量预测、结果写回、回测与事务验证 | 成员待确认，Codex 辅助实现 | [预测报告](../report/week16_report.md) · [检查记录](../result/week16/WebW15Lab16/checks.txt) |
-| 独立复现、套餐映射与安全库存口径复核 | 待分配 | [复现入口](../sql/week16/README.md)，尚未登记组员复核结果 |
+| 销量预测、结果写回、回测与事务验证 | 肖懿 | [预测报告](../report/week16_report.md) · [检查记录](../result/week16/WebW15Lab16/checks.txt) |
+| 独立复现、套餐映射与安全库存口径复核 | 陈诗翰、阮依成 | [复现入口](../sql/week16/README.md) · [复核记录](../report/week16_report.md#复核记录) |
 
 [第 10–13 周小组分工](../archive/stage3/docs/team_division.md)
