@@ -41,3 +41,11 @@
 ## 2026-12-17 第 16 周预测与补货建议
 
 用户要求完成第 16 周。AI 依据任务讲解选用分商品回归、留后 18 日逐日评价及独立批次事务。成员尚未复核。原开发路径在本机不存在，使用当前工作区的 main。LocalDB 无服务账号，初次建库和类型转换失败，重试触发旧证据保护。在临时构建目录将 IsLocalDB 转为 int，使用当前用户独立备份目录，不修改系统 ACL。新批次 WebW15Lab16 通过第 12 周基线构建及 week15_seed，源签名与第 15 周一致。初查 dbo.Products.product_name 无此列，核对实际字段 name 和 required_upstream_tokens。新增 tests/test_week16.py，python -m unittest discover -s tests -p test_week16.py 首轮因缺少 train_predict 模块预期失败。待实现并复验。
+
+sql/week16/install.sql 首次安装报 8141，跨列条件改用表级 CHECK。预测日历、业务映射、批次、结果及测试明细独立于 w15。
+
+改用表级约束后安装退出码 0。tools/train_predict.py 和 requirements.txt 增加分商品 LinearRegression、回测、库存换算、分批提交与回滚。ruff check 和第 16 周 4 项测试通过，包含提交前故障注入。待核对输出及归档。
+
+首轮命令行批次 4 生成四条结果。新增归档对照、错误输入测试和 sql/week16/verify.sql。首轮 SQL 聚合引用外层日期报 8124，改用内层关联批次日期后查询成功。db_tools/v11/build_sandbox.py 补充已在临时库验证的 LocalDB 独立备份路径，常规实例仍使用原服务账号检查。
+
+在 WebW15Lab16 运行 python -m unittest discover -s tests -p "test_week1[56].py" -v，11 项通过、0 跳过。第 15 周归档与 72 条实际值逐行相符。批次 8 人为注入异常，结果及回测均为 0 行。批次 9 正常，sqlcmd -b 查询通过。[核对明细](../result/week16/WebW15Lab16/checks.txt) · [测试日志](../result/week16/WebW15Lab16/tests.log)。

@@ -7,3 +7,6 @@ waitress>=3,<4
 
 # Development / code quality (not needed to start the website)
 ruff>=0.6,<1.0
+
+# Week 16 prediction
+scikit-learn>=1.6,<2

@@ -1,3 +1,4 @@
+import csv
 import os
 import unittest
 from contextlib import closing
@@ -36,6 +37,50 @@ class ForecastTests(unittest.TestCase):
 
 @unittest.skipUnless(SUFFIX, "requires isolated Week 16 database")
 class DatabaseTests(unittest.TestCase):
+    def test_input_rejection(self) -> None:
+        with closing(connect(SERVER, SUFFIX or "")) as db:
+            rows = prediction.read_features(db.cursor())
+            with self.assertRaisesRegex(ValueError, "one row"):
+                prediction.validate(rows[1:])
+            rows[0] = (*rows[0][:5], 999999)
+            with self.assertRaisesRegex(ValueError, "Unexpected Week 15"):
+                prediction.validate(rows)
+
+    def test_readback(self) -> None:
+        with closing(connect(SERVER, SUFFIX or "")) as db:
+            run_id = prediction.run(db)
+            cur = db.cursor()
+            observed = cur.execute(
+                """
+                SELECT sales_date,product_id,actual FROM w16.backtest
+                WHERE run_id=? ORDER BY sales_date,product_id""",
+                run_id,
+            ).fetchall()
+            with prediction.BASELINE.with_name("test.csv").open(encoding="utf-8") as file:
+                expected = [
+                    (r["sales_date"], int(r["product_id"]), int(r["sales_quantity"]))
+                    for r in csv.DictReader(file)
+                ]
+            self.assertEqual([(str(day), p, v) for day, p, v in observed], expected)
+            for row in cur.execute(
+                """
+                SELECT r.*, s.status FROM w16.prediction_result r
+                JOIN w16.prediction_run s ON s.run_id=r.run_id WHERE r.run_id=?""",
+                run_id,
+            ):
+                self.assertEqual(row.status, "success")
+                self.assertEqual(
+                    row.allocated_tokens,
+                    row.provider_close // (2 if row.provider == "OpenAI" else 1),
+                )
+                self.assertEqual(row.current_stock, row.allocated_tokens // row.tokens_per_unit)
+                last_week = [v for _, p, v in expected if p == row.product_id][-7:]
+                self.assertEqual(row.safety_stock, (sum(last_week) + 13) // 14)
+                self.assertEqual(
+                    row.suggested_restock,
+                    max(0, row.rounded_sales + row.safety_stock - row.current_stock),
+                )
+
     def test_repeat_and_rollback(self) -> None:
         with closing(connect(SERVER, SUFFIX or "")) as db:
             first = prediction.run(db)

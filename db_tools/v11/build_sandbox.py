@@ -53,6 +53,11 @@ def prepare_backup_directory(server: str, suffix: str) -> Path:
         local_machine = os.environ.get("COMPUTERNAME", "")
         if not machine or machine.casefold() != local_machine.casefold():
             raise RuntimeError("The run-specific backup directory must be on the SQL Server host")
+        # LocalDB 运行在当前用户下，无独立服务账号或额外授权需求。
+        if cur.execute("SELECT CONVERT(int, SERVERPROPERTY('IsLocalDB'))").fetchval() == 1:
+            directory = ROOT / "result" / "sql_backups" / suffix
+            directory.mkdir(parents=True, exist_ok=False)
+            return directory
         service_account = cur.execute(
             "SELECT service_account FROM sys.dm_server_services "
             "WHERE servicename = N'SQL Server (' + CONVERT(nvarchar(128), @@SERVICENAME) + N')' "
