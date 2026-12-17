@@ -28,7 +28,9 @@ if ($LASTEXITCODE -ne 0) { throw '第 15 周专项检查失败' }
 
 专项中的基准行和销量断言使用种子 15。切换种子时使用新批次。相同种子重复运行生成器会重新计算并核对数据库中所有源行的 SHA-256。直接运行导出脚本会生成完整集、训练集、测试集、清单和对账结果。已有同名产物内容不同时，使用新 RunId。
 
-新清单的 `git_base_commit` 记录导出时的 HEAD。仅当五个直接来源文件均与该提交一致时，`git_commit` 才记录可复现提交。`source_sha256` 记录实际读取的生成脚本、导出脚本、安装 SQL、提取 SQL 和日历文件的字节签名。
+ZIP 解压目录没有 `.git` 时，导出脚本仍计算文件签名，`git_base_commit` 和 `git_commit` 均为 null。未安装 Git 时只跳过检查提交状态的专项测试。
+
+在 Git 仓库中，新清单的 `git_base_commit` 记录导出时的 HEAD。仅当五个直接来源文件均与该提交一致时，`git_commit` 才记录可复现提交。`source_sha256` 记录实际读取的生成脚本、导出脚本、安装 SQL、提取 SQL 和日历文件的字节签名。
 
 SQL 从 `w15.Calendar` 与 `w15.Products` 生成日历网格，单独聚合按支付日计算的订单销量、按供应商计算的期初额度，再连接网格。数据库使用现有 SQL Server 日期约定，以 Asia/Shanghai 的 `DATETIME2` 本地时间记录样本。
 

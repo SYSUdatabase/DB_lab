@@ -60,3 +60,11 @@ README、sql/week16/README.md、report/week16_report.md、result/README.md、ROA
 文档批次 9 查询已在 SQL Server 返回 4 行。链接初查误识别旧 PowerShell 代码块，排除代码块后新增链接、git diff --check 和两份预测 Python 文件的 Ruff 检查通过。未运行其他周次全量回归。
 
 用户确认第 16 周由肖懿负责，另两名成员复核。按既有分工核对姓名后，同步更新[分工](team_division.md)、[复核记录](../report/week16_report.md#复核记录)和 ROADMAP。陈诗翰、阮依成的独立复现结果尚未提供。
+
+## 第 16 周缺陷修复
+
+用户要求以 fix 提交修复库存追溯、ZIP 导出和 NOCOUNT 误报。tests/test_week15.py 初版临时清空 PATH 引起其他 Git 测试异常，改为只拦截子进程调用。tests/test_week16.py 改用有效临时批次，消除外键对反例的干扰。隔离库 WebW15Test17 运行 python -m unittest discover -s tests -p "test_week1[56].py" -v，修复前 15 项中原有 11 项通过，4 项新反例分别暴露无 Git 调用、预测前漏检、SQL 漏检及 NOCOUNT 误判。
+
+tools/week15_export.py 在项目根目录无 .git 时仅记文件签名。tools/train_predict.py 用归档签名、SeedManifest 和源表三方核对冻结数据，完成状态采用 OUTPUT inserted.run_id。sql/week16/verify.sql 从账号期末余额复算供应商库存。修复后 15 项通过，Ruff 检查通过。待独立解压验证。
+
+解压测试移除 PATH 中的 Git，week15_export 和 train_predict 均退出 0，清单保留 5 个文件签名及两个空提交号。WebW15Test17 批次 29 与 WebW15Lab16 批次 9 除编号外的结果一致，三份 CSV 与归档逐字节一致。sqlcmd 默认编码读取新增中文注释时报 102，去掉该注释并在说明中指定 -f 65001，两种方式均已通过。Git 环境 15 项通过，无 Git 环境 14 项通过、仅跳过提交元数据测试，4 个 Python 文件通过 Ruff 检查与格式校验。[回归日志](../result/week16/bugfix/tests.log)。

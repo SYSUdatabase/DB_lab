@@ -168,6 +168,10 @@ def save_artifacts(directory: Path, artifacts: dict[str, bytes]) -> None:
 
 
 def source_provenance() -> dict[str, object]:
+    hashes = {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in SOURCE_PATHS}
+    # 解压目录可能位于其他仓库内，不能借用上层仓库的 HEAD。
+    if not (ROOT / ".git").exists():
+        return {"git_base_commit": None, "git_commit": None, "source_sha256": hashes}
     base = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     tracked = subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", base, "--", *SOURCE_PATHS],
@@ -185,9 +189,7 @@ def source_provenance() -> dict[str, object]:
     return {
         "git_base_commit": base,
         "git_commit": base if committed else None,
-        "source_sha256": {
-            path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in SOURCE_PATHS
-        },
+        "source_sha256": hashes,
     }
 
 

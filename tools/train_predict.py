@@ -25,6 +25,8 @@ from tools.week15_seed import (
     connect,
     make_calendar,
     parse_args,
+    signature,
+    source_snapshot,
 )
 
 CUT = (SPLIT - START).days
@@ -84,6 +86,7 @@ def complete(cur: pyodbc.Cursor, run_id: int) -> None:
     cur.execute(
         """
         UPDATE w16.prediction_run SET status='success', finished_at=DATEADD(hour,8,SYSUTCDATETIME())
+        OUTPUT inserted.run_id
         WHERE run_id=? AND status='running'
         AND (SELECT COUNT(*) FROM w16.prediction_result WHERE run_id=?)=?
         AND (SELECT COUNT(*) FROM w16.backtest WHERE run_id=?)=?
@@ -94,24 +97,30 @@ def complete(cur: pyodbc.Cursor, run_id: int) -> None:
         run_id,
         len(PRODUCT_IDS) * (DAYS - CUT),
     )
-    if cur.rowcount != 1:
+    if cur.fetchval() != run_id:
         raise ValueError("Incomplete run")
 
 
 def predict(cur: pyodbc.Cursor, run_id: int) -> None:
     meta = cur.execute(
-        """SELECT seed,algorithm_version,day_type
+        """SELECT seed,algorithm_version,day_type,input_sha256
         FROM w15.SeedManifest CROSS JOIN w16.forecast_calendar WHERE forecast_date=?""",
         END,
     ).fetchone()
-    if not meta or tuple(meta) != (15, VERSION, "workday"):
+    if not meta or tuple(meta[:3]) != (15, VERSION, "workday"):
         raise ValueError("Expected Week 15 seed 15 and the 2026-12-09 workday")
+    # CSV 只有期初库存。另核对第 15 周冻结源表的完整签名，覆盖最后一天期末库存。
+    expected = json.loads(BASELINE.read_text(encoding="utf-8"))["input_sha256"]
+    if meta.input_sha256 != expected or signature(source_snapshot(cur)) != expected:
+        raise ValueError("Week 15 source signature mismatch")
     rows = read_features(cur)
     digest = validate(rows)
     cur.execute(
         """UPDATE w16.prediction_run SET seed=?,source_version=?,day_type=?,dataset_sha256=?
                  WHERE run_id=?""",
-        *meta,
+        meta.seed,
+        meta.algorithm_version,
+        meta.day_type,
         digest,
         run_id,
     )
@@ -183,7 +192,7 @@ def run(db: pyodbc.Connection) -> int:
     ).fetchval()
     db.commit()
     try:
-        cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
+        cur.execute("SET TRANSACTION ISOLATION LEVEL SERIALIZABLE")
         predict(cur, run_id)
         db.commit()
     except Exception as exc:

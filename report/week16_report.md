@@ -54,3 +54,11 @@ SQL Server 2025 Express LocalDB，数据库 `TokenHubDB_v11_WebW15Lab16`，Pytho
 [预测脚本](../tools/train_predict.py)先提交 running 批次。预测结果、回测行与成功状态在同一事务提交，以 run_id 和 product_id 关联。异常时回滚明细，单独写入 failed 和原因。连接建立前失败无法入库，进程被强制终止可能留下 running，查询仅选择成功批次。
 
 批次 6、7 重复运行，各保留 4 条预测和 72 条回测。批次 3、8 为测试注入的提交前异常，均记录 forced rollback，两类明细均为 0。批次 9 正常完成。[命令行输出](../result/week16/WebW15Lab16/forecast.log) · [第 15、16 周 11 项测试](../result/week16/WebW15Lab16/tests.log) · [校验 SQL](../sql/week16/verify.sql)
+
+## 缺陷修复复验
+
+保留批次 9 及原始证据。新增检查将第 15 周冻结源表签名与数据库清单、归档清单比对，CSV 签名继续独立核对。源表仅用于完整性检查，模型仍使用原时间窗口内的特征。只修改账号 21 最后一天的期末库存和变动额，CSV 不变，预测入口仍会拒绝该输入。核验 SQL 另按预测截止日从账号余额复算供应商库存。
+
+开启 NOCOUNT 后，完成状态通过 UPDATE 返回的运行编号确认。重复完成同一批次仍会失败。ZIP 解压目录没有 Git 时，来源文件签名全部保留。重新导出的三份 CSV 与第 15 周归档逐字节一致。隔离库 WebW15Test17 的批次 29 与原库批次 9 除编号外，4 条预测与 72 条回测逐字段相同，合计建议 20 份。
+
+[修复后 15 项回归结果](../result/week16/bugfix/tests.log) · [运行与核验](../sql/week16/README.md)

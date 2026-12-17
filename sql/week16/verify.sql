@@ -3,6 +3,19 @@ SET NOCOUNT ON;
 DECLARE @id bigint=(SELECT MAX(run_id) FROM w16.prediction_run WHERE status='success');
 IF @id IS NULL THROW 56162,'No successful run',1;
 
+IF EXISTS (
+    SELECT 1
+    FROM w16.prediction_result p
+    JOIN w16.prediction_run r ON r.run_id=p.run_id
+    OUTER APPLY (
+        SELECT SUM(i.quota_close) AS balance
+        FROM w15.UpstreamAccount a
+        JOIN w15.InventoryDaily i ON i.account_id=a.account_id
+        WHERE i.sales_date=r.train_end AND a.model_provider=p.provider
+    ) s
+    WHERE p.run_id=@id AND (s.balance IS NULL OR s.balance<>p.provider_close)
+) THROW 56166,'Inventory snapshot mismatch',1;
+
 SELECT r.run_id,r.started_at,r.finished_at,r.status,r.error_message,r.forecast_date,r.train_start,
        r.train_end,r.test_start,r.model_name,r.model_version,r.seed,r.source_version,
        r.dataset_sha256,r.day_type,

@@ -6,12 +6,14 @@
 $ServerInstance = '(localdb)\DBLabWeek16'
 $Suffix = 'WebW15Lab16'
 $db = "TokenHubDB_v11_$Suffix"
-sqlcmd -S $ServerInstance -E -C -b -d $db -W -w 2048 -s "|" -i sql/week16/verify.sql
+sqlcmd -S $ServerInstance -E -C -b -f 65001 -d $db -W -w 2048 -s "|" -i sql/week16/verify.sql
 ```
 
 ## 新库准备
 
 从空库开始时，按[第 15 周安装命令](../week15/README.md)创建新 WebW15 批次并运行到 week15_export 完成，保留同一窗口的 ServerInstance、Suffix 和 db 变量。使用种子 15 和本项目当前 requirements.txt。若选择 LocalDB，可先用 `SqlLocalDB create DBLab16New -s` 创建独立实例，将第 15 周命令的 ServerInstance 改为 `(localdb)\DBLab16New`。已有第 15 周基线的环境需补装 scikit-learn。
+
+预测前会在 SERIALIZABLE 事务内核对第 15 周归档、SeedManifest 和全部冻结源表的 SHA-256，包含最后一天的期末库存。即使 CSV 未变，源表变动也会导致预测失败。请使用原种子生成的独立库，避免预测期间写入。旧版已安装的 w16 表无需迁移。
 
 仅在新批次首次安装时执行以下命令。安装脚本拒绝覆盖已有 w16。
 
@@ -25,7 +27,7 @@ if ($LASTEXITCODE) { throw '第 16 周安装失败' }
 ```powershell
 .\.venv\Scripts\python.exe -m tools.train_predict --server $ServerInstance --suffix $Suffix
 if ($LASTEXITCODE) { throw '预测失败，检查 w16.prediction_run' }
-sqlcmd -S $ServerInstance -E -C -b -d $db -W -w 2048 -s "|" -i sql/week16/verify.sql
+sqlcmd -S $ServerInstance -E -C -b -f 65001 -d $db -W -w 2048 -s "|" -i sql/week16/verify.sql
 if ($LASTEXITCODE) { throw '批次核对失败' }
 ```
 
@@ -44,7 +46,7 @@ ORDER BY d.product_id;
 
 ## 专项测试
 
-仅针对隔离实验库执行。测试会新增三个成功批次和一个故意失败的批次，用于验证回滚。第 15 周边界用例在事务内修改样本并回滚，测试期间避免并行预测。
+仅针对隔离实验库执行。测试会新增五个成功批次和一个故意失败的批次，用于验证回滚。支付边界和期末库存漂移用例在事务内修改样本并回滚，测试期间避免并行预测。
 
 ```powershell
 $env:DB_LAB_TEST_SERVER = $ServerInstance

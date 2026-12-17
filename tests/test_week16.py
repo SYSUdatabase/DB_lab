@@ -4,6 +4,8 @@ import unittest
 from contextlib import closing
 from unittest.mock import patch
 
+import pyodbc
+
 from tools import train_predict as prediction
 from tools.week15_seed import END, SPLIT, START, connect, make_calendar
 
@@ -37,6 +39,61 @@ class ForecastTests(unittest.TestCase):
 
 @unittest.skipUnless(SUFFIX, "requires isolated Week 16 database")
 class DatabaseTests(unittest.TestCase):
+    def test_nocount(self) -> None:
+        with closing(connect(SERVER, SUFFIX or "")) as db:
+            cur = db.cursor()
+            cur.execute("SET NOCOUNT ON")
+            run_id = prediction.run(db)
+            status = cur.execute(
+                "SELECT status FROM w16.prediction_run WHERE run_id=?", run_id
+            ).fetchval()
+            self.assertEqual(status, "success")
+            self.assertEqual(cur.execute("SELECT @@OPTIONS & 512").fetchval(), 512)
+            with self.assertRaisesRegex(ValueError, "Incomplete run"):
+                prediction.complete(cur, run_id)
+
+    def test_sql_detects_inventory_drift(self) -> None:
+        with closing(connect(SERVER, SUFFIX or "")) as db:
+            prediction.run(db)
+            cur = db.cursor()
+            cur.execute(
+                "UPDATE w15.InventoryDaily SET quota_delta=quota_delta+960000, quota_close=quota_close+960000 WHERE account_id=21 AND sales_date=?",
+                prediction.LAST,
+            )
+            sql = (
+                (prediction.ROOT / "sql/week16/verify.sql")
+                .read_text(encoding="utf-8")
+                .split("\n", 1)[1]
+            )
+            with self.assertRaisesRegex(pyodbc.Error, "Inventory snapshot mismatch"):
+                cur.execute(sql)
+                while cur.nextset():
+                    pass
+            db.rollback()
+
+    def test_reject_changed_closing_inventory(self) -> None:
+        with closing(connect(SERVER, SUFFIX or "")) as db:
+            cur = db.cursor()
+            before = prediction.read_features(cur)
+            cur.execute(
+                "UPDATE w15.InventoryDaily SET quota_delta=quota_delta+960000, quota_close=quota_close+960000 WHERE account_id=21 AND sales_date=?",
+                prediction.LAST,
+            )
+            self.assertEqual(before, prediction.read_features(cur))
+            run_id = cur.execute(
+                """
+                INSERT w16.prediction_run
+                (forecast_date,train_start,train_end,test_start,model_name,model_version)
+                OUTPUT inserted.run_id VALUES (?,?,?,?, 'test','test')""",
+                END,
+                START,
+                prediction.LAST,
+                SPLIT,
+            ).fetchval()
+            with self.assertRaisesRegex(ValueError, "source signature"):
+                prediction.predict(cur, run_id)
+            db.rollback()
+
     def test_input_rejection(self) -> None:
         with closing(connect(SERVER, SUFFIX or "")) as db:
             rows = prediction.read_features(db.cursor())

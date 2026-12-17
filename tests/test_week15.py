@@ -1,5 +1,7 @@
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import unittest
 from contextlib import closing
@@ -18,6 +20,25 @@ PRODUCT_IDS = {101, 102, 201, 301}
 
 
 class DatasetTests(unittest.TestCase):
+    def test_archive_keeps_file_hashes_without_git(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "source.py").write_bytes(b"archive")
+            with (
+                patch.object(week15_export, "ROOT", root),
+                patch.object(week15_export, "SOURCE_PATHS", ("source.py",)),
+                patch.object(
+                    subprocess, "check_output", side_effect=AssertionError("unexpected Git call")
+                ),
+            ):
+                manifest = week15_export.source_provenance()
+            self.assertIsNone(manifest["git_commit"])
+            self.assertIsNone(manifest["git_base_commit"])
+            self.assertEqual(
+                manifest["source_sha256"], {"source.py": hashlib.sha256(b"archive").hexdigest()}
+            )
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git for repository metadata tests")
     def test_manifest_distinguishes_committed_dirty_and_untracked_sources(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)
