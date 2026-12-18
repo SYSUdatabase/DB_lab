@@ -40,4 +40,4 @@ SQL 从 `w15.Calendar` 与 `w15.Products` 生成日历网格，单独聚合按�
 .\tools\cleanup_reproduction.ps1 -Server $ServerInstance -Suffix $Suffix -KeepEvidence -WhatIf
 ```
 
-交付字段、统计口径及核验结果见[第 15 周报告](../../report/week15_report.md)。
+交付字段、统计口径及核验结果见[第 15 周报告](../../report/stage4_report.md#三第-15-周--套餐日销量数据集)。

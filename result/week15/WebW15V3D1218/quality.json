@@ -1,0 +1,38 @@
+{
+  "sales_total": 3849,
+  "sales_by_status": {
+    "paid": 3320,
+    "refunded": 179,
+    "partially_refunded": 350
+  },
+  "zero_sales_rows": 19,
+  "day_type_statistics": {
+    "workday": {
+      "dates": 58,
+      "product_days": 232,
+      "sales_total": 1840,
+      "mean_sales_quantity": 7.931
+    },
+    "weekend": {
+      "dates": 20,
+      "product_days": 80,
+      "sales_total": 1097,
+      "mean_sales_quantity": 13.7125
+    },
+    "adjusted_workday": {
+      "dates": 2,
+      "product_days": 8,
+      "sales_total": 80,
+      "mean_sales_quantity": 10.0
+    },
+    "holiday": {
+      "dates": 10,
+      "product_days": 40,
+      "sales_total": 832,
+      "mean_sales_quantity": 20.8
+    }
+  },
+  "dataset_rows": 360,
+  "train_rows": 288,
+  "test_rows": 72
+}

@@ -24,7 +24,7 @@
 ## 2026-12-09 第 14–15 周交付复查修复
 
 - 用户要求立即修复复查的四处问题。先在 `tests/test_week14.py` 增加续导、待审原稿与待审改写稿反例，旧版 2 个失败、1 个错误，退出 1。随后调整 `tools/week14_generate.py` 和 `tools/week14_evaluate.py`，复用一致归档并拒绝覆盖冲突内容，原稿和改写稿均计入待审。同步第 14 周复现说明。
-- `tests/test_week15.py` 的清单反例先因溯源函数缺失失败，退出 1。更新 `tools/week15_export.py`，记录五份来源文件 SHA-256、基线 HEAD 和可复现提交，补充专用 WebW15 建库命令与两份历史清单的版本说明。历史 SQL、评估结果、清单和 CSV 无改动。 [历史版本说明](../report/week15_report.md#验证结果)
+- `tests/test_week15.py` 的清单反例先因溯源函数缺失失败，退出 1。更新 `tools/week15_export.py`，记录五份来源文件 SHA-256、基线 HEAD 和可复现提交，补充专用 WebW15 建库命令与两份历史清单的版本说明。历史 SQL、评估结果、清单和 CSV 无改动。 [历史版本说明](../report/stage4_report.md#三第-15-周--套餐日销量数据集)
 - 运行 `python -B -m unittest discover -s tests -p 'test_week1[45].py' -v`，12 项通过，2 项数据库测试因未设置专用批次而跳过，退出 0。相关五个 Python 文件 Ruff 检查和格式检查退出 0。核对 WebW15 命令参数、现有种子签名、三份历史 CSV 签名与当前来源文件哈希。未重建数据库。
 
 ## 2026-12-10 第 14–15 周交付检查与第三阶段归档
@@ -45,7 +45,7 @@
 
 ## 2026-12-17 第 16 周预测与补货建议
 
-用户要求完成第 16 周。AI 依据任务讲解选用分商品回归、留后 18 日逐日评价及独立批次事务。成员尚未复核。原开发路径在本机不存在，使用当前工作区的 main。LocalDB 无服务账号，初次建库和类型转换失败，重试触发旧证据保护。在临时构建目录将 IsLocalDB 转为 int，使用当前用户独立备份目录，不修改系统 ACL。新批次 WebW15Lab16 通过第 12 周基线构建及 week15_seed，源签名与第 15 周一致。初查 dbo.Products.product_name 无此列，核对实际字段 name 和 required_upstream_tokens。新增 tests/test_week16.py，python -m unittest discover -s tests -p test_week16.py 首轮因缺少 train_predict 模块预期失败。待实现并复验。
+完成第 16 周。AI 依据任务讲解选用分商品回归、留后 18 日逐日评价及独立批次事务。成员尚未复核。原开发路径在本机不存在，使用当前工作区的 main。LocalDB 无服务账号，初次建库和类型转换失败，重试触发旧证据保护。在临时构建目录将 IsLocalDB 转为 int，使用当前用户独立备份目录，不修改系统 ACL。新批次 WebW15Lab16 通过第 12 周基线构建及 week15_seed，源签名与第 15 周一致。初查 dbo.Products.product_name 无此列，核对实际字段 name 和 required_upstream_tokens。新增 tests/test_week16.py，python -m unittest discover -s tests -p test_week16.py 首轮因缺少 train_predict 模块预期失败。待实现并复验。
 
 sql/week16/install.sql 首次安装报 8141，跨列条件改用表级 CHECK。预测日历、业务映射、批次、结果及测试明细独立于 w15。
 
@@ -55,11 +55,11 @@ sql/week16/install.sql 首次安装报 8141，跨列条件改用表级 CHECK。�
 
 在 WebW15Lab16 运行 python -m unittest discover -s tests -p "test_week1[56].py" -v，11 项通过、0 跳过。第 15 周归档与 72 条实际值逐行相符。批次 8 人为注入异常，结果及回测均为 0 行。批次 9 正常，sqlcmd -b 查询通过。[核对明细](../result/week16/WebW15Lab16/checks.txt) · [测试日志](../result/week16/WebW15Lab16/tests.log)。
 
-README、sql/week16/README.md、report/week16_report.md、result/README.md、ROADMAP 和 team_division 已同步。AI 采用同供应商按档映射、共享额度均分、近七日均量的半天缓冲，合计建议 20 份。未指定组员，分工留待确认，未执行第 17 周补货。
+README、sql/week16/README.md、当时的第 16 周报告、result/README.md、ROADMAP 和 team_division 已同步。AI 采用同供应商按档映射、共享额度均分、近七日均量的半天缓冲，合计建议 20 份。未指定组员，分工留待确认，未执行第 17 周补货。
 
 文档批次 9 查询已在 SQL Server 返回 4 行。链接初查误识别旧 PowerShell 代码块，排除代码块后新增链接、git diff --check 和两份预测 Python 文件的 Ruff 检查通过。未运行其他周次全量回归。
 
-用户确认第 16 周由肖懿负责，另两名成员复核。按既有分工核对姓名后，同步更新[分工](team_division.md)、[复核记录](../report/week16_report.md#复核记录)和 ROADMAP。陈诗翰、阮依成的独立复现结果尚未提供。
+用户确认第 16 周由肖懿负责，另两名成员复核。按既有分工核对姓名后，同步更新[分工](team_division.md)、[复核记录](../report/stage4_report.md#四第-16-周--线性回归与补货建议)和 ROADMAP。陈诗翰、阮依成的独立复现结果尚未提供。
 
 ## 第 16 周缺陷修复
 
@@ -68,3 +68,11 @@ README、sql/week16/README.md、report/week16_report.md、result/README.md、ROA
 tools/week15_export.py 在项目根目录无 .git 时仅记文件签名。tools/train_predict.py 用归档签名、SeedManifest 和源表三方核对冻结数据，完成状态采用 OUTPUT inserted.run_id。sql/week16/verify.sql 从账号期末余额复算供应商库存。修复后 15 项通过，Ruff 检查通过。待独立解压验证。
 
 解压测试移除 PATH 中的 Git，week15_export 和 train_predict 均退出 0，清单保留 5 个文件签名及两个空提交号。WebW15Test17 批次 29 与 WebW15Lab16 批次 9 除编号外的结果一致，三份 CSV 与归档逐字节一致。sqlcmd 默认编码读取新增中文注释时报 102，去掉该注释并在说明中指定 -f 65001，两种方式均已通过。Git 环境 15 项通过，无 Git 环境 14 项通过、仅跳过提交元数据测试，4 个 Python 文件通过 Ruff 检查与格式校验。[回归日志](../result/week16/bugfix/tests.log)。
+
+## 2026-12-18 第 16 周复验、第 17 周闭环与阶段提交
+
+- 阮依成要求合并第 16 周分工，检查预测实现，完成第 17 周补货闭环并整理 v3.0。新建隔离库 `WebW15V3D1218`，重建第 15 周样本，运行第 15–16 周专项，15 项通过。复验预测批次 9 的四个套餐建议为 0、8、8、4 份，与原报告一致。本次为 AI 执行复验，成员独立结论仍待提供。 [回归日志](../result/week17/WebW15V3D1218/week15_16_tests.log)
+- AI 复用第 12 周入库事务，按日期和商品选择完整成功预测，把计划量写入原补货单，同步存入库存流水关联及反馈。验收脚本在安装前按预期返回 56300。首次安装在筛选索引处返回 1934，已显式设置 SQL Server 筛选索引所需的会话选项。历史样本使用显式回放，普通入口使用北京时间执行日。
+- 修正选项后在原隔离批次安装成功。验收输出确认套餐 101 跳过，另三笔按批次 9 入库 900,000、960,000 和 480,000 Token。库存写入后注入的 54491 回滚了补货单、库存、流水和审计，独立失败反馈可查。较新的失败和不完整批次被排除，重复补货被拒绝。 [验收输出](../result/week17/WebW15V3D1218/checks.txt)
+- 第 14 周另建库回放两轮各 14/14，专项 10 项通过。第 15 周三份重导 CSV 与原交付 SHA-256 一致。使用独立 WebW13 基线及第 14、15 周隔离库运行全量 Python 回归，160 项通过、0 跳过。 [第 14 周回放](../result/week14/WebW14V3D1218/round2/evaluation.json) · [导出清单](../result/week15/WebW15V3D1218/manifest.json) · [全量回归](../result/week17/WebW15V3D1218/full_unittest.log)
+- 检查 215 个本地链接和锚点，预测文件 Ruff 检查和格式核对通过，`git diff --check` 通过。按 RunId 清理本次新建的三个复现批次，保留阶段证据。 [清理记录](../result/week17/WebW15V3D1218/cleanup.log)

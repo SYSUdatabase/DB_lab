@@ -56,4 +56,4 @@ $env:DB_LAB_WEEK16_SUFFIX = $Suffix
 if ($LASTEXITCODE) { throw '专项测试失败' }
 ```
 
-[第 16 周报告与假设](../../report/week16_report.md) · [数据库回读](../../result/week16/WebW15Lab16/checks.txt)
+[第 16 周报告与假设](../../report/stage4_report.md#四第-16-周--线性回归与补货建议) · [数据库回读](../../result/week16/WebW15Lab16/checks.txt)

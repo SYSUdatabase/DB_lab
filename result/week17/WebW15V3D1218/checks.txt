@@ -1,0 +1,26 @@
+PASS normal execution rejects a historical forecast date
+PASS provider and difference checks, and injected rollback with persistent failure feedback
+feedback_id|forecast_date|product_id|run_id|account_id|employee_id|replay|suggested_units|suggested_tokens|requested_tokens|actual_tokens|stock_before|stock_after|task_id|log_id|executed_at|status|reason|error_number|predicted_sales
+-----------|-------------|----------|------|----------|-----------|------|---------------|----------------|----------------|-------------|------------|-----------|-------|------|-----------|------|------|------------|---------------
+5|2026-12-09|101|9|14|8|1|0|0|0|0|100000000|100000000|NULL|NULL|2026-12-18 10:09:54.869|skipped|No replenishment requested by the forecast|NULL|6.3554176185821385
+feedback_id|forecast_date|product_id|run_id|account_id|employee_id|replay|suggested_units|suggested_tokens|requested_tokens|actual_tokens|stock_before|stock_after|task_id|log_id|executed_at|status|reason|error_number|predicted_sales
+-----------|-------------|----------|------|----------|-----------|------|---------------|----------------|----------------|-------------|------------|-----------|-------|------|-----------|------|------|------------|---------------
+6|2026-12-09|102|9|14|8|1|8|960000|900000|900000|100000000|100900000|14|3030|2026-12-18 10:09:54.894|completed|Partial delivery|NULL|8.7146759982619049
+feedback_id|forecast_date|product_id|run_id|account_id|employee_id|replay|suggested_units|suggested_tokens|requested_tokens|actual_tokens|stock_before|stock_after|task_id|log_id|executed_at|status|reason|error_number|predicted_sales
+-----------|-------------|----------|------|----------|-----------|------|---------------|----------------|----------------|-------------|------------|-----------|-------|------|-----------|------|------|------------|---------------
+7|2026-12-09|201|9|15|8|1|8|960000|960000|960000|100000000|100960000|15|3031|2026-12-18 10:09:54.904|completed|Received the suggested quantity|NULL|8.1989956531899821
+feedback_id|forecast_date|product_id|run_id|account_id|employee_id|replay|suggested_units|suggested_tokens|requested_tokens|actual_tokens|stock_before|stock_after|task_id|log_id|executed_at|status|reason|error_number|predicted_sales
+-----------|-------------|----------|------|----------|-----------|------|---------------|----------------|----------------|-------------|------------|-----------|-------|------|-----------|------|------|------------|---------------
+8|2026-12-09|301|9|16|8|1|4|480000|480000|480000|100000000|100480000|16|3032|2026-12-18 10:09:54.923|completed|Received the suggested quantity|NULL|6.8966872540822379
+PASS latest eligible run, zero suggestion, three receipts, inventory and duplicate check
+feedback_id|forecast_date|run_id|product_id|predicted_sales|suggested_units|suggested_tokens|requested_tokens|actual_tokens|stock_before|stock_after|task_id|log_id|status|error_number|reason|executed_at
+-----------|-------------|------|----------|---------------|---------------|----------------|----------------|-------------|------------|-----------|-------|------|------|------------|------|-----------
+1|2026-12-09|NULL|102|NULL|NULL|NULL|960000|NULL|NULL|NULL|NULL|NULL|failed|56201|Forecast date is outside the execution day or registered replay calendar|2026-12-18 10:09:54.589
+2|2026-12-09|9|102|8.7146759982619049|8|960000|960000|NULL|NULL|NULL|NULL|NULL|failed|56205|No eligible inventory account for the forecast provider|2026-12-18 10:09:54.670
+3|2026-12-09|9|102|8.7146759982619049|8|960000|900000|NULL|NULL|NULL|NULL|NULL|failed|56207|State the reason when the received amount differs from the suggestion|2026-12-18 10:09:54.672
+4|2026-12-09|9|102|8.7146759982619049|8|960000|960000|NULL|NULL|NULL|NULL|NULL|failed|54491|Injected failure after adding inventory and before completing the restock task|2026-12-18 10:09:54.832
+5|2026-12-09|9|101|6.3554176185821385|0|0|0|0|100000000|100000000|NULL|NULL|skipped|NULL|No replenishment requested by the forecast|2026-12-18 10:09:54.869
+6|2026-12-09|9|102|8.7146759982619049|8|960000|900000|900000|100000000|100900000|14|3030|completed|NULL|Partial delivery|2026-12-18 10:09:54.894
+7|2026-12-09|9|201|8.1989956531899821|8|960000|960000|960000|100000000|100960000|15|3031|completed|NULL|Received the suggested quantity|2026-12-18 10:09:54.904
+8|2026-12-09|9|301|6.8966872540822379|4|480000|480000|480000|100000000|100480000|16|3032|completed|NULL|Received the suggested quantity|2026-12-18 10:09:54.923
+9|2026-12-09|NULL|102|NULL|NULL|NULL|960000|NULL|NULL|NULL|NULL|NULL|failed|56208|Product already replenished for this forecast date|2026-12-18 10:09:54.924

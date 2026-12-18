@@ -1,15 +1,51 @@
-# TokenHub 数据库实验
+# TokenHub 数据库数据调用与补货应用（v3.0）
 
-## 第 14–16 周数据分析
+## 第 14–17 周交付
 
-第 14、15 周从第 10–13 周基线分别建立 WebW14、WebW15 批次。第 16 周复用第 15 周的隔离库。按各周入口完成安装、验证和[按 RunId 清理](#每次复现后的清理按-runid)。全量回归中的第 13 周测试使用独立 WebW13 批次。
+[阶段报告](report/stage4_report.md) · [SQL 源码索引](sql/README.md#第-1417-周数据分析与补货) · [结果索引](result/README.md) · [组内分工](docs/team_division.md) · [AI 使用记录](docs/ai使用文档.md) · [AI 详细日志](docs/ai_usage_log.md)
 
-- 第 14 周自然语言转 SQL。Codex 两轮各生成 14 条，人工批准后在同一冻结库只读执行，两轮均 14/14 与参考结果一致，退化 0 题。 [验收报告](report/week14_report.md) · [SQL 核验](sql/week14/README.md)
-- 第 15 周套餐日销量。4 个套餐共 360 行，训练集 288 行，测试集 72 行；两个空库批次导出内容一致。 [复现命令](sql/week15/README.md) · [口径、数据与对账](report/week15_report.md)
+| 周次 | 提交内容 | 入口 |
+|---|---|---|
+| 14 | 14 道业务问题、两版提示、两轮原始 SQL 和结果分析 | [模式上下文](docs/week14/schema_context.md) · [问题](docs/week14/questions.json) · [初版](docs/week14/prompt_v1.md) · [优化版](docs/week14/prompt_codex_v2.md) · [首轮](result/week14/WebW14Codex01/round1/) · [次轮](result/week14/WebW14Codex01/round2/) · [分析](report/stage4_report.md#二第-14-周--自然语言转-sql) |
+| 15 | 4 个套餐、90 天销量，按日期切分，缺失销售日补零 | [数据生成](tools/week15_seed.py) · [提取 SQL](sql/week15/feature_dataset.sql) · [训练集](result/week15/WebW1509102829/train.csv) · [测试集](result/week15/WebW1509102829/test.csv) · [数据说明](report/stage4_report.md#三第-15-周--套餐日销量数据集) |
+| 16 | 每个套餐单独训练线性回归，次日预测、建议和回测写回 SQL Server | [预测脚本](tools/train_predict.py) · [运行记录](result/week16/WebW15Lab16/checks.txt) · [预测报告](report/stage4_report.md#四第-16-周--线性回归与补货建议) |
+| 17 | 选最新有效预测，生成补货单、入库并记录反馈 | [补货事务](sql/week17/restock_transaction.sql) · [验收结果](result/week17/WebW15V3D1218/checks.txt) |
 
-- 第 16 周按套餐预测次日销量。72 条回测的 MAE 为 3.828 份，4 个套餐合计建议补货 20 份。[运行与查询](sql/week16/README.md) · [结果与换算假设](report/week16_report.md)
+## 复现自然语言转 SQL
 
-[当前结果索引](result/README.md) · [执行记录](ROADMAP.md) · [小组分工](docs/team_division.md)
+1. 按第 14 周说明新建 WebW14 库，安装只读视图、普通样例和支付时间边界样例，再核对权限与参考结果。 [建库与权限检查](sql/week14/README.md)
+2. 回放提交的结果时，复制原两轮 SQL 和对应审批摘要到新批次，分别运行评估器。结果写入新批次的 `evaluation.json`。 [两轮回放命令](sql/week14/README.md#回放已提交的两轮-sql)
+3. 重新生成时，先用初版模板和同一套模式生成首轮，核对并登记审批，再运行对账。根据首轮结果检查日期口径、汇总粒度与并列规则，使用优化版生成第二轮，在同一数据库快照复核。 [生成、人工核对与比较](sql/week14/README.md#生成人工核对与比较)
+
+## 复现销量预测与补货
+
+```mermaid
+%%{init: {"flowchart": {"curve": "linear", "htmlLabels": false, "nodeSpacing": 20, "rankSpacing": 36, "wrappingWidth": 230}}}%%
+flowchart TB
+    seed["生成历史样本<br/>week15_seed.py"]
+    sales["提取套餐日销量<br/>无成交补零<br/>feature_dataset.sql"]
+    train["按套餐训练与回测<br/>train_predict.py"]
+    files["导出三份 CSV<br/>week15_export.py"]
+    forecast["预测次日销量<br/>换算建议补货量"]
+    storage["写回预测结果<br/>运行记录与回测"]
+    restock["按有效预测开单<br/>第 17 周补货流程"]
+    receipt["入库并记录反馈<br/>第 12 周入库事务"]
+
+    seed --> sales --> train --> forecast --> storage --> restock --> receipt
+    sales --> files
+
+    classDef main fill:#eaf2ff,stroke:#466a94,color:#142d49,stroke-width:1.5px,font-size:22px
+    classDef export fill:#f0f8f4,stroke:#467b69,color:#163c30,stroke-width:1.5px,font-size:22px
+    class seed,sales,train,forecast,storage,restock,receipt main
+    class files export
+    linkStyle default stroke:#587c9f,stroke-width:2.4px
+```
+
+1. 在仓库根目录使用 PowerShell，安装 `requirements.txt` 中的 Python 依赖。按第 15 周命令新建 WebW15 批次，安装历史表、用种子 15 生成样本，并导出三份 CSV 和校验清单。 [第 15 周完整命令](sql/week15/README.md)
+2. 在同一个批次安装第 16 周 SQL，执行 `python -m tools.train_predict --server $ServerInstance --suffix $Suffix`，再运行 `sql/week16/verify.sql` 查看预测日期、批次、逐日回测和建议。程序直接查询 SQL Server，CSV 用于交付和对账。 [第 16 周完整命令](sql/week16/README.md)
+3. 安装第 17 周 SQL 并运行 `sql/week17/verify.sql`。核验脚本回放 2026-12-09 的建议，检查补货单、实际量、流水、库存变化和回滚后的失败反馈。 [第 17 周完整命令](sql/week17/README.md)
+
+复现完成后按批次清理。 [按 RunId 清理](#每次复现后的清理按-runid)
 
 ## 空库复现要求
 

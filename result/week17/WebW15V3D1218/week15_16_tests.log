@@ -1,0 +1,20 @@
+test_archive_keeps_file_hashes_without_git (test_week15.DatasetTests.test_archive_keeps_file_hashes_without_git) ... ok
+test_manifest_distinguishes_committed_dirty_and_untracked_sources (test_week15.DatasetTests.test_manifest_distinguishes_committed_dirty_and_untracked_sources) ... ok
+test_seed_has_repeatable_inventory_and_order_variation (test_week15.DatasetTests.test_seed_has_repeatable_inventory_and_order_variation) ... ok
+test_split_checks_complete_grid_and_dates (test_week15.DatasetTests.test_split_checks_complete_grid_and_dates) ... ok
+test_full_export_reconciles_source_and_known_seed (test_week15.SqlDatasetTests.test_full_export_reconciles_source_and_known_seed) ... ok
+test_future_payment_preserves_all_exports_and_lower_bound_counts (test_week15.SqlDatasetTests.test_future_payment_preserves_all_exports_and_lower_bound_counts) ... ok
+test_input_rejection (test_week16.DatabaseTests.test_input_rejection) ... ok
+test_nocount (test_week16.DatabaseTests.test_nocount) ... ok
+test_readback (test_week16.DatabaseTests.test_readback) ... ok
+test_reject_changed_closing_inventory (test_week16.DatabaseTests.test_reject_changed_closing_inventory) ... ok
+test_repeat_and_rollback (test_week16.DatabaseTests.test_repeat_and_rollback) ... ok
+test_sql_detects_inventory_drift (test_week16.DatabaseTests.test_sql_detects_inventory_drift) ... ok
+test_no_lookahead (test_week16.ForecastTests.test_no_lookahead) ... ok
+test_quantity_and_rounding (test_week16.ForecastTests.test_quantity_and_rounding) ... ok
+test_short_history (test_week16.ForecastTests.test_short_history) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.491s
+
+OK

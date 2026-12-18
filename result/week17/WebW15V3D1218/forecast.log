@@ -1,0 +1,5 @@
+run_id=9 forecast_date=2026-12-09
+101: predicted=6.3554 rounded=7 stock=15 safety=5 restock=0
+102: predicted=8.7147 rounded=9 stock=7 safety=6 restock=8
+201: predicted=8.1990 rounded=9 stock=7 safety=6 restock=8
+301: predicted=6.8967 rounded=7 stock=8 safety=5 restock=4

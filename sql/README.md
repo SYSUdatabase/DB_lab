@@ -33,6 +33,17 @@ v0.1 独立建库入口仍是 `tools/run_v01.ps1`，使用 `sql/v01/`；历史�
 
 [双会话脚本与操作顺序](week13/README.md)覆盖锁等待、隔离对照、死锁、同序更新和实际订单竞争。固定的供应商锁顺序随第12周事务安装；独立实验表只在专用批次检查时创建。
 
-## 第 14–15 周分析对象
+## 第 14–17 周数据分析与补货
 
 [第 14 周](week14/README.md)在 WebW14 批次安装 7 个只读投影和查询夹具。[第 15 周](week15/README.md)在 WebW15 批次安装隔离历史表，按商品和支付日提取销量。
+
+[第 16 周](week16/README.md)把预测批次、结果和回测写回 WebW15 库。[第 17 周](week17/README.md)在同一库选有效预测，调用原入库事务并记录反馈。
+
+| 内容 | SQL 源文件 |
+|---|---|
+| 存储过程和函数 | [procedure.sql](week10/procedure.sql) · [function.sql](week10/function.sql) |
+| 触发器、窗口和递归查询 | [trigger.sql](week11/trigger.sql) · [window_query.sql](week11/window_query.sql) · [recursive_query.sql](week12/recursive_query.sql) |
+| 订单及补货事务 | [order_transaction.sql](week12/order_transaction.sql) · [原入库事务](week12/restock_transaction.sql) · [预测补货事务](week17/restock_transaction.sql) |
+| 锁等待 | [A](week13/write_wait_A.sql) · [B](week13/write_wait_B.sql) |
+| 隔离级别 | [脏读 A](week13/dirty_read_A.sql) · [脏读 B](week13/dirty_read_B.sql) · [可重复读 A](week13/repeatable_read_A.sql) · [可重复读 B](week13/repeatable_read_B.sql) |
+| 死锁和锁顺序 | [死锁 A](week13/deadlock_A.sql) · [死锁 B](week13/deadlock_B.sql) · [供应商锁](week13/provider_lock.sql) |

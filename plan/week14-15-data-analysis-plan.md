@@ -46,7 +46,7 @@
 ### 1.3 优化提示、重复对照并交付
 
 - [ ] 根据 Codex 首轮人工复核及实际执行情况归纳问题，写入 `docs/week14/prompt_codex_v2.md`，逐项关联首轮证据。第二轮用相同 Codex 模型和相同问题、模式、样例库、参考查询及评估标准。以独立生成上下文提交修订模板，保留原始响应及 SQL 到 `round2/`，再人工核对和执行。模型版本、生成配置等只记录实际可确认的信息。
-- [ ] 在 `report/week14_report.md` 逐题比较原始和人工改写 SQL、执行状态、参考结果与错误类别，汇总两轮执行成功和结果正确的题数。单列首轮正确、次轮退化的题，分析具体原因，并保存代表性结果截图。即使统计持平或下降，也按实际结果交付。验收要求 14 题各有两轮可追溯记录及判断。
+- [ ] 在 `report/stage4_report.md` 的第 14 周章节 逐题比较原始和人工改写 SQL、执行状态、参考结果与错误类别，汇总两轮执行成功和结果正确的题数。单列首轮正确、次轮退化的题，分析具体原因，并保存代表性结果截图。即使统计持平或下降，也按实际结果交付。验收要求 14 题各有两轮可追溯记录及判断。
 - [x] 既有 Ollama 批次 WebW1409102829 和 `prompt_v2.md` 留存为预实验记录。第四阶段的正式两轮对照使用新 Codex 批次。
 - [ ] 运行 `.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_week14.py -v`，再确认受限连接专项和两轮汇总。同步 README、ROADMAP 和两份 AI 记录。按实验工具、两轮证据与报告分逻辑步骤本地提交。
 
@@ -64,7 +64,7 @@
 - [ ] 新增 `sql/week15/feature_dataset.sql`，由商品集交叉连接 90 天日历得到完整网格；订单和明细先按 `product_id`、支付日聚合，再左连网格并用 0 补齐销量。库存提前按 `provider`、日期汇总，再连接开日库存。输出 `sales_date, product_id, model_provider, day_type, provider_quota_open, sales_quantity`。用稳定的 `(sales_date, product_id)` 排序。销量是标签；第 16 周使用库存时须核对该值在预测时点可获得，任何同日结束值或未来销量不得作为当日输入。
 - [ ] 新增 `tools/week15_export.py` 和 `tests/test_week15.py`。导出 `result/week15/<RunId>/dataset.csv`、`train.csv`、`test.csv`、`manifest.json`、`quality.json`，另留小型可查验的历史数据或其确定性生成清单。按日期统一拆分所有商品。前 **72 天**为训练集（2026-09-10 至 2026-11-20），后 **18 天**为测试集（2026-11-21 至 2026-12-08）。
 - [ ] 用独立源表聚合核对逐商品、逐日销量及全量合计。断言 `90 × N` 行、键唯一、每商品有连续 90 天、零销售日正确补 0、有效库存非负且齐全。验证同一订单多明细和同供应商多账号不会放大销量，后续退款仍计入毛销量。确认训练集 `72 × N`、测试集 `18 × N`，日期无重叠、两集合并等于完整集；将晚于上界的订单加入反例后，三份 CSV 的内容签名应一致。报告工作日、周末、假期样本数量及平均销量，核对与生成规则是否一致。
-- [ ] 执行 `.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_week15.py -v`。在新批次以相同参数复现导出，比较三份 CSV 的 SHA-256。在 `report/week15_report.md` 说明字段、窗口、状态口径、商品范围、切分和质量结果，提供可追溯的输入与导出路径。同步 README、ROADMAP 和两份 AI 记录，按数据生成、提取校验、报告分逻辑步骤本地提交。
+- [ ] 执行 `.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_week15.py -v`。在新批次以相同参数复现导出，比较三份 CSV 的 SHA-256。在 `report/stage4_report.md` 的第 15 周章节 说明字段、窗口、状态口径、商品范围、切分和质量结果，提供可追溯的输入与导出路径。同步 README、ROADMAP 和两份 AI 记录，按数据生成、提取校验、报告分逻辑步骤本地提交。
 
 ## 3. 复现与交付检查
 

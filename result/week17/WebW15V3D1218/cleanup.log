@@ -1,0 +1,72 @@
+Run suffix: WebW13V3D1218
+SQL Server: localhost\SQLEXPRESS
+Databases to drop:
+  TokenHubDB_v11_WebW13V3D1218
+  TokenHubDB_v10_WebW13V3D1218
+  TokenHubDB_v01_WebW13V3D1218
+Run-specific SQL backup directory to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218
+SQL backup files to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218\TokenHubDB_v01_WebW13V3D1218_W6_ed1287a1e40a.bak
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218\TokenHubDB_v10_WebW13V3D1218_W6_0d9b0fd45a92.bak
+Evidence directories to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\source_WebW13V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\week6\v11\WebW13V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\webapp\WebW13V3D1218
+Cache directories to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\.ruff_cache
+Dropped and verified absent: TokenHubDB_v11_WebW13V3D1218
+Dropped and verified absent: TokenHubDB_v10_WebW13V3D1218
+Dropped and verified absent: TokenHubDB_v01_WebW13V3D1218
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218\TokenHubDB_v01_WebW13V3D1218_W6_ed1287a1e40a.bak
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218\TokenHubDB_v10_WebW13V3D1218_W6_0d9b0fd45a92.bak
+Deleted run backup directory: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW13V3D1218
+Cleanup verification PASS for WebW13V3D1218.
+Run suffix: WebW14V3D1218
+SQL Server: localhost\SQLEXPRESS
+Databases to drop:
+  TokenHubDB_v11_WebW14V3D1218
+  TokenHubDB_v10_WebW14V3D1218
+  TokenHubDB_v01_WebW14V3D1218
+Run-specific SQL backup directory to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218
+SQL backup files to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218\TokenHubDB_v01_WebW14V3D1218_W6_be9c8588a2fd.bak
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218\TokenHubDB_v10_WebW14V3D1218_W6_c1c68d45a552.bak
+Evidence directories to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\source_WebW14V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\week6\v11\WebW14V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\webapp\WebW14V3D1218
+Cache directories to delete:
+  (none)
+Dropped and verified absent: TokenHubDB_v11_WebW14V3D1218
+Dropped and verified absent: TokenHubDB_v10_WebW14V3D1218
+Dropped and verified absent: TokenHubDB_v01_WebW14V3D1218
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218\TokenHubDB_v01_WebW14V3D1218_W6_be9c8588a2fd.bak
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218\TokenHubDB_v10_WebW14V3D1218_W6_c1c68d45a552.bak
+Deleted run backup directory: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW14V3D1218
+Cleanup verification PASS for WebW14V3D1218.
+Run suffix: WebW15V3D1218
+SQL Server: localhost\SQLEXPRESS
+Databases to drop:
+  TokenHubDB_v11_WebW15V3D1218
+  TokenHubDB_v10_WebW15V3D1218
+  TokenHubDB_v01_WebW15V3D1218
+Run-specific SQL backup directory to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218
+SQL backup files to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218\TokenHubDB_v01_WebW15V3D1218_W6_2a6deabe232d.bak
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218\TokenHubDB_v10_WebW15V3D1218_W6_51ec37e13e23.bak
+Evidence directories to delete:
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\source_WebW15V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\week6\v11\WebW15V3D1218
+  C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\webapp\WebW15V3D1218
+Cache directories to delete:
+  (none)
+Dropped and verified absent: TokenHubDB_v11_WebW15V3D1218
+Dropped and verified absent: TokenHubDB_v10_WebW15V3D1218
+Dropped and verified absent: TokenHubDB_v01_WebW15V3D1218
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218\TokenHubDB_v01_WebW15V3D1218_W6_2a6deabe232d.bak
+Deleted backup: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218\TokenHubDB_v10_WebW15V3D1218_W6_51ec37e13e23.bak
+Deleted run backup directory: C:\Users\ruanyicheng\Desktop\数据库\DB_lab\result\sql_backups\WebW15V3D1218
+Cleanup verification PASS for WebW15V3D1218.

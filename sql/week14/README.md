@@ -27,7 +27,7 @@ foreach ($name in 'install','prepare_fixture','prepare_temporal_fixture','verify
 
 ## 生成、人工核对与比较
 
-正式实验由 Codex 直接生成。按[执行计划](../../plan/week14-15-data-analysis-plan.md)使用同一组问题、模式和初版模板保存首轮原始输出。生成记录和每题的 `raw.sql` 存入新的 `result/week14/<RunId>/round1/Q01/` 至 `Q14/`。Ollama 预实验与静态检查见[阶段记录](../../report/week14_report.md)。
+正式实验由 Codex 直接生成。按[执行计划](../../plan/week14-15-data-analysis-plan.md)使用同一组问题、模式和初版模板保存首轮原始输出。生成记录和每题的 `raw.sql` 存入新的 `result/week14/<RunId>/round1/Q01/` 至 `Q14/`。Ollama 预实验与静态检查见[阶段记录](../../report/stage4_report.md#二第-14-周--自然语言转-sql)。
 
 在 Codex 会话中运行时，先执行 `.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 1 --prepare-codex`。在独立生成上下文中，逐题使用 `input.txt` 得到 `response.json`，再运行 `.\.venv\Scripts\python.exe -m tools.week14_generate --run-id $Suffix --round 1 --import-codex` 提取原始 SQL。若使用已登录的 Codex CLI 批量调用，使用 `--codex-model` 和账号支持的模型名称完成准备、生成和提取。第二轮沿用同一种调用方式，并在首轮评估完成后提供 `docs/week14/prompt_codex_v2.md`。
 
@@ -56,6 +56,28 @@ foreach ($name in 'install','prepare_fixture','prepare_temporal_fixture','verify
 ```
 
 两轮共用另一独立冻结库时，评估命令都加 `--database-run-id` 和该库 RunId。评估器核对身份、审批摘要、数据签名及参考 SQL。执行结果见各轮 `evaluation.json`，使用[批次清理](../../README.md#每次复现后的清理按-runid)移除本轮实验库并保留结果。
+
+## 回放已提交的两轮 SQL
+
+在完成本页建库与夹具步骤的新批次运行。沿用 `$ServerInstance` 和 `$Suffix`，目标目录须为新批次目录。
+
+```powershell
+foreach ($round in 1, 2) {
+    $source = "result/week14/WebW14Codex01/round$round"
+    $target = "result/week14/$Suffix/round$round"
+    New-Item -ItemType Directory -Path $target -ErrorAction Stop | Out-Null
+    Copy-Item -LiteralPath "$source/review.json" -Destination $target
+    foreach ($question in Get-ChildItem -LiteralPath $source -Directory -Filter 'Q??') {
+        $folder = Join-Path $target $question.Name
+        New-Item -ItemType Directory -Path $folder | Out-Null
+        Copy-Item -LiteralPath (Join-Path $question.FullName 'raw.sql') -Destination $folder
+    }
+    .\.venv\Scripts\python.exe -m tools.week14_evaluate --server $ServerInstance --run-id $Suffix --round $round
+    if ($LASTEXITCODE) { throw "第 14 周第 $round 轮回放失败" }
+    $report = Get-Content -LiteralPath "$target/evaluation.json" -Raw | ConvertFrom-Json
+    if ($report.correct -ne 14 -or $report.regressions.Count -ne 0) { throw '回放结果与提交统计不符' }
+}
+```
 
 ## 支付时间边界回归
 
