@@ -76,3 +76,5 @@ tools/week15_export.py 在项目根目录无 .git 时仅记文件签名。tools/
 - 修正选项后在原隔离批次安装成功。验收输出确认套餐 101 跳过，另三笔按批次 9 入库 900,000、960,000 和 480,000 Token。库存写入后注入的 54491 回滚了补货单、库存、流水和审计，独立失败反馈可查。较新的失败和不完整批次被排除，重复补货被拒绝。 [验收输出](../result/week17/WebW15V3D1218/checks.txt)
 - 第 14 周另建库回放两轮各 14/14，专项 10 项通过。第 15 周三份重导 CSV 与原交付 SHA-256 一致。使用独立 WebW13 基线及第 14、15 周隔离库运行全量 Python 回归，160 项通过、0 跳过。 [第 14 周回放](../result/week14/WebW14V3D1218/round2/evaluation.json) · [导出清单](../result/week15/WebW15V3D1218/manifest.json) · [全量回归](../result/week17/WebW15V3D1218/full_unittest.log)
 - 检查 215 个本地链接和锚点，预测文件 Ruff 检查和格式核对通过，`git diff --check` 通过。按 RunId 清理本次新建的三个复现批次，保留阶段证据。 [清理记录](../result/week17/WebW15V3D1218/cleanup.log)
+
+- 依据第二至第四阶段分工和 SQL 验收材料起草根目录的陈诗翰课程总结。默认渲染器缺少 soffice，改用 Microsoft Word 导出临时 PDF。首次导出末段跨页，精简段落并调整行距后重导成功，目视核对 1 页，退出码 0。 [课程总结](../陈诗翰_课程总结.docx)
