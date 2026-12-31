@@ -49,4 +49,4 @@
 - [x] 补齐[管理员导航](tools/stage2_browser_e2e.py)，为新建第二阶段批次增加受限的只读对账入口。[WebFix31Ui](result/stage2/WebFix31Ui/database_reconciliation.json)通过 42 个主流程事件和 25 项对账。
 - [x] 修复[第一阶段报告](archive/coursework/week4/stage_report.md)及关联索引。用[第六周入口](archive/coursework/week6/reproduction/README.md)完成 ZIP 重建、还原、迁移和新批次核验，[3,763 条业务数据一致](result/week6/reproduction/W6Fix31A/checks.txt)。
 - [x] 按成员整理[技术取舍与验证](docs/ai使用文档.md)，从[小组分工](docs/team_division.md)可追溯到各阶段的设计、实验和交接数据。
-- [x] 整理[肖懿的个人课程总结](肖懿_课程总结.docx)初稿，核对订单并发实验和库存更正数据，检查 Word 两页排版。
+- [x] 整理[肖懿的个人课程总结](肖懿_课程总结.docx)，核对订单并发实验和库存更正数据，按肖懿意见补写选做 TokenHub 的收获，检查 Word 两页排版。
