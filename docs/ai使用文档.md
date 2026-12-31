@@ -49,6 +49,4 @@
 
 交付复查中，AI 协助修正了补货前的库存核对、浏览器验收和旧版迁移入口，并根据原始记录整理了逐题对照表和本文。
 
-肖懿提供了自己以往的实验心得，希望写清十七周中对同一问题的认识如何变化。他提出用选择 TokenHub 后遇到的新问题和三人的收获收尾。AI 据此起草并修改了[课程总结](../肖懿_课程总结.docx)，核对了实验数字与两页排版。[过程记录](ai_usage_log.md#2026-12-31-肖懿个人课程总结)列出了对应的实验依据。
-
 [第一阶段](../archive/coursework/week4/ai_usage_log.md) · [第二阶段](../archive/stage2/docs/ai使用文档_stage2.md) · [第三阶段](../archive/stage3/docs/ai使用文档.md) · [第四阶段过程原稿](../archive/stage4/ai_usage_notes.md) · [详细执行日志](ai_usage_log.md)
