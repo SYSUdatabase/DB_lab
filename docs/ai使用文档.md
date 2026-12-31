@@ -47,6 +47,8 @@
 
 第十四周的[初版提示](week14/prompt_v1.md)和[优化版提示](week14/prompt_codex_v2.md)使用同一组问题和模式。可逐题查看[首轮原始输出](../result/week14/WebW14Codex01/round1/)及[次轮原始输出](../result/week14/WebW14Codex01/round2/)。两轮均未使用人工改写稿。第四周的协作事例来自当时按分工整理的回顾。个人复现进度见[分工表](team_division.md)。
 
-交付复查中，AI 协助修正了补货前的库存核对、浏览器验收和旧版迁移入口，并根据原始记录整理了逐题对照表和本文。个人总结的文字辅助与排版、失败尝试和运行条件保留在过程记录中。
+交付复查中，AI 协助修正了补货前的库存核对、浏览器验收和旧版迁移入口，并根据原始记录整理了逐题对照表和本文。
+
+肖懿提供了自己以往的实验心得，希望写清十七周中对同一问题的认识如何变化。AI 据此起草了[课程总结](../肖懿_课程总结.docx)，从库存查询写到并发支付和预测补货，核对了实验数字与两页排版。[过程记录](ai_usage_log.md#2026-12-31-肖懿个人课程总结)列出了对应的实验依据。
 
 [第一阶段](../archive/coursework/week4/ai_usage_log.md) · [第二阶段](../archive/stage2/docs/ai使用文档_stage2.md) · [第三阶段](../archive/stage3/docs/ai使用文档.md) · [第四阶段过程原稿](../archive/stage4/ai_usage_notes.md) · [详细执行日志](ai_usage_log.md)
