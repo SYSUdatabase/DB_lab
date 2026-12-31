@@ -36,7 +36,7 @@ Compare-Object `
 
 ## 回归与重复执行
 
-Python 和 SQL 集成测试命令见 [根 README](../README.md)。SQL 反例执行后回滚，必须观察到指定错误号；不把任意错误视作测试成功。阶段脚本重复执行的复核记录位于 result/recheck。
+Python 和 SQL 集成测试命令见 [根 README](README_combined_before_stage2.md)。SQL 反例执行后回滚，必须观察到指定错误号；不把任意错误视作测试成功。阶段脚本重复执行的复核记录位于 result/recheck。
 
 综合验收可能输出聚合消除 NULL 的提示：全会员聚合保留无 paid 订单用户，聚合函数忽略连接产生的 NULL。提示不改变验收结果；此处不将其归因于 EXCEPT 丢失集合中的 NULL 行。
 
@@ -44,11 +44,11 @@ Python 和 SQL 集成测试命令见 [根 README](../README.md)。SQL 反例执�
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\capture_evidence.ps1 `
-  -Title 'verification' -SqlFile .\result\evidence_sql\21_verify_all_pass.sql `
+  -Title 'verification' -SqlFile .\archive\evidence\stage1-legacy\evidence_sql\21_verify_all_pass.sql `
   -Database TokenHubDB_v01_FinalA -Output .\result\screenshots\verification_new.png `
   -LogFile .\result\evidence_logs\verification_new.log
 ```
 
 结果图片和日志拒绝覆盖。工具先真实执行 SQL、检查退出码和结果失败标记，再截取屏幕外实际 WinForms 输出控件；不会改动其他应用窗口。完整 UTF-16 日志另存，长输出分页，图片名追加 `_p01` 等。图片显示真实查询输出，不是 SSMS 窗口的整屏截图。双库证据可用 `-CompareDatabase` 指定第二个库。
 
-[证据索引](../result/README.md) 列出当前全部文件；旧版证据见 [归档说明](../archive/README.md)。
+[证据索引](../../evidence/stage1-legacy/result_README_before_stage2.md) 列出当前全部文件；旧版证据见 [归档说明](../../README.md)。

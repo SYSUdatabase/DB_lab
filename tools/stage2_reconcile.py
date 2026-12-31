@@ -5,23 +5,65 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
 import struct
 from pathlib import Path
 
 import pyodbc
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_SERVER = r"localhost\SQLEXPRESS"
+
+
+def target_server(suffix: str, prepared: bool) -> str:
+    """历史批次保留原白名单。新批次需显式指定，并匹配本机建库清单。"""
+    if not prepared:
+        if suffix not in {"WebStage2A02", "WebEmp26A01"}:
+            raise ValueError("Refuse unapproved database / evidence suffix")
+        return DEFAULT_SERVER
+
+    database = f"TokenHubDB_v11_{suffix}"
+    if (
+        not re.fullmatch(r"Web[A-Za-z0-9]{3,12}", suffix)
+        or os.getenv("DB_LAB_APP_DATABASE") != database
+    ):
+        raise ValueError("Expected the active isolated Web database")
+    server = os.getenv("DB_LAB_SERVER", DEFAULT_SERVER)
+    if not re.fullmatch(r"(?:localhost\\SQLEXPRESS|\(localdb\)\\[\w.-]+)", server, re.I | re.ASCII):
+        raise ValueError("Only local SQL Express or LocalDB batches are supported")
+    path = ROOT / "result" / "webapp" / suffix / "manifest.json"
+    if not path.is_file():
+        raise ValueError("Missing app_prepare manifest")
+    batch = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        batch.get("server") != server
+        or batch.get("database") != database
+        or batch.get("source") != f"TokenHubDB_v01_{suffix}"
+        or any(
+            batch.get(week, {}).get("installed") is not False
+            for week in ("week10", "week11", "week12")
+        )
+    ):
+        raise ValueError("Expected an isolated stage-2 baseline matching app_prepare")
+    return server
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--suffix", required=True)
+    parser.add_argument(
+        "--prepared", action="store_true", help="Check the active local stage-2 batch"
+    )
     args = parser.parse_args()
-    if args.suffix not in {"WebStage2A02", "WebEmp26A01"}:
-        raise SystemExit("Refuse unapproved database / evidence suffix")
+    try:
+        server = target_server(args.suffix, args.prepared)
+    except ValueError as exc:
+        parser.error(str(exc))
     directory = ROOT / "result" / "stage2" / args.suffix
     manifest = json.loads((directory / "browser" / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["result"] == "PASS" and manifest["database"] == "TokenHubDB_v11_" + args.suffix
+    if manifest["result"] != "PASS" or manifest["database"] != "TokenHubDB_v11_" + args.suffix:
+        parser.error("Browser evidence does not match this successful batch")
     screenshots = manifest["screenshots"]
     for picture in screenshots:
         path = directory / "browser" / "screenshots" / picture["file"]
@@ -32,7 +74,7 @@ def main() -> None:
         assert width >= 800 and height >= 500, (path, width, height)
     conn = pyodbc.connect(
         "DRIVER={ODBC Driver 18 for SQL Server};"
-        r"SERVER=localhost\SQLEXPRESS;"
+        f"SERVER={server};"
         f"DATABASE=TokenHubDB_v11_{args.suffix};"
         "Trusted_Connection=yes;Encrypt=yes;TrustServerCertificate=yes;"
     )

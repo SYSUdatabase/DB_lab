@@ -4,10 +4,12 @@
 param(
     [string]$Server = 'localhost\SQLEXPRESS',
     [ValidatePattern('^[A-Za-z][A-Za-z0-9]{5,15}$')]
-    [string]$Suffix = ('R' + [guid]::NewGuid().ToString('N').Substring(0,11))
+    [string]$Suffix = ('R' + [guid]::NewGuid().ToString('N').Substring(0,11)),
+    [string]$SqlDirectory
 )
 $ErrorActionPreference = 'Stop'
-$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$week6 = Split-Path -Parent $PSScriptRoot
+$root = [IO.Path]::GetFullPath((Join-Path $week6 '..\..\..'))
 $archive = Join-Path $root 'archive\week6-pre-migration\DB_lab_pre_week6_c8d4e64_full_source.zip'
 $expectedHash = 'D2DFA2F23504050ACBA3F4BDE95A7946DCA72D29F6599A6D75A67C16DDE5743C'
 $work = Join-Path (Split-Path $root -Parent) "DB_lab_replay_$Suffix"
@@ -30,7 +32,7 @@ function Invoke-File([string]$database, [string]$file, [string]$log) {
 }
 function Invoke-Baseline([string]$database, [string]$file) {
     if (Test-Path -LiteralPath $file) { throw "Refusing to overwrite: $file" }
-    & sqlcmd -S $Server -d $database -E -C -b -f 65001 -u -h -1 -W -w 65535 -i (Join-Path $root 'week6\baseline.sql') -o $file
+    & sqlcmd -S $Server -d $database -E -C -b -f 65001 -u -h -1 -W -w 65535 -i (Join-Path $week6 'baseline.sql') -o $file
     if ($LASTEXITCODE -ne 0) { throw "Business baseline failed for $database" }
 }
 function Write-Text([string]$path, [string]$content) {
@@ -47,15 +49,24 @@ foreach ($path in @($work, $evidence)) {
 }
 $free = Invoke-Metadata "SET NOCOUNT ON; SELECT CASE WHEN DB_ID(N'$sourceDb') IS NULL AND DB_ID(N'$targetDb') IS NULL THEN 'FREE' ELSE 'IN_USE' END;"
 if ($free -notcontains 'FREE') { throw "Replay database names must be new" }
-$backupDir = @(Invoke-Metadata "SET NOCOUNT ON; SELECT CONVERT(nvarchar(400),SERVERPROPERTY('InstanceDefaultBackupPath'));")
-$dataDir = @(Invoke-Metadata "SET NOCOUNT ON; SELECT CONVERT(nvarchar(400),SERVERPROPERTY('InstanceDefaultDataPath'));")
-if ($backupDir.Count -ne 1 -or $dataDir.Count -ne 1) {
-    throw "Cannot determine SQL Server default backup/data directory"
+if ($SqlDirectory) {
+    $directory = Get-Item -LiteralPath $SqlDirectory
+    if (-not $directory.PSIsContainer -or $directory.PSProvider.Name -ne 'FileSystem' -or
+        $directory.FullName.Contains('$(')) { throw 'Expected an existing SQL data directory' }
+    $backupDir = $dataDir = $directory.FullName
+} else {
+    $backupDir = (Invoke-Metadata "SET NOCOUNT ON; SELECT CONVERT(nvarchar(400),SERVERPROPERTY('InstanceDefaultBackupPath'));").Trim()
+    $dataDir = (Invoke-Metadata "SET NOCOUNT ON; SELECT CONVERT(nvarchar(400),SERVERPROPERTY('InstanceDefaultDataPath'));").Trim()
+    if (-not $backupDir -or -not $dataDir -or $backupDir -eq 'NULL' -or $dataDir -eq 'NULL') {
+        throw "SQL Server default paths unavailable. Specify -SqlDirectory."
+    }
 }
-$bak = Join-Path $backupDir[0].Trim() "$($sourceDb)_w6_replay.bak"
-$data = Join-Path $dataDir[0].Trim() "$($targetDb).mdf"
-$logdata = Join-Path $dataDir[0].Trim() "$($targetDb)_log.ldf"
-foreach ($p in @($bak, $data, $logdata)) {
+$bak = Join-Path $backupDir "$($sourceDb)_w6_replay.bak"
+$data = Join-Path $dataDir "$($targetDb).mdf"
+$logdata = Join-Path $dataDir "$($targetDb)_log.ldf"
+$sourceData = Join-Path $dataDir "$sourceDb.mdf"
+$sourceLog = Join-Path $dataDir "$($sourceDb)_log.ldf"
+foreach ($p in @($bak, $data, $logdata, $sourceData, $sourceLog)) {
     if (Test-Path -LiteralPath $p) { throw "Refusing to overwrite SQL Server file: $p" }
 }
 
@@ -67,6 +78,20 @@ if (@(Get-ChildItem -LiteralPath $work -Recurse -File).Count -ne 344) {
 Write-Output "PASS extracted 344 historical source files into $work"
 
 # Run only the historical code on a NEW source DB, never -DropExisting.
+$escape = { param($v) $v.Replace("'", "''") }
+if ($SqlDirectory) {
+    # Set only the physical file locations in the freshly extracted working copy.
+    $createPath = Join-Path $work 'sql\00_create_database.sql'
+    $create = [IO.File]::ReadAllText($createPath)
+    $marker = 'CREATE DATABASE [$(DatabaseName)]'
+    if (-not $create.Contains($marker)) { throw "Unexpected historical CREATE DATABASE template" }
+    $files = @"
+$marker
+        ON PRIMARY (NAME=N'$sourceDb', FILENAME=N'$(& $escape $sourceData)')
+        LOG ON (NAME=N'$($sourceDb)_log', FILENAME=N'$(& $escape $sourceLog)')
+"@
+    [IO.File]::WriteAllText($createPath, $create.Replace($marker, $files), $utf8)
+}
 $originalRunner = Join-Path $work 'tools\run_v01.ps1'
 $originalLabel = "w6replay$Suffix"
 & $originalRunner -Server $Server -DatabaseName $sourceDb -RunLabel $originalLabel |
@@ -80,7 +105,6 @@ Write-Output 'PASS canonical pre-week6 v0.1 reconstructed and verified'
 
 # Backup and restore the REBUILT source to another NEW database.
 # SQL names are generated from the validated suffix; filesystem paths are quoted.
-$escape = { param($v) $v.Replace("'", "''") }
 $copySQL = @"
 :on error exit
 SET NOCOUNT ON;
@@ -120,16 +144,17 @@ Write-Text $migrationFile $migration
 Invoke-File $targetDb $migrationFile (Join-Path $evidence 'migration_replay.log')
 
 $regression = [IO.File]::ReadAllText((Join-Path $root 'sql\v10\regression.sql'))
-$oldViewCheck = '(SELECT COUNT(*) FROM TokenHubDB_v01_A.sys.views WHERE is_ms_shipped=0)<>9'
-if (-not($regression.Contains($oldViewCheck))) { throw "Regression legacy source check changed; review template" }
-$regression = $regression.Replace($oldViewCheck,
-    '(SELECT COUNT(*) FROM TokenHubDB_v01_A.sys.views WHERE is_ms_shipped=0)<>10')
+if (-not $regression.Contains($oldSourceLiteral) -or -not $regression.Contains($oldTargetLiteral)) {
+    throw "Regression source or target guard changed; review template"
+}
 $regression = $regression.Replace($oldTargetLiteral, $targetDb).Replace($oldSourceLiteral, $sourceDb)
 $regressionFile = Join-Path $evidence 'regression_replay.sql'
 Write-Text $regressionFile $regression
 Invoke-File $targetDb $regressionFile (Join-Path $evidence 'regression_replay.log')
+if (-not [IO.File]::ReadAllText((Join-Path $evidence 'regression_replay.log')).Contains(
+    'PASS W6 REGRESSION R01-R12')) { throw 'Full R01-R12 marker is missing' }
 
-$verify = [IO.File]::ReadAllText((Join-Path $root 'week6\verify_v10.sql'))
+$verify = [IO.File]::ReadAllText((Join-Path $week6 'verify_v10.sql'))
 if (-not($verify.Contains($oldTargetLiteral))) { throw "VFY target template missing" }
 $verify = $verify.Replace($oldTargetLiteral, $targetDb)
 $verifyFile = Join-Path $evidence 'verify_replay.sql'

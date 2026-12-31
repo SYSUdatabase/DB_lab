@@ -225,9 +225,15 @@ IF USER_NAME()<>@base_user OR @@TRANCOUNT<>0
 PRINT 'PASS R11 staff/customer/guest appropriately denied with 229';
 
 PRINT 'R12 original source database remains untouched';
+-- Keep the same two source profiles as migration.sql. Only the legacy
+-- nine-view profile lacks the customer service view.
+DECLARE @source_view_count int =
+ (SELECT COUNT(*) FROM TokenHubDB_v01_A.sys.views WHERE is_ms_shipped=0);
 IF OBJECT_ID(N'TokenHubDB_v01_A.dbo.UsagePeriod',N'U') IS NOT NULL
  OR (SELECT COUNT(*) FROM TokenHubDB_v01_A.sys.tables WHERE is_ms_shipped=0)<>14
- OR (SELECT COUNT(*) FROM TokenHubDB_v01_A.sys.views WHERE is_ms_shipped=0)<>9
+ OR @source_view_count NOT IN (9,10)
+ OR (@source_view_count=9 AND OBJECT_ID(N'TokenHubDB_v01_A.dbo.v_CustomerService',N'V') IS NOT NULL)
+ OR (@source_view_count=10 AND OBJECT_ID(N'TokenHubDB_v01_A.dbo.v_CustomerService',N'V') IS NULL)
  THROW 51721,'Source baseline schema changed',1;
 IF (SELECT COUNT_BIG(*) FROM TokenHubDB_v01_A.dbo.UsageSummary)<>3394
  THROW 51722,'Source summary count changed',1;

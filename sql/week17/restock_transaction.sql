@@ -24,7 +24,7 @@ BEGIN
     SET @replay=COALESCE(@replay,0);
     SET @difference_reason=NULLIF(TRIM(@difference_reason),N'');
 
-    DECLARE @run_id bigint,@provider varchar(50),@units int,@unit_tokens bigint,
+    DECLARE @run_id bigint,@train_end date,@provider varchar(50),@units int,@unit_tokens bigint,
             @suggested bigint,@before bigint,@after bigint,@task_id int,@log_id int,
             @feedback_id bigint,@lock_result int,@status varchar(10),@reason nvarchar(1000);
     BEGIN TRY
@@ -47,10 +47,10 @@ BEGIN
                    WHERE forecast_date=@forecast_date AND product_id=@product_id AND status='completed')
             THROW 56208,'Product already replenished for this forecast date',1;
 
-        SELECT TOP (1) @run_id=r.run_id,@provider=p.provider,@units=p.suggested_restock,
-                       @unit_tokens=p.tokens_per_unit
-        FROM w16.prediction_run r
-        JOIN w16.prediction_result p ON p.run_id=r.run_id AND p.product_id=@product_id
+        SELECT TOP (1) @run_id=r.run_id,@train_end=r.train_end,@provider=p.provider,
+                       @units=p.suggested_restock,@unit_tokens=p.tokens_per_unit
+        FROM w16.prediction_run r WITH (HOLDLOCK)
+        JOIN w16.prediction_result p WITH (HOLDLOCK) ON p.run_id=r.run_id AND p.product_id=@product_id
         JOIN w15.SeedManifest s ON s.seed=r.seed AND s.algorithm_version=r.source_version
         JOIN w16.forecast_calendar d ON d.forecast_date=r.forecast_date AND d.day_type=r.day_type
         WHERE r.status='success' AND r.forecast_date=@forecast_date
@@ -75,6 +75,23 @@ BEGIN
 
         SET @suggested=TRY_CONVERT(bigint,CONVERT(decimal(38,0),@units)*@unit_tokens);
         IF @suggested IS NULL THROW 56206,'Forecast quantity exceeds the inventory unit range',1;
+
+        -- 日销量文件只含期初额度。按训练末日重算整批供应商期末值，并保持读锁至事务结束。
+        IF EXISTS (
+            SELECT 1
+            FROM w16.prediction_result q WITH (HOLDLOCK)
+            OUTER APPLY (
+                SELECT SUM(CONVERT(decimal(38,0),i.quota_close)) AS balance,
+                       COUNT_BIG(*) AS accounts,COUNT_BIG(i.account_id) AS snapshots
+                FROM w15.UpstreamAccount a WITH (HOLDLOCK)
+                LEFT JOIN w15.InventoryDaily i WITH (HOLDLOCK)
+                  ON i.account_id=a.account_id AND i.sales_date=@train_end
+                WHERE a.model_provider=q.provider
+            ) stock
+            WHERE q.run_id=@run_id AND (stock.balance IS NULL OR stock.accounts<>stock.snapshots
+                                       OR stock.balance<>q.provider_close)
+        ) THROW 56211,'Forecast inventory snapshot is missing or changed; revalidate and predict again',1;
+
         IF NOT EXISTS (
             SELECT 1 FROM dbo.Employees e JOIN dbo.Roles r ON r.role_id=e.role_id
             WHERE e.employee_id=@employee_id AND e.status='active' AND r.role_name IN ('staff','admin')

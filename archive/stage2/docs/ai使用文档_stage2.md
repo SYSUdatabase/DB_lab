@@ -1,6 +1,12 @@
 # 第 5—9 周 AI 使用记录（第二阶段）
 
-本文件仅保留第二阶段第5—9周的原始过程记录。第1—4周与整理前完整版本在 [archive](../../coursework/week4/ai使用文档_full_history.md) 保留，未将历史失败记录伪装为成功；自动化执行不等于组员人工签收。
+## 三位成员怎样检验第二阶段的设计
+
+- **陈诗翰**负责 ER 初稿、周期表拆分和迁移回归。周期结束日移到独立表后，旧查询仍须返回原有结果。通过[还原副本上的逐行比较](../result/week6/reproduction/W6Auto261014/replay_manifest.txt)核对 3,763 条业务记录。
+- **阮依成**对照 DDL 复核关联基数，又在网站测试中发现新顾客无法注册。小组补齐注册入口、重复账号拒绝和注册后登录。[ER 复核](../../coursework/week5/independent_review.md) · [注册测试](../../../tests/test_registration.py)
+- **肖懿**在新电脑上组织受限账户部署。首次启动失败后，他追问下一位使用者是否也要手工授权，最终选择让脚本处理指定账户的批处理登录权限。复查页面时又发现第 14 张图与图注不符，要求重新截图。[部署结果](../result/stage2/WebXY1105F/README.md) · [截图复查](../result/stage2/WebXY1106S/README.md)
+
+以下保留第 5–9 周的过程记录，包括 AI 参与的设计建议、代码修改和自动化执行。[本阶段分工](team_division_stage2.md) · [早期记录](../../coursework/week4/ai使用文档_full_history.md)
 
 # 第五周补充：ER 图生成过程中的 AI 使用与修正（2026-10-10）
 

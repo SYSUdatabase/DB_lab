@@ -1,12 +1,16 @@
 # TokenHub 数据库数据调用与补货应用（v3.0）
 
+**陈诗翰、肖懿、阮依成**　｜　[个人贡献与分工](docs/team_division.md) · [技术决策与 AI 使用报告](docs/ai使用文档.md)
+
+我们从同一笔订单追踪三个问题。顾客在哪一天成交，套餐次日可能卖出几份，上游账号实际需要补多少 Token？陈诗翰负责查询对账和销量数据，肖懿负责预测、回测与结果写回，阮依成负责边界复核和补货入库。可从[套餐 102 的交接示例](docs/team_division.md#第四阶段的交接)查看预测、收货和库存记录怎样对应。
+
 ## 第 14–17 周交付
 
-[阶段报告](report/stage4_report.md) · [SQL 源码索引](sql/README.md#第-1417-周数据分析与补货) · [结果索引](result/README.md) · [组内分工](docs/team_division.md) · [AI 使用记录](docs/ai使用文档.md) · [AI 详细日志](docs/ai_usage_log.md)
+[阶段报告](report/stage4_report.md) · [SQL 源码索引](sql/README.md#第-1417-周数据分析与补货) · [结果索引](result/README.md) · [AI 使用详细日志](docs/ai_usage_log.md)
 
 | 周次 | 提交内容 | 入口 |
 |---|---|---|
-| 14 | 14 道业务问题、两版提示、两轮原始 SQL 和结果分析 | [模式上下文](docs/week14/schema_context.md) · [问题](docs/week14/questions.json) · [初版](docs/week14/prompt_v1.md) · [优化版](docs/week14/prompt_codex_v2.md) · [首轮](result/week14/WebW14Codex01/round1/) · [次轮](result/week14/WebW14Codex01/round2/) · [分析](report/stage4_report.md#二第-14-周--自然语言转-sql) |
+| 14 | 14 道业务问题、两版提示、两轮原始 SQL 和结果分析 | [逐题核对与提示迭代](docs/week14/query_review.md) · [模式上下文](docs/week14/schema_context.md) · [问题](docs/week14/questions.json) · [初版](docs/week14/prompt_v1.md) · [优化版](docs/week14/prompt_codex_v2.md) · [首轮](result/week14/WebW14Codex01/round1/) · [次轮](result/week14/WebW14Codex01/round2/) · [分析](report/stage4_report.md#二第-14-周--自然语言转-sql) |
 | 15 | 4 个套餐、90 天销量，按日期切分，缺失销售日补零 | [数据生成](tools/week15_seed.py) · [提取 SQL](sql/week15/feature_dataset.sql) · [训练集](result/week15/WebW1509102829/train.csv) · [测试集](result/week15/WebW1509102829/test.csv) · [数据说明](report/stage4_report.md#三第-15-周--套餐日销量数据集) |
 | 16 | 每个套餐单独训练线性回归，次日预测、建议和回测写回 SQL Server | [预测脚本](tools/train_predict.py) · [运行记录](result/week16/WebW15Lab16/checks.txt) · [预测报告](report/stage4_report.md#四第-16-周--线性回归与补货建议) |
 | 17 | 选最新有效预测，生成补货单、入库并记录反馈 | [补货事务](sql/week17/restock_transaction.sql) · [验收结果](result/week17/WebW15V3D1218/checks.txt) |

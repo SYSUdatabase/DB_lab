@@ -43,4 +43,4 @@
 
 签名只证明业务行内容相同；对象定义、identity 分配状态、权限不包含在行签名内。对象与权限另有 SQL 验收。反例与重复执行复核位于 recheck。第二名成员独立复现仍待实际登记。
 
-[正式入口](../README.md)、[旧材料说明](../archive/README.md)、[测试说明](../tests/README.md)。
+[正式入口](../../coursework/week4/README_combined_before_stage2.md)、[旧材料说明](../../README.md)、[测试说明](../../coursework/week4/tests_README_old_v01.md)。

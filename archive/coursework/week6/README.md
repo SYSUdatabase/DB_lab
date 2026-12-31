@@ -12,10 +12,10 @@
 |---|---|
 | 14 表的函数依赖、候选码、1NF/2NF/3NF、三种更新异常 | [dependency_normalization.md](dependency_normalization.md)：完成 |
 | 保留/拆分、无损连接与依赖保持 | [redesign_decisions.md](redesign_decisions.md)：已按用户批准方案实施 |
-| 迁移与数据映射 | [sql/v10/migration.sql](../sql/v10/migration.sql)：仅针对已验证的隔离副本，成功日志见下文 |
-| 迁移后回归、合法/非法写入、四类权限 | [sql/v10/regression.sql](../sql/v10/regression.sql)：R01–R12 全部 PASS |
+| 迁移与数据映射 | [sql/v10/migration.sql](../../../sql/v10/migration.sql)：仅针对已验证的隔离副本，成功日志见下文 |
+| 迁移后回归、合法/非法写入、四类权限 | [sql/v10/regression.sql](../../../sql/v10/regression.sql)：R01–R12 全部 PASS |
 | 目标数据字典和 ER 可编辑源及导出 | [data_dictionary_v10.md](data_dictionary_v10.md)、[er_diagram_v10.mmd](er_diagram_v10.mmd)、[er_diagram_v10.svg](er_diagram_v10.svg)、[er_diagram_v10.png](er_diagram_v10.png) |
-| 验证、报告及 AI 记录 | [report_material.md](report_material.md)、[结果目录](../result/week6/README.md)、[AI 使用记录](../docs/ai使用文档.md) |
+| 验证、报告及 AI 记录 | [report_material.md](report_material.md)、[结果目录](../../stage2/result/week6/README.md)、[AI 使用记录](../../stage2/docs/ai使用文档_stage2.md) |
 
 项目提供 [render_er_v10.py](render_er_v10.py) 以可编辑的 Mermaid ER 源重新生成矢量图，使用 [qa_week6.py](qa_week6.py) 对照 SQL Server 的 18 条外码和图像输出；兼容视图不计入 ER 的 15 张物理表。
 
@@ -44,7 +44,7 @@
 | 旧 VFY01–VFY11 | PASS（结构计数按 v1.0 适配） |
 | **旧 VFY12/VFY13** | **未通过：源库继承的时间线与历史余额异常** |
 
-具体 inherited 问题数（源库 = 目标库）：订单早于注册 **20**；调用早于注册 **402**；provider/上游时间区间不合规 **225**；历史负余额事件 **1**。这四项原有数据缺陷不属于本次周期范式拆分，没有修改交易数据以掩盖错误。两份只读计数见 [源库](../result/week6/regression/legacy_anomalies_source.log) 与 [副本](../result/week6/regression/legacy_anomalies_target.log)。
+具体 inherited 问题数（源库 = 目标库）：订单早于注册 **20**；调用早于注册 **402**；provider/上游时间区间不合规 **225**；历史负余额事件 **1**。这四项原有数据缺陷不属于本次周期范式拆分，没有修改交易数据以掩盖错误。两份只读计数见 [源库](../../stage2/result/week6/regression/legacy_anomalies_source.log) 与 [副本](../../stage2/result/week6/regression/legacy_anomalies_target.log)。
 
 ## 执行命令与重跑限制
 
@@ -62,7 +62,7 @@ python -B .\week6\qa_week6.py
 
 ## 执行过程和失败记录
 
-1. 第一次迁移在数量检查时报 51610，安全回滚：源库实际少 `v_CustomerService`；修正后的 [run_v2.log](../result/week6/migration/run_v2.log) 成功，原失败 [run.log](../result/week6/migration/run.log) 保留。
+1. 第一次迁移在数量检查时报 51610，安全回滚：源库实际少 `v_CustomerService`；修正后的 [run_v2.log](../../stage2/result/week6/migration/run_v2.log) 成功，原失败 [run.log](../../stage2/result/week6/migration/run.log) 保留。
 2. 完整校验第一次因源库原视图缺少 `quota_headroom` 失败。使用 [align_legacy_views.sql](align_legacy_views.sql) 仅修复目标，官方定义已整合到最新 `migration.sql` 以便未来从初始备份重新执行。
 3. 完整校验第二次走到 VFY12 因现存 20 条订单时间顺序错误终止；另以 `legacy_anomalies.sql` 保留所有四类继承问题对照。
 4. 所有本次结构回归 R01–R12 在修复视图后再次通过，VFY14 独立复核通过；源库前后 SHA-256 一致。
@@ -81,7 +81,7 @@ python -B .\week6\qa_week6.py
 
 ## 第六周完整历史代码备份与可重复迁移（2026-10-14）
 
-第六周开始前的完整 Git 跟踪项目已归档在 [迁移前代码 ZIP](../archive/week6-pre-migration/DB_lab_pre_week6_c8d4e64_full_source.zip)（`c8d4e64`，344 个文件，SHA-256 见 [备份说明](../archive/week6-pre-migration/README.md)）。新增 [一键复现入口](reproduction/README.md)、[独立重建脚本](reproduction/run_from_snapshot.ps1) 与 [两次复现实测日志](../result/week6/reproduction/README.md)。
+第六周开始前的完整 Git 跟踪项目已归档在 [迁移前代码 ZIP](../../week6-pre-migration/DB_lab_pre_week6_c8d4e64_full_source.zip)（`c8d4e64`，344 个文件，SHA-256 见 [备份说明](../../week6-pre-migration/README.md)）。新增 [一键复现入口](reproduction/README.md)、[独立重建脚本](reproduction/run_from_snapshot.ps1) 与 [两次复现实测日志](../../stage2/result/week6/reproduction/README.md)。
 
 **完整从代码复现已通过**：从 ZIP 解压旧版、用历史 `tools/run_v01.ps1` 建一套全新的 v0.1（14 表/17 FK/10 视图）、备份/还原到另一个空库、执行 `sql/v10/migration.sql` 得到 v1.0（15 表/18 FK/11 视图），R01–R12 与 VFY01–VFY14 **全部 PASS**，迁移前后 3763 条非权限业务记录差异 0。自动脚本已用独立 `W6Auto261014` 后缀再次实跑，不依赖原 v0.1_A 数据库。
 
@@ -90,7 +90,7 @@ python -B .\week6\qa_week6.py
 
 ## v1.1 后续加固与历史样例核对（2026-10-17）
 
-新增 [加固与部署说明](v11/README.md)、[历史数据修复脚本](v11/repair_generated_history.py)、[加固 SQL](../sql/v11/03_close_write_paths.sql) 及 [自动核验入口](v11/validate_hardened.py)。在 **xiao_ruan 的新隔离数据库** TokenHubDB_v11_Harden261017B 实际完成备份、v0.1→v1.0→v1.1、合成历史核对修复和写入加固；修复前 20/402/225/1，修复后 **0/0/0/0**。新增受控支付/补货，3000 条可追溯使用流水，11 个新保护触发器；原有 13 个触发器保留。适配后的 VFY01–VFY14、X01–X10、Y01–Y04 和原 v1.1 五组测试均已通过。
+新增 [加固与部署说明](v11/README.md)、[历史数据修复脚本](v11/repair_generated_history.py)、[加固 SQL](../../../sql/v11/03_close_write_paths.sql) 及 [自动核验入口](v11/validate_hardened.py)。在 **xiao_ruan 的新隔离数据库** TokenHubDB_v11_Harden261017B 实际完成备份、v0.1→v1.0→v1.1、合成历史核对修复和写入加固；修复前 20/402/225/1，修复后 **0/0/0/0**。新增受控支付/补货，3000 条可追溯使用流水，11 个新保护触发器；原有 13 个触发器保留。适配后的 VFY01–VFY14、X01–X10、Y01–Y04 和原 v1.1 五组测试均已通过。
 
 这属于**新的本机已核验副本**，没有覆盖队友 sh 上的原 TokenHubDB_v11_Issues_20261014，也未改变 v0.1/v1.0；原 sh 数据库的备份文件尚须在 sh 环境复查。合成时间校正只适用于严格指纹匹配的固定种子样例。退款等尚缺业务规则的操作需在后续应用事务中设计，不将禁止无控制直写误称为完整退款功能。
 

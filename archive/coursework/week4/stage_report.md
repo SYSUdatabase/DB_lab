@@ -2,7 +2,7 @@
 
 > 项目：API Token 中转站数据库　阶段：第一阶段（v0.1）
 > 环境：SQL Server 2025 Express 17.0.1135.8 / `localhost\SQLEXPRESS` / Windows 身份验证
-> 正式脚本：[`sql/`](../sql/README.md)　复现入口：[`tools/run_v01.ps1`](../tools/run_v01.ps1)
+> 正式脚本：[`sql/`](../../../sql/README.md)　复现入口：[`tools/run_v01.ps1`](../../../tools/run_v01.ps1)
 
 ## 一、设计思路
 
@@ -59,7 +59,7 @@
 
 ### 4. 实体关系图
 
-由 [`sql/01_create_tables.sql`](../sql/v01/01_create_tables.sql) 生成，列出主码、外码与候选码，业务字段只保留代表性列。
+由 [`sql/01_create_tables.sql`](../../../sql/v01/01_create_tables.sql) 生成，列出主码、外码与候选码，业务字段只保留代表性列。
 
 ```mermaid
 erDiagram
@@ -218,7 +218,7 @@ erDiagram
 | `TOKENUSAGELOGS` | 多外码 | 一次调用同时关联会员、商品和提供服务的上游账号，是调用量与上游消耗对账的枢纽 |
 | `EMPLOYEES` → `INVENTORYLOG` / `RESTOCKTASK` / `EXCEPTIONLOG` | 1 : N | 员工操作留痕；`operator_id`、`created_by/assigned_to`、`handled_by` 均可为空，表示系统自动写入 |
 
-冗余与对账关系：`Orders.total_tokens = SUM(OrderDetails.total_tokens)`、`Orders.total_amount = SUM(OrderDetails.subtotal)`（同一订单内）、`Inventory.current_quota = UpstreamAccount.total_quota - used_quota = SUM(InventoryLog.change_amount)`。这三项由 [`sql/verify.sql`](../sql/v01/verify.sql) 的 VFY02、VFY05、VFY09 逐条对账，任何一项不一致都会让流水线以非零退出码失败。
+冗余与对账关系：`Orders.total_tokens = SUM(OrderDetails.total_tokens)`、`Orders.total_amount = SUM(OrderDetails.subtotal)`（同一订单内）、`Inventory.current_quota = UpstreamAccount.total_quota - used_quota = SUM(InventoryLog.change_amount)`。这三项由 [`sql/verify.sql`](../../../sql/v01/verify.sql) 的 VFY02、VFY05、VFY09 逐条对账，任何一项不一致都会让流水线以非零退出码失败。
 
 ### 5. 完整性约束设计
 
@@ -312,7 +312,7 @@ C12～C14 是本轮补充的三个反例，用来证明候选码与 JSON 域约�
 
 第一周确定 Token 中转经营场景、角色与数据边界；第二周形成 14 表关系模式、属性和键；第三周完成 SQL Server 建库、样例和 CRUD；第四周完成多表查询、统计视图、约束和角色授权。
 
-各周原始过程材料保留在 [archive](../archive/README.md)。正式交付只使用根 sql、tools、report、docs 和 result；正式生成器不依赖归档材料。第四周要求逐条映射见 [任务书索引](../docs/requirements/README.md)。
+各周原始过程材料保留在 [archive](../../README.md)。正式交付只使用根 sql、tools、report、docs 和 result；正式生成器不依赖归档材料。第四周要求逐条映射见 [任务书索引](requirements/README.md)。
 
 ### 2. 2026-10-02 修复过程
 
@@ -324,11 +324,11 @@ C12～C14 是本轮补充的三个反例，用来证明候选码与 JSON 域约�
 
 证据脚本改为对结果、错误号、必要约束名和回滚恢复进行断言；不再无条件打印 PASS。截图工具检查 sqlcmd 失败并将实际输出控件分页，完整日志另存。首次控件捕获因未完成显示布局生成空白图，视觉检查发现后改为屏幕外显示、完成布局再捕获；该尝试保留在 archive/implementation-attempts。
 
-最终 22 个回归测试、ruff 检查与格式检查通过。生成器与 SQL 回归分别注入错误样例、缺权限和直接用户授权，确认指定错误能被捕获，之后回滚反例。修复原因和预防规则同步进入 [ROADMAP](../ROADMAP.md)、[AGENT](../AGENT.md) 及 [AI 日志](../docs/ai_usage_log.md)。
+最终 22 个回归测试、ruff 检查与格式检查通过。生成器与 SQL 回归分别注入错误样例、缺权限和直接用户授权，确认指定错误能被捕获，之后回滚反例。修复原因和预防规则同步进入 [ROADMAP](ROADMAP_combined_before_stage2.md)、[AGENT](agent_combined_before_stage2.md) 及 [AI 日志](ai_usage_log.md)。
 
 ### 3. 实际运行与结果
 
-本机 SQL Server Express 17.0.1135.8 使用 Windows 集成认证。两个新空库 TokenHubDB_v01_FinalA、TokenHubDB_v01_FinalB 完整执行当前版本，日志见 [result](../result/README.md)。
+本机 SQL Server Express 17.0.1135.8 使用 Windows 集成认证。两个新空库 TokenHubDB_v01_FinalA、TokenHubDB_v01_FinalB 完整执行当前版本，日志见 [result](../../evidence/stage1-legacy/result_README_before_stage2.md)。
 
 | 项目 | 实测结果 |
 |---|---|
@@ -352,12 +352,12 @@ Q01～Q12 成功执行，经营结果与独立验收对账。Q06 可用低库存
 
 ## 四、证据位置
 
-- [SQL 入口](../sql/README.md)、[复现说明](../docs/reproduction.md)
-- [原始任务书与要求映射](../docs/requirements/README.md)
-- [执行日志与截图](../result/README.md)、[截图索引](../result/screenshots/README.md)
+- [SQL 入口](../../../sql/README.md)、[复现说明](reproduction.md)
+- [原始任务书与要求映射](requirements/README.md)
+- [执行日志与截图](../../evidence/stage1-legacy/result_README_before_stage2.md)、[截图索引](../../evidence/stage1-legacy/screenshots/README.md)
 - [角色流程与权限矩阵](role_workflow.md)
-- [AI 日志](../docs/ai_usage_log.md)、[组内分工](../docs/team_division.md)
-- [各周历史材料](../archive/README.md)
+- [AI 日志](ai_usage_log.md)、[组内分工](team_division.md)
+- [各周历史材料](../../README.md)
 
 
 ## 附录：第二阶段第五周 ER 模型（2026-10-10）

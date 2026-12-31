@@ -163,6 +163,7 @@ def main() -> None:
             page.get_by_role("button", name="取消", exact=True).click()
 
             login("employee", "web_admin")
+            nav("商品目录")
             page.get_by_role("button", name="新增商品", exact=True).click()
             page.get_by_label("套餐名称").fill(product)
             page.get_by_label("模型供应商").select_option("Other")

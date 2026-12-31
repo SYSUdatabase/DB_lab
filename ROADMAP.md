@@ -40,3 +40,12 @@
 
 - [x] 整理陈诗翰的[课程总结](陈诗翰_课程总结.docx)，完成 Word 单页排版检查。
 - [x] 调整陈诗翰课程总结的详略，概述项目收获，重点分析并发竞购。
+
+## 2026-12-31 交付复核
+
+- [x] 复现第 16 周校验能发现期末库存变化、第 17 周仍能执行旧补货的问题。新增[反例](sql/week17/verify.sql)，原过程未通过。
+- [x] [补货事务](sql/week17/restock_transaction.sql)核对训练末日的供应商期末库存。[独立批次](result/week17/WebW15Fix31G/checks.txt)验证库存更正、正常入库、回滚和防重。
+- [x] 第 14 周完成[两轮逐题核对](docs/week14/query_review.md)与补样库回放，28 条原始 SQL 均与审批哈希一致。
+- [x] 补齐[管理员导航](tools/stage2_browser_e2e.py)，为新建第二阶段批次增加受限的只读对账入口。[WebFix31Ui](result/stage2/WebFix31Ui/database_reconciliation.json)通过 42 个主流程事件和 25 项对账。
+- [x] 修复[第一阶段报告](archive/coursework/week4/stage_report.md)及关联索引。用[第六周入口](archive/coursework/week6/reproduction/README.md)完成 ZIP 重建、还原、迁移和新批次核验，[3,763 条业务数据一致](result/week6/reproduction/W6Fix31A/checks.txt)。
+- [x] 按成员整理[技术取舍与验证](docs/ai使用文档.md)，从[小组分工](docs/team_division.md)可追溯到各阶段的设计、实验和交接数据。

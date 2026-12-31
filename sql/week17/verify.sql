@@ -25,6 +25,37 @@ BEGIN CATCH
 END CATCH;
 PRINT 'PASS normal execution rejects a historical forecast date';
 
+-- 仅在本脚本要求的隔离库更正期末值。恢复原样本后再验收正常入库。
+DECLARE @last date=DATEADD(day,-1,@day), @stale_error int,
+        @initial_stock bigint=(SELECT current_quota FROM dbo.Inventory WHERE account_id=@claude),
+        @initial_tasks int=(SELECT COUNT(*) FROM dbo.RestockTask),
+        @initial_logs int=(SELECT COUNT(*) FROM dbo.InventoryLog),
+        @initial_audits int=(SELECT COUNT(*) FROM w11.InventoryAudit);
+UPDATE w15.InventoryDaily SET quota_delta=quota_delta+960000,quota_close=quota_close+960000
+WHERE account_id=21 AND sales_date=@last AND quota_close=911327;
+IF @@ROWCOUNT<>1 THROW 56300,'Unexpected Claude closing balance in the frozen sample',1;
+BEGIN TRY
+    EXEC w17.usp_RestockFromPrediction 201,@claude,@employee,960000,@day,@replay=1;
+END TRY
+BEGIN CATCH
+    SET @stale_error=ERROR_NUMBER();
+END CATCH;
+UPDATE w15.InventoryDaily SET quota_delta=quota_delta-960000,quota_close=quota_close-960000
+WHERE account_id=21 AND sales_date=@last AND quota_close=1871327;
+IF @@ROWCOUNT<>1 THROW 56300,'Could not restore the inventory snapshot',1;
+IF @stale_error IS NULL OR @stale_error<>56211
+    THROW 56300,'Stale closing inventory must reject restocking with 56211',1;
+IF @@TRANCOUNT<>0 OR @initial_stock<>(SELECT current_quota FROM dbo.Inventory WHERE account_id=@claude)
+   OR @initial_tasks<>(SELECT COUNT(*) FROM dbo.RestockTask)
+   OR @initial_logs<>(SELECT COUNT(*) FROM dbo.InventoryLog)
+   OR @initial_audits<>(SELECT COUNT(*) FROM w11.InventoryAudit)
+   OR (SELECT COUNT(*) FROM w17.restock_feedback
+       WHERE forecast_date=@day AND product_id=201 AND run_id=@latest AND account_id=@claude
+         AND status='failed' AND error_number=56211 AND requested_tokens=960000
+         AND task_id IS NULL AND log_id IS NULL AND actual_tokens IS NULL)<>1
+    THROW 56300,'Stale forecast changed inventory or lost failure feedback',1;
+PRINT 'PASS stale closing inventory rejected (56211), no business writes, failure feedback preserved';
+
 INSERT w16.prediction_run
     (forecast_date,train_start,train_end,test_start,model_name,model_version,status,finished_at,error_message)
 SELECT forecast_date,train_start,train_end,test_start,'w17-test','w17-test','failed',

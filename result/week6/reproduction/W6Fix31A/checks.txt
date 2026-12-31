@@ -1,0 +1,19 @@
+PASS extracted 344 historical source files into E:\Codex\Chats\2026-12-31\https-github-com-sysudatabase-db-lab\work\DB_lab_replay_W6Fix31A
+PASS 00_create_database.sql
+PASS 01_create_tables.sql
+PASS 02_insert_data.sql
+PASS 03_crud_demo.sql
+PASS view.sql
+PASS query.sql
+PASS constraint.sql
+PASS role.sql
+PASS verify.sql
+PASS signature.sql
+PASS v0.1 TokenHubDB_v01_W6Fix31A
+PASS canonical pre-week6 v0.1 reconstructed and verified
+PASS v0.1 source/copy hash identical: A12B5ED2FFD832C2DC5DDC7988446212E8D18695260A90382B94F060286C5FF5
+PASS week6 full replay: v0.1 code -> isolated v1.0 migration -> R01-R12 -> VFY01-VFY14
+PASS 3763 business records with zero differences
+PASS frozen pre-week6 code archive: SHA-256 verified, 344 tracked files
+PASS W6Fix31A full replay logs: v0.1 build; migration; R01-R12; VFY01-VFY14
+PASS source backup/restore hash and 3763 business records unchanged
